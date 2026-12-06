@@ -1,0 +1,34 @@
+'use strict';
+// Run entirely through the real archived V1 program before installing a bridge.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),Module=require('node:module'),assert=require('node:assert/strict');
+const data=require('../../src/shared/maintenance-journal').safePath(path.resolve(process.env.BUSINESS_MANAGER_USER_DATA)),relative=path.relative(fs.realpathSync(os.tmpdir()),data);
+assert(!path.isAbsolute(relative)&&!relative.startsWith('..')&&relative.startsWith('business-manager-money-install-'));
+process.env.BUSINESS_MANAGER_USER_DATA=data;
+const original=Module._load;Module._load=function(name,...args){return name==='electron'?{app:{getPath:()=>data}}:original.call(this,name,...args);};
+(async()=>{
+ const store=require(path.join(process.env.BUSINESS_MANAGER_UPDATE_SOURCE_APP,'resources/app.asar/src/store.js'));
+ const action=(name,payload)=>store.mutateActionInDatabase(name,{...payload,actor:'admin',actorId:1});
+ await store.loadState();await action('desktop-onboarding-start',{mode:'new'});
+ const draft=await store.mutateCustomerCommissionInDatabase('desktop-commission-preset-apply',{mode:'disabled',actor:'admin'});
+ await store.mutateCustomerCommissionInDatabase('desktop-commission-rule-save',{versionId:draft.versionId,name:'Archived monthly 10%',currencyCode:'NGN',type:'monthly_tier',basis:'actual_payment',fulfillmentType:'monthly',tierAlgorithm:'volume',tiers:[{minAmount:0,maxAmount:null,ratePercent:10}],actor:'admin'});
+ await store.mutateCustomerCommissionInDatabase('desktop-commission-setup-confirm',{versionId:draft.versionId,confirmed:true,actor:'admin'});
+ const company=(await store.loadState()).configs.find(row=>row.code==='company_name');
+ await action('desktop-system-record-save',{...company,entity:'configs',value:'Upgrade Fixture'});
+ await action('desktop-onboarding-progress',{stepId:'company',status:'completed'});await action('desktop-onboarding-complete',{teachingSkipped:true});
+ await action('desktop-sales-rep-save',{name:'Upgrade rep',baseSalary:0,commissionRate:0});
+ await action('desktop-customer-save',{name:'Upgrade customer',salesRep:'Upgrade rep',returnBalance:0,commissionBalance:0});
+ const category=await action('desktop-goods-category-save',{name:'Upgrade category'});
+ const goods=await action('desktop-goods-save',{name:'Upgrade item',categoryId:category.id,originalPrice:1000,size:'8',color:'NATURE',stock:10,customerCommissionRate:0.1});
+ const order=(await store.mutateDesktopOrderCreateInDatabase({customer:'Upgrade customer',items:[{goodsId:goods.id,quantity:3}],actor:'admin'})).order;
+ await store.mutateOrderPaymentInDatabase({orderNo:order.orderNo,cashAmount:3000,collection:true,actor:'admin',actorId:1});
+ await action('desktop-return-save',{sourceOrderNo:order.orderNo,customer:'Upgrade customer',items:[{goodsId:goods.id,sourceOrderLineId:order.items[0].lineId,quantity:1,unitPrice:1000,size:'8',color:'NATURE'}]});
+ const backup=await store.queryBusinessBackupSnapshot(),tables=Object.assign({},...Object.values(backup.snapshot.modules).map(module=>module.tables));
+ const saved=tables.commission_return_state.find(row=>row.order_id===order.id),periods=JSON.parse(saved.period_targets_json);
+ assert.equal(saved.quantity,1);assert.equal(saved.earned_amount,100);assert.equal(saved.base_amount,1000);
+ assert.equal(Object.values(periods).reduce((sum,row)=>sum+row.earned,0),100);
+ assert.equal(tables.goods.find(row=>row.id===goods.id).stock,8);
+ assert.equal(tables.customer_commission_ledger.filter(row=>row.order_id===order.id).reduce((sum,row)=>sum+row.earned_amount,0),200);
+ fs.writeFileSync(path.join(data,'archived-monthly-history.json'),JSON.stringify({orderNo:order.orderNo,orderId:order.id,goodsId:goods.id,lineId:order.items[0].lineId,sourceState:saved,periods,expectedFinalEarned:0,expectedFinalStock:10},null,2));
+ fs.writeFileSync(path.join(data,'archived-business-backup.json'),JSON.stringify(backup));
+ console.log('ARCHIVED_MONTHLY_HISTORY_READY');
+})().catch(error=>{console.error(error.stack);process.exitCode=1;});

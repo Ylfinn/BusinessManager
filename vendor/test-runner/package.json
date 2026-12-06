@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "electron": "43.8.7",
+    "playwright": "^1.61.1"
+  },
+  "overrides": {
+    "undici": "7.30.1"
+  }
+}

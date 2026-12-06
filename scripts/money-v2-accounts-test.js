@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict');
+const native=process.argv.includes('--native');
+if(native && !process.versions.electron){const r=require('node:child_process').spawnSync(require('../vendor/test-runner/node_modules/electron'),[__filename,...process.argv.slice(2)],{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},windowsHide:true,stdio:'inherit'});process.exit(r.status??1);}
+(async()=>{
+ const f=await require('./fixtures/money-v2-runtime.cjs').createMoneyV2RuntimeFixture({currency:'USD',native});const s=f.store;
+ const act=(name,payload)=>s.mutateActionInDatabase(name,{...payload,actor:'admin',actorId:1});
+ const category=await act('desktop-goods-category-save',{name:'Currency probe'});
+ await act('desktop-sales-rep-save',{name:'Rep',baseSalary:'0',commissionRate:0});
+ await act('desktop-customer-save',{name:'Probe',salesRep:'Rep',returnBalance:'0',commissionBalance:'0'});
+ const goods=await act('desktop-goods-save',{categoryId:category.id,name:'Price',size:'8',color:'NATURE',originalPrice:'12.34',stock:10});
+ const order=(await s.mutateDesktopOrderCreateInDatabase({customer:'Probe',items:[{goodsId:goods.id,quantity:1}],actor:'admin'})).order;
+ await s.mutateOrderPaymentInDatabase({orderNo:order.orderNo,cashAmount:'12.34',collection:true,actor:'admin',actorId:1});
+ await act('desktop-return-save',{sourceOrderNo:order.orderNo,customer:'Probe',items:[{goodsId:goods.id,sourceOrderLineId:order.items[0].lineId,quantity:1,unitPrice:'12.34',size:'8',color:'NATURE'}]});
+ const config=JSON.parse(f.readTable('system_config').find(row=>row.code==='currency_code').payload_json);
+ await assert.rejects(act('desktop-system-record-save',{...config,entity:'configs',value:'NGN'}),{code:'BUSINESS_CURRENCY_LOCKED'});
+ require('./fixtures/scale-native-ledger.cjs').setHistoricalFixtureCurrency(f.file,'NGN');
+ const view=await s.queryDatabaseList({module:'accountDetails',page:1,pageSize:20});
+assert.equal(view.rows.find(row=>row.currencyCode==='USD').returnBalance,1234);
+assert.equal(view.rows.find(row=>row.currencyCode==='NGN').returnBalance,0);
+assert.equal(view.summary.returnBalance,null,'mixed currencies must not be summed');
+const filtered=await s.queryDatabaseList({module:'accountDetails',filters:{balanceType:'return'},page:999,pageSize:1});
+assert.equal(filtered.page,1);assert.equal(filtered.total,1);assert.equal(filtered.rows[0].currencyCode,'USD');
+const scoped=await s.queryDatabaseList({module:'accountDetails',filters:{__scopeSalesReps:['Other']},page:1,pageSize:20});
+assert.equal(scoped.total,0,'scope cannot expose another representative customer');
+const directory=await s.queryDatabaseList({module:'customerManage',filters:{exactCustomer:'Probe',excludeMerged:true},page:1,pageSize:1});
+assert.equal(directory.rows[0].name,'Probe');assert.equal(directory.rows[0].orderAmount,0,'NGN directory must not sum old USD into its NGN amounts');
+const dollars=await s.queryDatabaseList({module:'customerManage',filters:{exactCustomer:'Probe',currencyCode:'USD'},page:1,pageSize:1});
+assert.equal(dollars.rows[0].orderAmount,1234);assert.equal(dollars.rows[0].returnBalanceCurrencyCode,'USD');
+console.log('MONEY_V2_ACCOUNTS_PASS',native?'native':'sqljs',f.root);
+})().catch(e=>{console.error(e.stack);process.exitCode=1});

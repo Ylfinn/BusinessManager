@@ -1,0 +1,20 @@
+{
+  "cloud": {
+    "required": false,
+    "apiBaseUrl": "",
+    "licenseSigningKeyId": "",
+    "licenseSigningPublicJwk": null,
+    "backupKeyId": "",
+    "backupPublicJwk": null,
+    "dashboardLiveToken": "",
+    "dashboardEnabled": false,
+    "cloudflaredPath": ""
+  },
+  "updates": {
+    "enabled": false,
+    "feedUrl": "",
+    "metadataUrl": "",
+    "channel": "stable",
+    "manifestPublicKeyJwk": null
+  }
+}

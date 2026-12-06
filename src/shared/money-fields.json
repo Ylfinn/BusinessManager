@@ -1,0 +1,427 @@
+{
+  "version": 2,
+  "sql": {
+    "sales_representative": [
+      "base_salary"
+    ],
+    "sales_rep_salary_history": [
+      "base_salary"
+    ],
+    "customer": [
+      "return_balance",
+      "commission_balance"
+    ],
+    "customer_return_account": [
+      "available_balance"
+    ],
+    "customer_commission_settlement": [
+      "amount"
+    ],
+    "commission_rule_tier": [
+      "min_amount",
+      "max_amount",
+      "bonus_amount"
+    ],
+    "commission_rule_version": [
+      "money_step"
+    ],
+    "commission_rule_component": [
+      "amount",
+      "threshold_amount"
+    ],
+    "customer_commission_ledger": [
+      "base_amount",
+      "earned_amount",
+      "deduction_amount",
+      "wallet_amount",
+      "offline_amount",
+      "deferred_amount",
+      "recovery_amount",
+      "balance_delta",
+      "recovery_delta"
+    ],
+    "customer_commission_account": [
+      "available_balance",
+      "recovery_balance"
+    ],
+    "customer_commission_payable": [
+      "base_amount",
+      "gross_earned",
+      "instant_deduction",
+      "wallet_credited",
+      "offline_paid",
+      "recovery_amount",
+      "adjustment_amount",
+      "net_payable"
+    ],
+    "customer_commission_payable_item": [
+      "amount"
+    ],
+    "customer_commission_adjustment": [
+      "amount"
+    ],
+    "goods": [
+      "price"
+    ],
+    "sales_order": [
+      "order_amount",
+      "payable_amount",
+      "paid_amount",
+      "arrears_amount",
+      "return_receivable_reduction",
+      "original_amount",
+      "line_price_amount",
+      "item_discount_amount",
+      "order_discount_amount"
+    ],
+    "sales_order_item": [
+      "unit_price",
+      "amount",
+      "base_unit_price",
+      "original_amount",
+      "line_price_amount",
+      "item_discount_amount",
+      "order_discount_allocated"
+    ],
+    "order_payment": [
+      "amount",
+      "cash_amount",
+      "return_deduction",
+      "commission_deduction",
+      "commission_balance_deduction",
+      "commission_auto_deduction",
+      "remaining",
+      "commission_earned",
+      "commission_wallet_credit",
+      "commission_deferred",
+      "commission_recovery_applied"
+    ],
+    "order_payment_item_allocation": [
+      "payment_amount",
+      "commission_base",
+      "commission_amount",
+      "commission_earned",
+      "commission_deduction",
+      "commission_wallet_credit",
+      "commission_deferred",
+      "commission_recovery_applied"
+    ],
+    "order_payment_tender": [
+      "amount"
+    ],
+    "return_order": [
+      "deduction_amount",
+      "receivable_reduction",
+      "commission_reversal",
+      "commission_recovery"
+    ],
+    "return_order_item": [
+      "unit_price",
+      "amount",
+      "original_commission_earned",
+      "commission_reversal"
+    ],
+    "financial_adjustment": [
+      "order_amount",
+      "payable_amount",
+      "cash_amount",
+      "return_deduction",
+      "commission_deduction",
+      "customer_commission",
+      "sales_commission"
+    ],
+    "daily_financial_summary": [
+      "order_amount",
+      "payable_amount",
+      "arrears_amount",
+      "cash_amount",
+      "paid_amount",
+      "past_payment",
+      "return_deduction",
+      "commission_deduction",
+      "returns_amount"
+    ],
+    "customer_period_summary": [
+      "order_amount",
+      "payable_amount",
+      "arrears",
+      "returns_amount",
+      "paid_amount",
+      "commission_deduction",
+      "return_deduction",
+      "past_payment",
+      "payment_commission",
+      "return_commission"
+    ],
+    "sales_rep_period_summary": [
+      "order_amount",
+      "payable_amount",
+      "arrears",
+      "returns_amount",
+      "paid_amount",
+      "commission_deduction",
+      "return_deduction",
+      "past_payment",
+      "payment_commission",
+      "return_commission",
+      "return_commission_base"
+    ],
+    "goods_period_summary": [
+      "amount"
+    ],
+    "customer_arrears_summary": [
+      "arrears"
+    ],
+    "sample_record_item": [
+      "unit_price",
+      "amount"
+    ],
+    "inventory_move_item": [
+      "unit_price",
+      "amount"
+    ],
+    "goods_price_history": [
+      "before_price",
+      "after_price"
+    ],
+    "finance_account": [
+      "opening_balance"
+    ],
+    "finance_transaction": [
+      "amount"
+    ],
+    "finance_transaction_allocation": [
+      "amount"
+    ],
+    "finance_reconciliation": [
+      "system_balance",
+      "actual_balance",
+      "difference"
+    ],
+    "finance_period_account_snapshot": [
+      "carried_opening_balance",
+      "opening_adjustment",
+      "adjusted_opening_balance",
+      "income_amount",
+      "expense_amount",
+      "transfer_in_amount",
+      "transfer_out_amount",
+      "reconciliation_adjustment",
+      "reversal_adjustment",
+      "closing_balance",
+      "actual_balance"
+    ],
+    "commission_return_state": [
+      "earned_amount",
+      "instant_amount",
+      "wallet_amount",
+      "deferred_amount",
+      "deferred_recovery_amount",
+      "component_amount",
+      "recovery_applied",
+      "base_amount"
+    ],
+    "commission_allocation_correction": [
+      "earned_amount",
+      "instant_amount",
+      "wallet_amount",
+      "deferred_amount",
+      "recovery_amount"
+    ]
+  },
+  "json": {
+    "goods": [
+      "price",
+      "originalPrice",
+      "basePrice",
+      "listPrice"
+    ],
+    "orders": [
+      "orderAmount",
+      "payableAmount",
+      "paidAmount",
+      "arrearsAmount",
+      "returnReceivableReduction",
+      "originalAmount",
+      "linePriceAmount",
+      "itemDiscountAmount",
+      "orderDiscountAmount",
+      "customerCommissionRecovery",
+      "customerCommissionRecoveryOutstanding",
+      "customerCommissionRecoveryApplied",
+      "customerCommissionRecoveryRecredited",
+      "salesCommissionRecovery",
+      "salesCommissionRecoveryOutstanding",
+      "salesCommissionRecoveryApplied",
+      "deletedPreviousArrearsAmount"
+    ],
+    "items": [
+      "unitPrice",
+      "amount",
+      "baseUnitPrice",
+      "originalAmount",
+      "linePriceAmount",
+      "itemDiscountAmount",
+      "orderDiscountAllocated",
+      "originalPrice",
+      "discountedPrice",
+      "originalCommissionEarned",
+      "commissionReversal"
+    ],
+    "payments": [
+      "amount",
+      "cashAmount",
+      "actualAmount",
+      "actualPaidAmount",
+      "prepaymentDeduction",
+      "returnDeduction",
+      "returnDeductionAmount",
+      "refundDeduction",
+      "refundDeductionAmount",
+      "commissionDeduction",
+      "commissionDeductionAmount",
+      "commissionBalanceDeduction",
+      "commissionAutoDeduction",
+      "remaining",
+      "commissionEarned",
+      "commissionWalletCredit",
+      "commissionDeferred",
+      "commissionRecoveryApplied"
+    ],
+    "allocations": [
+      "paymentAmount",
+      "commissionBase",
+      "commissionAmount",
+      "commissionEarned",
+      "commissionDeduction",
+      "commissionWalletCredit",
+      "commissionDeferred",
+      "commissionRecoveryApplied"
+    ],
+    "customers": [
+      "returnBalance",
+      "commissionBalance",
+      "commissionRecoveryBalance",
+      "returnsAmount"
+    ],
+    "salesReps": [
+      "baseSalary",
+      "commissionRecoveryBalance"
+    ],
+    "salaryHistory": [
+      "baseSalary"
+    ],
+    "commissionRules": [
+      "minAmount",
+      "maxAmount",
+      "bonusAmount",
+      "amount",
+      "thresholdAmount",
+      "moneyStep"
+    ],
+    "returns": [
+      "deductionAmount",
+      "returnAccountCreditAmount",
+      "commissionBalanceRestored",
+      "cashRefundableAmount",
+      "offlineRefundAmount",
+      "receivableReduction",
+      "grossReturnAmount",
+      "commissionReturnedEligibleBase",
+      "currentUnitPrice",
+      "manualUnitPrice",
+      "priceDifference",
+      "commissionReversal",
+      "commissionRecovery",
+      "commissionBenefitRetained",
+      "commissionInstantDeductionReversal",
+      "commissionWalletCreditReversal",
+      "commissionDeferredReversal",
+      "commissionWalletBalanceDebit"
+    ],
+    "priceHistory": [
+      "beforePrice",
+      "afterPrice",
+      "beforeOriginalPrice",
+      "afterOriginalPrice"
+    ],
+    "financialAdjustments": [
+      "orderAmount",
+      "payableAmount",
+      "cashAmount",
+      "returnDeduction",
+      "commissionDeduction",
+      "customerCommission",
+      "salesCommission"
+    ],
+    "commissionCalculation": [
+      "baseAmount",
+      "grossAmount",
+      "previousBase",
+      "nextBase",
+      "currentBaseAmount",
+      "componentEarned",
+      "eligibleBase",
+      "deduction",
+      "wallet",
+      "deferred",
+      "deferredRecovery",
+      "earned",
+      "instantDeduction",
+      "walletCredit",
+      "recovery",
+      "recoveryAmount",
+      "recoveryDelta",
+      "balanceDelta",
+      "availableBalance",
+      "recoveryBalance",
+      "grossDeferred",
+      "recoveryOffset",
+      "netPayable",
+      "grossEarned",
+      "offlinePaid",
+      "walletCredited",
+      "deferredAmount",
+      "rawDeferredAmount",
+      "ordinaryDeferredAmount",
+      "legacyDeferredAmount",
+      "rawEntitlement",
+      "rawDeferred",
+      "postedDeferred",
+      "postedEntitlement",
+      "roundingDifference",
+      "earnedAmount",
+      "adjustmentAmount",
+      "recoveryApplied",
+      "returnCreditAdjustment",
+      "amountDelta",
+      "baseDelta",
+      "instantDelta",
+      "walletDelta",
+      "deferredDelta",
+      "earnedDelta",
+      "walletLedgerDelta",
+      "reversedAmount"
+    ],
+    "legacyCommissionSnapshots": [
+      "preservedEarnedAmount",
+      "preservedReversalAmount",
+      "preservedBaseAmount"
+    ],
+    "finance": [
+      "openingBalance",
+      "systemBalance",
+      "actualBalance",
+      "difference",
+      "balance",
+      "closingBalance",
+      "incomeAmount",
+      "expenseAmount",
+      "transferInAmount",
+      "transferOutAmount",
+      "openingAdjustment",
+      "reconciliationAdjustment",
+      "reversalAdjustment"
+    ]
+  }
+}

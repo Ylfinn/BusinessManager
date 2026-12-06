@@ -1,0 +1,171 @@
+{
+  "scope": "AUD-01–AUD-26, 18 additional confirmed findings, Money V2 and customer funds; isolated acceptance only",
+  "status": "complete-for-authorized-stage",
+  "completedAt": "2026-10-09T04:08:37.371Z",
+  "dataContract": {
+    "schema": 18,
+    "backup": 9,
+    "snapshot": 3,
+    "money": 2
+  },
+  "sourceManifest": {
+    "file": "dist/validation/audit26-20261009-f14/frozen-runtime.json",
+    "sha256": "107be58e5e8949423da7175cad5ee8471fce4f4fdb93d461b992fd155dd85789",
+    "runtimeFiles": 222,
+    "testScriptManifest": "dist/validation/audit26-20261009-f14/test-script-hashes.json",
+    "testScriptFiles": 280,
+    "supplementalManifest": "dist/validation/audit26-20261009-f14/supplemental-source.json",
+    "supplementalFiles": 34
+  },
+  "runtimeFiles": 222,
+  "testSteps": 322,
+  "installers": [
+    {
+      "mode": "bridge",
+      "version": "0.1.51",
+      "file": "C:\\Users\\yh\\Documents\\MPcopy\\dist\\audit26-isolated\\BusinessManagerUpdateE2E-Setup-0.1.51.exe",
+      "sha256": "b5e35e75ff099fad6e56b8e20287a59b5b5e3aa53accfe71739147dc3646f865",
+      "retained": true,
+      "validationEpoch": "F14"
+    },
+    {
+      "mode": "v2",
+      "version": "0.1.52",
+      "file": "C:\\Users\\yh\\Documents\\MPcopy\\dist\\audit26-isolated\\BusinessManagerUpdateE2E-Setup-0.1.52.exe",
+      "sha256": "278b9ee38509c1432b63ea74099a2293feb9b7678c3f1582f5752706a0dbda22",
+      "retained": true,
+      "validationEpoch": "F14"
+    }
+  ],
+  "installation": {
+    "passed": true,
+    "bridgeVersion": "0.1.51",
+    "targetVersion": "0.1.52",
+    "oldVersions": [
+      "0.1.19",
+      "0.1.20",
+      "0.1.21",
+      "0.1.22",
+      "0.1.23",
+      "0.1.24"
+    ],
+    "evidence": "final-installation.json",
+    "environmentInterruptionsRetained": true
+  },
+  "stress": {
+    "passed": true,
+    "v1Orders": 100000,
+    "v2Orders": 100000,
+    "v2Engine": "native",
+    "sourceRowsPerEngine": 10000,
+    "engines": [
+      "native",
+      "sqljs"
+    ],
+    "mutationsDetected": 6,
+    "evidence": "stress/summary.json"
+  },
+  "originalLedger": {
+    "sha256": "f0c6139757d94453798d8388045c405348f86a63e46bdb9402c9c9ce88fc6f0a",
+    "orders": 17,
+    "payments": 1,
+    "pendingOrders": 16,
+    "ruleVersions": 3,
+    "unresolvedCurrencyRecords": 5,
+    "activated": false,
+    "note": "Expected administrator review gate; no real ledger migration performed."
+  },
+  "dependencyAudit": {
+    "evidence": "dist/validation/audit26-20261009-f14/dependency-lock-verification.json",
+    "unchangedRoots": 13
+  },
+  "evidenceRoot": "dist/validation/audit26-20261009-f14",
+  "evidence": {
+    "regression/summary.json": {
+      "sha256": "32d597265d863d73463e8820426a79b7c27794477350f45a915b4aeba82bc03c",
+      "passed": true
+    },
+    "stress/summary.json": {
+      "sha256": "80925d676b328e516c6e38385972853b8d03cfdfe9a41ffec799e8df586e624b",
+      "passed": true
+    },
+    "final-installation.json": {
+      "sha256": "76e3fa5d6614ed822f665f274fd8477ea12ae91a617ec69480aec5ed8f1bcb4c",
+      "passed": true
+    },
+    "primary-upgrade-matrix.json": {
+      "sha256": "89249f361ebf18d039d6d666f00179bfce21f1f54bb0aae56d0a75dbb63441df",
+      "passed": true
+    },
+    "primary-installed-suite.json": {
+      "sha256": "8940bb753dc81b6fc853e847cc0767c4df7ba3ec02315a73a376cc6d23711d36",
+      "passed": true
+    },
+    "primary-independent-accounting.json": {
+      "sha256": "2ecbafa62b598fb995a4ae3a531fc8b22941462a7fa6a57fe29c14eb35a4f8e2",
+      "passed": true
+    },
+    "primary-recovery-accounting.json": {
+      "sha256": "8473051c14eeb8583967316d2ded0fab25216a6b02cb2e54b897e50270b803ab",
+      "passed": true
+    },
+    "primary-stress-accounting.json": {
+      "sha256": "f0044f8e7f7b4aa706cc89ee27316b106ad5f3fb8563e4d42846216d9ce71013",
+      "passed": true
+    },
+    "primary-install-gates.json": {
+      "sha256": "4653961f3380f77b6862a6b616e2adfaa60a195878bd5b72a202ae9d3660e17f",
+      "passed": true
+    },
+    "primary-output-and-refund-check.json": {
+      "sha256": "11b49a1e07a40ee4d4e0eb84709f870135b5bd089ca8319a418a6e05768576e1",
+      "passed": true
+    },
+    "primary-final-review.json": {
+      "sha256": "1e88be894c79440518e42d62d94ac13791e72e3bc383de3e9a7a88aa3f674b88",
+      "passed": true
+    },
+    "all-installers-released.json": {
+      "sha256": "636613300b86a2460104d101a5d4ece7c21af875ea939375ac505f63bd7f284a",
+      "passed": true
+    },
+    "dependency-lock-verification.json": {
+      "sha256": "e62c89f722f29900eee172b5c596ea7e7208fd17a5638271529589ca9d15d4ef",
+      "passed": true
+    }
+  },
+  "performance": "This machine: order list pages about 0.8–1.8s; some renderer pages and write actions take 9–16s at 100000 orders. Passed the declared thresholds; this is not an instant-response or other-hardware guarantee.",
+  "remainingExternalValidation": [
+    "Production cloud/public provider integration",
+    "Physical power loss",
+    "Physical printers and mobile hardware",
+    "Windows versions and historical releases outside the tested scope"
+  ],
+  "officialInstallationReplaced": false,
+  "productionDeployed": false,
+  "previousInstallers": [
+    {
+      "mode": "bridge",
+      "version": "0.1.33",
+      "file": "C:\\Users\\yh\\Documents\\MPcopy\\dist\\audit26-isolated\\BusinessManagerUpdateE2E-Setup-0.1.33.exe",
+      "sha256": "2a07dc4207974bb008e6aa2691139e2e95bc65dfda8ba205fdd5a196cd53c88f",
+      "retained": false,
+      "validationEpoch": "historical-F4"
+    },
+    {
+      "mode": "v2",
+      "version": "0.1.34",
+      "file": "C:\\Users\\yh\\Documents\\MPcopy\\dist\\audit26-isolated\\BusinessManagerUpdateE2E-Setup-0.1.34.exe",
+      "sha256": "937c4c1db71c5e8d6092a69f3bd536e21f8b3a8867b06e173b464d1419e5a3ad",
+      "retained": false,
+      "validationEpoch": "historical-F4"
+    }
+  ],
+  "environmentObservation": {
+    "classification": "environment-confirmed",
+    "cause": "external cleanup task confirmed by the user",
+    "description": "The user confirmed another cleanup task removed temporary acceptance directories and isolated installers, and has paused it. F4 exported evidence and real release archives remain. Deleted intermediate executables cannot be delivered or claimed as retained.",
+    "confirmedAt": "2026-10-08T08:58:27.137Z",
+    "finalTemporaryRoot": "C:\\Users\\yh\\Documents\\MPcopy\\dist\\audit26-temp"
+  }
+}

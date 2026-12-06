@@ -1,0 +1,78 @@
+{
+  "appId": "com.businessmanager.desktop",
+  "productName": "BusinessManager",
+  "electronVersion": "43.8.7",
+  "asar": true,
+  "directories": {
+    "output": "dist/nsis"
+  },
+  "files": [
+    "package.json",
+    "src/**/*",
+    "database/**/*",
+    "vendor/native-sqlite/**/*",
+    "vendor/sqljs/**/*",
+    "vendor/mobile-security/**/*",
+    "vendor/qr-runtime/**/*",
+    "vendor/ai-runtime/**/*",
+    "vendor/update-runtime/**/*",
+    "!**/.cache/**",
+    "!**/test/**",
+    "!**/tests/**",
+    "!**/*.map",
+    "!**/*.pdb",
+    "!**/*.obj"
+  ],
+  "asarUnpack": [
+    "vendor/native-sqlite/node_modules/better-sqlite3/build/Release/better_sqlite3.node"
+  ],
+  "extraResources": [
+    {
+      "from": "build/generated/business-manager-release.json",
+      "to": "business-manager-release.json"
+    },
+    {
+      "from": "build/set-shortcut-working-directory.vbs",
+      "to": "set-shortcut-working-directory.vbs"
+    },
+    {
+      "from": "build/cloudflared/cloudflared.exe",
+      "to": "cloudflared/cloudflared.exe"
+    }
+  ],
+  "extraFiles": [
+    {
+      "from": "build/generated/launcher",
+      "to": "launcher"
+    }
+  ],
+  "win": {
+    "icon": "assets/app-icon.png",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "BusinessManager-Setup-${version}.${ext}",
+    "forceCodeSigning": true,
+    "verifyUpdateCodeSignature": true
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowElevation": true,
+    "allowToChangeInstallationDirectory": false,
+    "createDesktopShortcut": false,
+    "createStartMenuShortcut": false,
+    "deleteAppDataOnUninstall": false,
+    "runAfterFinish": false,
+    "include": "build/installer.nsh"
+  },
+  "publish": [
+    {
+      "provider": "generic",
+      "url": "https://updates.invalid/business-manager"
+    }
+  ]
+}

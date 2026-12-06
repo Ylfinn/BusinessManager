@@ -1,0 +1,60 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { POLICY, parseOptions, overlap, isDesktopMutation, combineMemorySamples, growthMetrics, summarizeGroups, expectedAuthenticationRejection, maximumKnownMemoryPeak } = require('./scale-ui-stability');
+assert.equal(parseOptions(['--fixture=fixture.json', '--sanity', '--minutes=2']).durationMs, 120000);
+assert.equal(parseOptions(['--fixture=fixture.json', '--hours=8', '--cross-month-evidence=index.json']).durationMs, 28800000);
+for (const args of [[], ['--fixture=x', '--hours=7', '--cross-month-evidence=x'], ['--fixture=x', '--minutes=2'],
+  ['--fixture=x', '--hours=8'], ['--fixture=x', '--sanity', '--skip-mobile'], ['--fixture=x', '--sanity', '--minutes=1'],
+  ['--fixture=x', '--sanity', '--process-bytes=99999999999']]) assert.throws(() => parseOptions(args));
+const ordinary = (times, successes = times.length) => ({ attempts: times.length, successes, times, feedback: [10, 15, 20] });
+const groups = new Map([['fast-list', ordinary(Array(3000).fill(10))], ['slow-collection', ordinary(Array(30).fill(2500))]]);
+assert.equal(summarizeGroups(groups, false).find(group => group.name === 'fast-list').passed, true);
+assert.equal(summarizeGroups(groups, false).find(group => group.name === 'slow-collection').passed, false, 'Fast lists cannot hide a slow collection group');
+assert.equal(summarizeGroups(new Map([['failed', ordinary(Array(30).fill(10), 29)]]), false)[0].passed, false);
+assert.equal(summarizeGroups(new Map([['max', ordinary([...Array(29).fill(10), 5001])]]), false)[0].passed, false);
+assert.equal(summarizeGroups(new Map([['sanity', ordinary(Array(30).fill(10))]]), true)[0].passed, false, 'Sanity is never a performance pass');
+const start = 1000000, end = start + 8 * 3600000;
+const samples = Array.from({ length: 28801 }, (_, index) => ({ at: start + index * 1000, complete: true,
+  workingSetBytes: 1000000000, privateBytes: 1100000000 }));
+const stable = growthMetrics(samples, start, end);
+assert.equal(stable.passed, true); assert.equal(stable.first.samples, 1801); assert.equal(stable.last.samples, 1801);
+const leak = samples.map(row => row.at >= end - POLICY.windowMinutes * 60000 ? { ...row, privateBytes: 1320000000 } : row);
+assert.equal(growthMetrics(leak, start, end).passed, false, 'A 20% private-byte leak is not hidden by stable WS');
+const boundary = samples.map(row => row.at >= end - POLICY.windowMinutes * 60000 ? { ...row, workingSetBytes: 1100000000, privateBytes: 1210000000 } : row);
+assert.equal(growthMetrics(boundary, start, end).passed, true, 'An exact 10% increase is checked with integer bytes, not a floating point tolerance');
+assert.equal(growthMetrics(samples.filter(row => row.at < end - 3600000), start, end).passed, false, 'Missing final samples cannot pass');
+assert.equal(growthMetrics(samples.map(row => ({ ...row, complete: false })), start, end).passed, false, 'Missing mobile/browser memory cannot pass as zero');
+assert.equal(growthMetrics(samples, start, end, true).passed, false);
+assert.deepEqual(overlap({ startedAt: 10, endedAt: 20 }, { startedAt: 15, endedAt: 18 }, { startedAt: 17, endedAt: 30 }), { startedAt: 17, endedAt: 18, durationMs: 1 });
+assert.equal(overlap({ startedAt: 10, endedAt: 20 }, { startedAt: 21, endedAt: 25 }, { startedAt: 1, endedAt: 30 }), null, 'A long task lifecycle is not an actual writer/copy overlap');
+assert.equal(isDesktopMutation({ method: 'mutateAiStore', action: 'reminder-run-complete' }), false, 'Background AI cannot stand in for a desktop business mutation');
+assert.equal(isDesktopMutation({ method: 'mutateAiStore', action: 'desktop-shadow' }), false);
+assert.equal(isDesktopMutation({ method: 'mutateMobileOrderCreateInDatabase' }), false);
+assert.equal(isDesktopMutation({ method: 'mutateOrderPaymentInDatabase' }), true);
+assert.equal(isDesktopMutation({ method: 'mutateActionInDatabase', action: 'desktop-return-save' }), true);
+const desktop = { source: 'windows-descendant-processes', at: 50000, complete: true, workingSetBytes: 700000000, privateBytes: 600000000 };
+const mobile = { source: 'windows-descendant-processes', at: 49950, complete: true, workingSetBytes: 500000000, privateBytes: 400000000 };
+const combined = combineMemorySamples(desktop, mobile, 80000000);
+assert.equal(combined.complete, true); assert.equal(combined.workingSetBytes, 1200000000); assert.equal(combined.privateBytes, 1000000000);
+assert.equal(combined.mobileAgeMs, 50); assert.equal(combined.apiDriverRssBytes, 80000000, 'The API driver stays diagnostic, outside the application byte sum');
+assert.equal(combineMemorySamples({ ...desktop, complete: false }, mobile).complete, false, 'A root-only desktop sample cannot pass as a complete tree');
+assert.equal(combineMemorySamples(desktop, { ...mobile, complete: false }).complete, false, 'A new incomplete mobile sample cannot be replaced by an earlier good sample');
+const absentMobile = combineMemorySamples(desktop, null);
+assert.equal(absentMobile.complete, false); assert.equal(absentMobile.workingSetBytes, null); assert.equal(absentMobile.privateBytes, null, 'Missing mobile memory is not zero bytes');
+for (const at of [34999, 65001]) {
+  const stale = combineMemorySamples(desktop, { ...mobile, at });
+  assert.equal(stale.complete, false); assert.equal(stale.workingSetBytes, null, 'Distant samples in either time direction must not create a combined peak');
+}
+assert.equal(combineMemorySamples(desktop, { ...mobile, at: 35000 }).complete, true);
+assert.equal(combineMemorySamples(desktop, { ...mobile, privateBytes: undefined }).complete, false);
+assert.equal(combineMemorySamples(desktop, { ...mobile, workingSetBytes: 0 }).complete, false);
+assert.equal(combineMemorySamples(desktop, { ...mobile, source: 'unverified-root-only' }).complete, false);
+assert.equal(expectedAuthenticationRejection({code:'AUTH_REQUIRED',message:'fixture'}),true);
+assert.equal(expectedAuthenticationRejection({message:"Error invoking remote method 'app:get-state': Error: AUTH_REQUIRED: 请先登录。"}),true);
+assert.equal(expectedAuthenticationRejection({code:'DB_RPC_TIMEOUT',message:'Earlier AUTH_REQUIRED was quoted by a failure'}),false);
+assert.equal(expectedAuthenticationRejection({message:'Earlier SESSION_EXPIRED was quoted by a failure'}),false);
+assert.equal(expectedAuthenticationRejection({code:'NOT_AUTH_REQUIRED'}),false);
+assert.equal(maximumKnownMemoryPeak({desktopWorkingSetBytes:3*1024**3,combinedWorkingSetBytes:null})>POLICY.processBytes,true);
+assert.equal(maximumKnownMemoryPeak({mobilePrivateBytes:3*1024**3,combinedPrivateBytes:1.25*1024**3})>POLICY.processBytes,true);
+assert.equal(maximumKnownMemoryPeak({desktopWorkingSetBytes:0.5*1024**3,mobileWorkingSetBytes:0.75*1024**3,combinedWorkingSetBytes:1.25*1024**3})<=POLICY.processBytes,true);
+console.log('SCALE_UI_STABILITY_POLICY_PASS');

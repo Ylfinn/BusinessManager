@@ -1,0 +1,498 @@
+{
+  "status": "historical-baseline-inventory",
+  "sourceSchemaSha256": "b36b5dc87ffd3851e580cca5e2821055bbbd2350b6c6b667f0c19284a2023c74",
+  "sourceSchemaVersion": 17,
+  "targetSchemaVersion": 17,
+  "targetBackupVersion": 8,
+  "tableCount": 37,
+  "columnCount": 142,
+  "sqlTables": {
+    "sales_representative": {
+      "columns": [
+        "base_salary"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "sales_rep_salary_history": {
+      "columns": [
+        "base_salary"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "customer": {
+      "columns": [
+        "return_balance",
+        "commission_balance"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "customer_commission_settlement": {
+      "columns": [
+        "amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "commission_rule_tier": {
+      "columns": [
+        "min_amount",
+        "max_amount",
+        "bonus_amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "commission_rule_component": {
+      "columns": [
+        "amount",
+        "threshold_amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "customer_commission_ledger": {
+      "columns": [
+        "base_amount",
+        "earned_amount",
+        "deduction_amount",
+        "wallet_amount",
+        "offline_amount",
+        "deferred_amount",
+        "recovery_amount",
+        "balance_delta",
+        "recovery_delta"
+      ],
+      "currencyResolution": "stored-currency-column",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "customer_commission_account": {
+      "columns": [
+        "available_balance",
+        "recovery_balance"
+      ],
+      "currencyResolution": "stored-currency-column",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "customer_commission_payable": {
+      "columns": [
+        "base_amount",
+        "gross_earned",
+        "instant_deduction",
+        "wallet_credited",
+        "offline_paid",
+        "recovery_amount",
+        "adjustment_amount",
+        "net_payable"
+      ],
+      "currencyResolution": "stored-currency-column",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "customer_commission_payable_item": {
+      "columns": [
+        "amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "customer_commission_adjustment": {
+      "columns": [
+        "amount"
+      ],
+      "currencyResolution": "stored-currency-column",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "goods": {
+      "columns": [
+        "price"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "sales_order": {
+      "columns": [
+        "order_amount",
+        "payable_amount",
+        "paid_amount",
+        "arrears_amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "sales_order_item": {
+      "columns": [
+        "unit_price",
+        "amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "order_payment": {
+      "columns": [
+        "amount",
+        "cash_amount",
+        "return_deduction",
+        "commission_deduction",
+        "commission_balance_deduction",
+        "commission_auto_deduction",
+        "remaining",
+        "commission_earned",
+        "commission_wallet_credit",
+        "commission_deferred",
+        "commission_recovery_applied"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "order_payment_item_allocation": {
+      "columns": [
+        "payment_amount",
+        "commission_base",
+        "commission_amount",
+        "commission_earned",
+        "commission_deduction",
+        "commission_wallet_credit",
+        "commission_deferred",
+        "commission_recovery_applied"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "order_payment_tender": {
+      "columns": [
+        "amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "return_order": {
+      "columns": [
+        "deduction_amount",
+        "commission_reversal",
+        "commission_recovery"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "return_order_item": {
+      "columns": [
+        "unit_price",
+        "amount",
+        "original_commission_earned",
+        "commission_reversal"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "financial_adjustment": {
+      "columns": [
+        "order_amount",
+        "payable_amount",
+        "cash_amount",
+        "return_deduction",
+        "commission_deduction",
+        "customer_commission",
+        "sales_commission"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "daily_financial_summary": {
+      "columns": [
+        "order_amount",
+        "payable_amount",
+        "arrears_amount",
+        "cash_amount",
+        "paid_amount",
+        "past_payment",
+        "return_deduction",
+        "commission_deduction",
+        "returns_amount"
+      ],
+      "currencyResolution": "rebuild-from-source-by-currency",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "customer_period_summary": {
+      "columns": [
+        "order_amount",
+        "payable_amount",
+        "arrears",
+        "returns_amount",
+        "paid_amount",
+        "commission_deduction",
+        "return_deduction",
+        "past_payment",
+        "payment_commission",
+        "return_commission"
+      ],
+      "currencyResolution": "rebuild-from-source-by-currency",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "sales_rep_period_summary": {
+      "columns": [
+        "order_amount",
+        "payable_amount",
+        "arrears",
+        "returns_amount",
+        "paid_amount",
+        "commission_deduction",
+        "return_deduction",
+        "past_payment",
+        "payment_commission",
+        "return_commission",
+        "return_commission_base"
+      ],
+      "currencyResolution": "rebuild-from-source-by-currency",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "goods_period_summary": {
+      "columns": [
+        "amount"
+      ],
+      "currencyResolution": "rebuild-from-source-by-currency",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "customer_arrears_summary": {
+      "columns": [
+        "arrears"
+      ],
+      "currencyResolution": "rebuild-from-source-by-currency",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "sample_record_item": {
+      "columns": [
+        "unit_price",
+        "amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "inventory_move_item": {
+      "columns": [
+        "unit_price",
+        "amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "goods_price_history": {
+      "columns": [
+        "before_price",
+        "after_price"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "finance_account": {
+      "columns": [
+        "opening_balance"
+      ],
+      "currencyResolution": "stored-currency-column",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "finance_transaction": {
+      "columns": [
+        "amount"
+      ],
+      "currencyResolution": "stored-currency-column",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "finance_transaction_allocation": {
+      "columns": [
+        "amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "finance_reconciliation": {
+      "columns": [
+        "system_balance",
+        "actual_balance",
+        "difference"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "finance_period_account_snapshot": {
+      "columns": [
+        "carried_opening_balance",
+        "opening_adjustment",
+        "adjusted_opening_balance",
+        "income_amount",
+        "expense_amount",
+        "transfer_in_amount",
+        "transfer_out_amount",
+        "reconciliation_adjustment",
+        "reversal_adjustment",
+        "closing_balance",
+        "actual_balance"
+      ],
+      "currencyResolution": "stored-currency-column",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "commission_return_state": {
+      "columns": [
+        "earned_amount",
+        "instant_amount",
+        "wallet_amount",
+        "deferred_amount",
+        "deferred_recovery_amount",
+        "component_amount",
+        "recovery_applied",
+        "base_amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "commission_allocation_correction": {
+      "columns": [
+        "earned_amount",
+        "instant_amount",
+        "wallet_amount",
+        "deferred_amount",
+        "recovery_amount"
+      ],
+      "currencyResolution": "parent-or-immutable-snapshot-required",
+      "status": "columns-inventoried; currency resolver pending"
+    },
+    "commission_rule_version": {
+      "columns": [
+        "money_step"
+      ],
+      "currencyResolution": "stored-currency-column",
+      "status": "preview rescales SQL step and snapshot_json; preserves legacy rounding and effective date; runtime pending"
+    },
+    "customer_return_account": {
+      "columns": [
+        "available_balance"
+      ],
+      "currencyResolution": "stored-currency-column",
+      "status": "live per-currency account, explicitly amount_format_version1; minor-unit activation pending"
+    }
+  },
+  "jsonFields": {
+    "goods": [
+      "price",
+      "originalPrice",
+      "basePrice",
+      "listPrice"
+    ],
+    "orders": [
+      "orderAmount",
+      "payableAmount",
+      "paidAmount",
+      "arrearsAmount"
+    ],
+    "items": [
+      "unitPrice",
+      "amount",
+      "originalPrice",
+      "discountedPrice",
+      "originalCommissionEarned",
+      "commissionReversal"
+    ],
+    "payments": [
+      "amount",
+      "cashAmount",
+      "actualAmount",
+      "actualPaidAmount",
+      "returnDeduction",
+      "returnDeductionAmount",
+      "refundDeduction",
+      "refundDeductionAmount",
+      "commissionDeduction",
+      "commissionDeductionAmount",
+      "commissionBalanceDeduction",
+      "commissionAutoDeduction",
+      "remaining",
+      "commissionEarned",
+      "commissionWalletCredit",
+      "commissionDeferred",
+      "commissionRecoveryApplied"
+    ],
+    "allocations": [
+      "paymentAmount",
+      "commissionBase",
+      "commissionAmount",
+      "commissionEarned",
+      "commissionDeduction",
+      "commissionWalletCredit",
+      "commissionDeferred",
+      "commissionRecoveryApplied"
+    ],
+    "customers": [
+      "returnBalance",
+      "commissionBalance",
+      "commissionRecoveryBalance"
+    ],
+    "salesReps": [
+      "baseSalary",
+      "commissionRecoveryBalance"
+    ],
+    "salaryHistory": [
+      "baseSalary"
+    ],
+    "commissionRules": [
+      "minAmount",
+      "maxAmount",
+      "bonusAmount",
+      "amount",
+      "thresholdAmount",
+      "moneyStep"
+    ],
+    "returns": [
+      "deductionAmount",
+      "currentUnitPrice",
+      "manualUnitPrice",
+      "priceDifference",
+      "commissionReversal",
+      "commissionRecovery"
+    ],
+    "priceHistory": [
+      "beforePrice",
+      "afterPrice"
+    ],
+    "financialAdjustments": [
+      "orderAmount",
+      "payableAmount",
+      "cashAmount",
+      "returnDeduction",
+      "commissionDeduction",
+      "customerCommission",
+      "salesCommission"
+    ]
+  },
+  "additionalJsonContainers": [
+    "payload_json",
+    "commission_rule_snapshot_json",
+    "commission_snapshot_json",
+    "rule_json",
+    "settings_json.commissionSetup",
+    "detail_json.before",
+    "detail_json.after",
+    "detail_json.detail"
+  ],
+  "excluded": [
+    "id",
+    "quantity",
+    "stock",
+    "rate",
+    "rateScale",
+    "rateBps",
+    "discount",
+    "exchangeRate",
+    "revision",
+    "version",
+    "line_index",
+    "customer_return_account_state.legacy_balance is immutable version-1 review evidence, not a current account balance"
+  ],
+  "historicalOpenItems": [
+    "Map each JSON container to a typed document instead of rewriting every matching key recursively.",
+    "Resolve original currency or add record to administrator evidence review; do not assume current company currency.",
+    "Replace mixed-currency summary keys and queries together before enabling v2.",
+    "Define API decimal-string codecs by action/query result and include amount format metadata."
+  ],
+  "currentInventory": "MONEY_V2_CURRENT_SURFACES.json"
+}

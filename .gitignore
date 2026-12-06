@@ -1,0 +1,71 @@
+# Dependencies
+node_modules/
+cloud/worker/node_modules/
+cloud/worker/.wrangler/
+cloud/worker/.dev.vars
+cloud/site/.wrangler/
+cloud/site/.wrangler-dry-run/
+.wrangler-dry-run/
+.wrangler-*-dry-run/
+.wrangler-dry-run-*/
+
+# Build output
+dist/
+build/
+out/
+release/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.ppk
+id_rsa
+id_dsa
+credentials.json
+credentials.*.json
+service-account*.json
+secrets/
+
+# Local databases and business data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.csv
+*.xls
+*.xlsx
+exports/
+backups/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test/runtime artifacts
+.codex-remote-attachments/
+.test-user-data/
+.test-user-data-full/
+.test-user-data-*/
+.test-artifacts/
+.test-nsis-*/
+.real-nsis-maintenance-*/
+.tmp-*/
+temp_function.txt

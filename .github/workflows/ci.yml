@@ -1,0 +1,198 @@
+name: Continuous Integration
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  public-site:
+    if: github.event_name == 'pull_request'
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            cloud/site/package-lock.json
+
+            cloud/dashboard/package-lock.json
+            vendor/test-runner/package-lock.json
+      - name: Install public-site test runtimes
+        shell: cmd
+        run: |
+          call npm.cmd ci --prefix cloud\site || exit /b 1
+          call npm.cmd ci --prefix cloud\dashboard || exit /b 1
+          call npm.cmd ci --prefix vendor\test-runner || exit /b 1
+      - name: Build, test and dry-run the public site
+        shell: cmd
+        run: call npm.cmd run cloud:site:check || exit /b 1
+
+  pull-request:
+    if: github.event_name == 'pull_request'
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            vendor/native-sqlite/package-lock.json
+            vendor/sqljs/package-lock.json
+            vendor/qr-runtime/package-lock.json
+            vendor/mobile-security/package-lock.json
+            vendor/ai-runtime/package-lock.json
+            vendor/update-runtime/package-lock.json
+            vendor/builder-runtime/package-lock.json
+            vendor/test-runner/package-lock.json
+      - name: Install test runtimes
+        shell: cmd
+        run: |
+          call npm.cmd ci --prefix vendor\native-sqlite || exit /b 1
+          call npm.cmd ci --prefix vendor\sqljs || exit /b 1
+          call npm.cmd ci --prefix vendor\qr-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\mobile-security || exit /b 1
+          call npm.cmd ci --prefix vendor\ai-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\update-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\builder-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\test-runner || exit /b 1
+          call npm.cmd run rebuild:native-sqlite || exit /b 1
+      - name: Syntax and focused security regression
+        shell: cmd
+        run: |
+          node --check src\main.js || exit /b 1
+          node --check src\store.js || exit /b 1
+          node --check src\mobile-server.js || exit /b 1
+          call npm.cmd run test:business-invariants || exit /b 1
+          call npm.cmd run test:data-scope || exit /b 1
+          call npm.cmd run test:rate-limit || exit /b 1
+          call npm.cmd run test:admin-recovery || exit /b 1
+          call npm.cmd run test:update || exit /b 1
+          call npm.cmd run test:diagnostics || exit /b 1
+          call npm.cmd run test:lifecycle || exit /b 1
+          call npm.cmd run test:mobile || exit /b 1
+          call npm.cmd run test:accessibility || exit /b 1
+          call npm.cmd run test:smoke || exit /b 1
+
+  main-regression:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            cloud/worker/package-lock.json
+            cloud/release-gateway/package-lock.json
+            cloud/site/package-lock.json
+
+            cloud/dashboard/package-lock.json
+            vendor/native-sqlite/package-lock.json
+            vendor/sqljs/package-lock.json
+            vendor/qr-runtime/package-lock.json
+            vendor/mobile-security/package-lock.json
+            vendor/ai-runtime/package-lock.json
+            vendor/update-runtime/package-lock.json
+            vendor/builder-runtime/package-lock.json
+            vendor/test-runner/package-lock.json
+      - name: Install all test runtimes
+        shell: cmd
+        run: |
+          call npm.cmd ci --prefix cloud\worker || exit /b 1
+          call npm.cmd ci --prefix cloud\release-gateway || exit /b 1
+          call npm.cmd ci --prefix cloud\site || exit /b 1
+          call npm.cmd ci --prefix cloud\dashboard || exit /b 1
+          call npm.cmd ci --prefix vendor\native-sqlite || exit /b 1
+          call npm.cmd ci --prefix vendor\sqljs || exit /b 1
+          call npm.cmd ci --prefix vendor\qr-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\mobile-security || exit /b 1
+          call npm.cmd ci --prefix vendor\ai-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\update-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\builder-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\test-runner || exit /b 1
+          call npm.cmd run rebuild:native-sqlite || exit /b 1
+      - name: Full regression without packaging
+        shell: cmd
+        run: |
+          call npm.cmd run test:all || exit /b 1
+          call npm.cmd --prefix cloud\release-gateway run check || exit /b 1
+
+  nightly:
+    if: github.event_name == 'schedule'
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            cloud/worker/package-lock.json
+            cloud/release-gateway/package-lock.json
+            cloud/site/package-lock.json
+
+            cloud/dashboard/package-lock.json
+            vendor/native-sqlite/package-lock.json
+            vendor/sqljs/package-lock.json
+            vendor/qr-runtime/package-lock.json
+            vendor/mobile-security/package-lock.json
+            vendor/ai-runtime/package-lock.json
+            vendor/update-runtime/package-lock.json
+            vendor/builder-runtime/package-lock.json
+            vendor/ui-motion/package-lock.json
+            vendor/test-runner/package-lock.json
+      - name: Install nightly runtimes
+        shell: cmd
+        run: |
+          call npm.cmd ci --prefix cloud\worker || exit /b 1
+          call npm.cmd ci --prefix cloud\release-gateway || exit /b 1
+          call npm.cmd ci --prefix cloud\site || exit /b 1
+          call npm.cmd ci --prefix cloud\dashboard || exit /b 1
+          call npm.cmd ci --prefix vendor\native-sqlite || exit /b 1
+          call npm.cmd ci --prefix vendor\sqljs || exit /b 1
+          call npm.cmd ci --prefix vendor\qr-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\mobile-security || exit /b 1
+          call npm.cmd ci --prefix vendor\ai-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\update-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\builder-runtime || exit /b 1
+          call npm.cmd ci --prefix vendor\ui-motion || exit /b 1
+          call npm.cmd ci --prefix vendor\test-runner || exit /b 1
+      - name: Maximum data-volume and parallel cloud regression
+        shell: cmd
+        run: |
+          call npm.cmd run test:stress:max || exit /b 1
+          call npm.cmd run test:cloud:parallel || exit /b 1
+      - name: Dependency security audit
+        shell: cmd
+        run: |
+          call npm.cmd run audit:vendor || exit /b 1
+          call npm.cmd run audit:native-sqlite || exit /b 1
+          call npm.cmd run audit:qr-runtime || exit /b 1
+          call npm.cmd run audit:mobile-security || exit /b 1
+          call npm.cmd run audit:ai-runtime || exit /b 1
+          call npm.cmd run audit:update-runtime || exit /b 1
+          call npm.cmd run audit:builder-runtime || exit /b 1
+          call npm.cmd run audit:site || exit /b 1
+          call npm.cmd audit --prefix vendor\ui-motion --audit-level=moderate || exit /b 1
+          call npm.cmd audit --prefix cloud\dashboard --audit-level=moderate || exit /b 1
+          call npm.cmd audit --prefix cloud\release-gateway --audit-level=moderate || exit /b 1
+          call npm.cmd audit --prefix cloud\worker --audit-level=moderate || exit /b 1

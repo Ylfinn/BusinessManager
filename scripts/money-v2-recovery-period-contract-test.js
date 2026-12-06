@@ -1,0 +1,57 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const native=process.argv.includes('--native');
+if(native&&!process.versions.electron){const r=require('node:child_process').spawnSync(require('../vendor/test-runner/node_modules/electron'),[__filename,...process.argv.slice(2)],{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},windowsHide:true,stdio:'inherit'});process.exit(r.status??1);}
+(async()=>{
+  const f=await require('./fixtures/money-v2-runtime.cjs').createMoneyV2RuntimeFixture({currency:'NGN',native});
+  console.log('Recovery contract fixture: '+f.root);
+  const {store}=f,RealDate=Date;let now=RealDate.parse('2026-06-15T12:00:00.000Z');
+  global.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}};
+  const action=(name,payload)=>store.mutateActionInDatabase(name,{...payload,actor:'admin',actorId:1});
+  const commission=(name,payload)=>store.mutateCustomerCommissionInDatabase('desktop-commission-'+name,{...payload,actor:'admin',actorId:1});
+  const finance=(name,payload)=>store.mutateFinanceInDatabase('desktop-finance-'+name,{...payload,actorId:1});
+  const draft=await commission('setup-revise',{});
+  await commission('rule-save',{versionId:draft.versionId,name:'Original paid product rule',currencyCode:'NGN',type:'product_rate',basis:'actual_payment',fulfillmentType:'monthly'});
+  await commission('setup-confirm',{versionId:draft.versionId,confirmed:true});
+  const category=await action('desktop-goods-category-save',{name:'Contract goods'});
+  await action('desktop-sales-rep-save',{name:'Rep',baseSalary:'0',commissionRate:0});
+  await action('desktop-customer-save',{name:'Buyer',salesRep:'Rep',returnBalance:'0',commissionBalance:'0'});
+  const goods=[];
+  for(const [name,price,size] of [['Priced item','1000','8'],['Zero-price item','0','10']])goods.push(await action('desktop-goods-save',{categoryId:category.id,name,size,color:'NATURE',originalPrice:price,stock:10,customerCommissionRate:0.1}));
+  await finance('account-save',{name:'Bank',accountType:'cash',currency:'NGN',openingBalance:'0',openingDate:'2026-01-01'});
+  const accountId=f.readTable('finance_account')[0].id;
+  await finance('link-toggle',{enabled:1});
+  const order=(await store.mutateDesktopOrderCreateInDatabase({customer:'Buyer',items:goods.map(row=>({goodsId:row.id,quantity:1})),actor:'admin'})).order;
+  await store.mutateOrderPaymentInDatabase({orderNo:order.orderNo,cashAmount:'1000',paymentTenders:[{method:'现金',amount:'1000',financeAccountId:accountId}],collection:true,actor:'admin',actorId:1});
+  now=RealDate.parse('2026-07-02T12:00:00.000Z');
+  await commission('period-generate',{period:'2026-06'});await commission('period-review',{period:'2026-06',reason:'Verified original commission'});
+  const due=f.readTable('customer_commission_payable')[0];assert.equal(due.net_payable,10000);
+  await commission('payable-settle',{payableId:due.id,settlementType:'offline_paid',paymentChannel:'finance_account',financeAccountId:accountId,reason:'Actual original commission paid'});
+  await commission('period-close',{period:'2026-06',reason:'Closed'});
+  const returned=(index,price)=>action('desktop-return-save',{sourceOrderNo:order.orderNo,customer:'Buyer',items:[{goodsId:goods[index].id,sourceOrderLineId:order.items.find(row=>row.goodsId===goods[index].id).lineId,quantity:1,unitPrice:price,size:index?'10':'8',color:'NATURE'}]});
+  await returned(0,'1000');
+  const before=f.readTable('commission_return_state');assert.equal(before.reduce((sum,row)=>sum+row.deferred_recovery_amount,0),10000);
+  assert(before.some(row=>Object.keys(JSON.parse(row.period_targets_json)).length>0));
+  const financeBefore=f.readTable('finance_transaction'),ledgerBefore=f.readTable('customer_commission_ledger');
+  await finance('link-toggle',{enabled:0});
+  await returned(1,'0');
+  const after=f.readTable('commission_return_state');
+  const zeroPriceLine=after.find(row=>row.order_line_id===order.items.find(row=>row.goodsId===goods[1].id).lineId);
+  assert(zeroPriceLine,'zero-priced returned line retains its cumulative commission state');
+  const zeroPriceTargets=JSON.parse(zeroPriceLine.period_targets_json);
+  assert(Object.values(zeroPriceTargets).every(target=>Object.values(target).every(value=>Number(value)===0)),
+    'zero-priced return creates no commission, tier, or recovery amount');
+  assert.equal(after.reduce((sum,row)=>sum+row.deferred_recovery_amount,0),10000);
+  assert.deepEqual(f.readTable('finance_transaction'),financeBefore);assert.deepEqual(f.readTable('customer_commission_ledger'),ledgerBefore);
+  assert.equal(f.readTable('customer_commission_account')[0].recovery_balance,10000);
+  assert.equal(f.readTable('customer_return_account')[0].available_balance,100000);
+  assert(f.readTable('goods').every(row=>row.stock===10));
+  const backup=(await store.queryBusinessBackupSnapshot()).snapshot;
+  await store.queryBusinessBackupInfo(backup);
+  await require('./fixtures/backup-integrity.cjs').rejectsResignedBackup(store,backup,snapshot=>{
+    const tables=Object.assign({},...Object.values(snapshot.modules).map(module=>module.tables));
+    tables.commission_return_state.find(row=>row.deferred_recovery_amount>0).deferred_recovery_amount=0;
+  },/累计递延追偿.*台账/);
+  fs.writeFileSync(path.join(f.root,'recovery-contract.json'),JSON.stringify({passed:true,engine:native?'native':'sqljs',cumulativeRecovery:10000,currentRecovery:10000,returnCredit:100000,bankUnchanged:true,commissionLedgerUnchanged:true,stockRestored:true,legitimateEmptyPeriods:true},null,2));
+  global.Date=RealDate;console.log('MONEY_V2_RECOVERY_PERIOD_CONTRACT_PASS '+(native?'native':'sqljs'));
+})().catch(error=>{console.error(error.stack);process.exitCode=1;});

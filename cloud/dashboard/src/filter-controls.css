@@ -1,0 +1,48 @@
+/* Same rounded surfaces and blue selection as desktop smart-select/date-picker. */
+.filter-select,.filter-date-field{min-width:0;width:100%;position:relative;color:#1d1d1f;font-size:14px}
+.period-form .filter-select{min-width:112px}.period-form .filter-date-field{width:188px;max-width:100%}
+@media(max-width:767px){.period-form label:has(.filter-date-field){min-width:min(188px,100%)}.period-form .filter-date-field{width:100%}}
+.filter-select>select[hidden]{display:none!important}
+.filter-select-trigger,.filter-date-field{min-height:44px;border:1px solid #d2d2d7;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(242,244,247,.92));box-shadow:0 1px 0 rgba(255,255,255,.74) inset,0 6px 16px rgba(15,23,42,.04)}
+.sales-filter-form label input[type=search]{border:1px solid #d2d2d7;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(242,244,247,.92));box-shadow:0 1px 0 rgba(255,255,255,.74) inset,0 6px 16px rgba(15,23,42,.04);color:#1d1d1f;font-size:14px}
+.sales-filter-form label input[type=search]:focus{outline:0;border-color:#0a84ff;box-shadow:0 0 0 3px rgba(10,132,255,.16)}
+.filter-select-trigger{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:8px;padding:0 12px;color:inherit;font:inherit;text-align:left}
+.filter-select-trigger>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filter-select-caret{width:8px;height:8px;justify-self:end;border-right:2px solid #8a94a6;border-bottom:2px solid #8a94a6;transform:translateY(-2px) rotate(45deg)}
+.filter-select-trigger[aria-expanded=true] .filter-select-caret{transform:translateY(2px) rotate(225deg)}
+.filter-select-trigger:focus-visible,.filter-select-trigger[aria-expanded=true],.filter-date-field:focus-within{outline:0;border-color:#0a84ff;box-shadow:0 0 0 3px rgba(10,132,255,.16),0 10px 24px rgba(10,132,255,.08)}
+.filter-date-field{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center}
+.period-form .filter-date-field input,.sales-filter-form .filter-date-field input{width:100%;min-width:0;padding:0 0 0 12px;border:0;background:transparent;box-shadow:none;border-radius:10px;font:inherit;outline:0}
+.filter-calendar-trigger{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:#6b7280}
+.filter-calendar-trigger:hover{color:#0a84ff;background:rgba(10,132,255,.07)}
+.filter-calendar-icon{width:16px;height:15px;border:1.5px solid currentColor;border-radius:3px;position:relative}
+.filter-calendar-icon:before{content:"";position:absolute;left:-1px;right:-1px;top:3px;border-top:1.5px solid currentColor}
+.filter-calendar-icon:after{content:"";position:absolute;left:3px;right:3px;top:-4px;height:5px;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor}
+.filter-popup{position:fixed;z-index:2500;box-sizing:border-box;overflow:auto;border:1px solid rgba(148,163,184,.28);border-radius:14px;background:rgba(255,255,255,.98);box-shadow:0 18px 48px rgba(15,23,42,.18),0 4px 14px rgba(15,23,42,.08);backdrop-filter:blur(18px);color:#1d1d1f;font-size:14px;overscroll-behavior:contain}
+.filter-select-menu{padding:6px}
+.filter-select-option{width:100%;min-height:44px;display:block;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;font-weight:600;text-align:left;white-space:nowrap}
+.filter-select-option:hover,.filter-select-option:focus-visible{background:rgba(10,132,255,.1);color:#0655b8;outline:0}
+.filter-select-option[aria-selected=true]{background:rgba(10,132,255,.16);color:#064fa5}
+.filter-select-option[aria-selected=true]:after{content:"✓";float:right;margin-left:18px}
+.filter-calendar{padding:12px}
+.filter-calendar-head{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-bottom:8px}
+.filter-calendar-head strong{font-size:15px;text-align:center}
+.filter-calendar-head.day-view{grid-template-columns:88px minmax(0,1fr) 88px}.filter-calendar-navigation{display:flex}
+.filter-calendar-nav{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;font-size:25px;color:#6b7280}
+.filter-calendar-nav:hover{background:#edf5ff;color:#0a84ff}
+.filter-calendar-weekdays,.filter-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.filter-calendar-weekdays{padding-bottom:8px;border-bottom:1px solid #eef2f7;color:#6b7280;font-size:13px}
+.filter-calendar-days{padding-top:6px}
+.filter-calendar-day{width:100%;height:44px;min-width:0;padding:0;border:0;border-radius:9px;background:transparent;color:#4b5563;font:inherit}
+.filter-calendar-day.outside{color:#a8b2c1}
+.filter-calendar-day.today{color:#0a84ff;font-weight:700}
+.filter-calendar-day:hover,.filter-calendar-period:hover{background:#e8f2ff}
+.filter-calendar-day.selected,.filter-calendar-period.selected{color:#fff;background:#0a84ff;font-weight:650}
+.filter-calendar button:focus-visible{outline:2px solid #0a84ff;outline-offset:-2px}
+.filter-calendar-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.filter-calendar-period{min-height:44px;padding:7px;border:0;border-radius:9px;background:transparent;color:#4b5563;font:inherit}
+.filter-calendar-period:disabled{color:#b7c0cd;background:transparent;cursor:not-allowed}
+.filter-calendar-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;padding-top:6px;border-top:1px solid #eef2f7}
+.filter-calendar-shortcut{min-width:64px;min-height:44px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:#0a84ff;font:inherit}
+.filter-calendar-shortcut:hover{background:#edf5ff}
+@media(max-width:375px){.filter-calendar{padding:2px}.filter-calendar-head{padding:4px}.filter-calendar-weekdays{padding-top:4px}.filter-calendar-footer{padding:4px}}

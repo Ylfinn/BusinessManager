@@ -1,0 +1,45 @@
+const assert=require('node:assert/strict');
+const native=process.argv.includes('--native');
+if(native&&!process.versions.electron){const r=require('node:child_process').spawnSync(require('../vendor/test-runner/node_modules/electron'),[__filename,...process.argv.slice(2)],{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},windowsHide:true,stdio:'inherit'});process.exit(r.status??1);}
+(async()=>{
+  const f=await require('./fixtures/money-v2-runtime.cjs').createMoneyV2RuntimeFixture({currency:'NGN',native});const {store}=f;
+  const action=(name,payload)=>store.mutateActionInDatabase(name,{...payload,actor:'admin',actorId:1});
+  const draft=await store.mutateCustomerCommissionInDatabase('desktop-commission-setup-revise',{actor:'admin'});
+  const monthly=process.argv.includes('--monthly');
+  await store.mutateCustomerCommissionInDatabase('desktop-commission-rule-save',{versionId:draft.versionId,name:'Receipt basis',currencyCode:'NGN',type:'monthly_tier',basis:'actual_payment',fulfillmentType:'instant_deduction',tierAlgorithm:'volume',tiers:[{minAmount:'0',maxAmount:'5000',ratePercent:10},{minAmount:'5000',maxAmount:null,ratePercent:20}],actor:'admin'});
+  await store.mutateCustomerCommissionInDatabase('desktop-commission-setup-confirm',{versionId:draft.versionId,confirmed:true,actor:'admin'});
+  const category=await action('desktop-goods-category-save',{name:'Retained goods'});
+  await action('desktop-sales-rep-save',{name:'Rep',baseSalary:'0',commissionRate:0.1});
+  await action('desktop-customer-save',{name:'Buyer',salesRep:'Rep',returnBalance:'0',commissionBalance:'0'});
+  const goods=await action('desktop-goods-save',{categoryId:category.id,name:'Item',size:'8',color:'NATURE',originalPrice:'1000',stock:20,customerCommissionRate:0.1});
+  const order=(await store.mutateDesktopOrderCreateInDatabase({customer:'Buyer',items:[{goodsId:goods.id,quantity:10}],actor:'admin'})).order;
+  await store.mutateFinanceInDatabase('desktop-finance-account-save',{name:'Bank',accountType:'cash',currency:'NGN',openingBalance:'0',openingDate:'2026-01-01',actorId:1});
+  const accountId=f.readTable('finance_account')[0].id;
+  await store.mutateFinanceInDatabase('desktop-finance-link-toggle',{enabled:1,actorId:1});
+  const pay=amount=>store.mutateOrderPaymentInDatabase({orderNo:order.orderNo,cashAmount:amount,paymentTenders:[{method:'现金',amount,financeAccountId:accountId}],collection:true,actor:'admin',actorId:1});
+  const returned=quantity=>action('desktop-return-save',{sourceOrderNo:order.orderNo,customer:'Buyer',items:[{goodsId:goods.id,sourceOrderLineId:order.items[0].lineId,quantity,unitPrice:'1000',size:'8',color:'NATURE'}]});
+  const check=async (customerAmount,salesAmount)=>{
+    const customer=f.readTable('customer_commission_ledger').reduce((sum,row)=>sum+row.earned_amount,0);
+    assert.equal(customer,customerAmount,'customer commission must follow actual retained paid basis');
+    const sales=await store.queryDatabaseStats({module:'salesRepStats',filters:{currencyCode:'NGN'},pageSize:20});
+    assert.equal(sales.rows[0].commissionAmount,salesAmount,'sales commission must not recover commission on never-collected receivables');
+  };
+  await pay('1800');
+  const second=(await store.mutateDesktopOrderCreateInDatabase({customer:'Buyer',items:[{goodsId:goods.id,quantity:10}],actor:'admin'})).order;
+  await store.mutateOrderPaymentInDatabase({orderNo:second.orderNo,cashAmount:'4600',paymentTenders:[{method:'现金',amount:'4600',financeAccountId:accountId}],collection:true,actor:'admin',actorId:1});
+  await check(160000,80000);
+  console.log('MONTHLY_UPGRADE_BEFORE',f.root,JSON.stringify(f.readTable('order_payment').map(r=>({id:r.id,no:r.order_no,cash:r.cash_amount,auto:r.commission_auto_deduction,earned:r.commission_earned}))));
+  const result=await returned(10);
+  const account=()=>f.readTable('customer_commission_account').find(r=>r.currency_code==='NGN');
+  const earned=()=>f.readTable('customer_commission_ledger').reduce((n,r)=>n+r.earned_amount,0);
+  assert.equal(earned(),120000);assert.equal(account().recovery_balance,20000);
+  await check(120000,60000);
+  await action('desktop-return-delete',{id:result.row.id,returnNo:result.returnNo,sourceOrderNo:order.orderNo,customer:'Buyer',reason:'更正退货'});
+  assert.equal(earned(),160000);assert.equal(account().recovery_balance,0);
+  await check(160000,80000);
+  assert.equal(f.readTable('customer_return_account')[0].available_balance,0);
+  const again=await returned(10);assert.equal(again.row.deductionAmount,180000);assert.equal(again.row.commissionRecovery,20000);
+  assert.equal(earned(),120000);assert.equal(account().recovery_balance,20000);
+  await check(120000,60000);
+  console.log('MONTHLY_TIER_CANCEL_RERECORD_PASS',native?'native':'sqljs',f.root);
+})().catch(e=>{console.error(e.code,e.stack);process.exitCode=1;});

@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+(async()=>{
+  const SQL=await require('../vendor/sqljs/node_modules/sql.js')();const db=new SQL.Database();
+  const rows=(db,sql,params={})=>{const s=db.prepare(sql);try{s.bind(params);const r=[];while(s.step())r.push(s.getAsObject());return r;}finally{s.free();}};
+  db.run(fs.readFileSync(path.join(__dirname,'../database/schema.sql'),'utf8'));
+  db.run("INSERT INTO sqlite_sequence(name,seq) VALUES('sales_rep_salary_history',9000)");
+  require('../src/store/money-v2-schema').prepareMoneyV2Schema(db,rows);
+  assert.equal(rows(db,"SELECT seq FROM sqlite_sequence WHERE name='sales_rep_salary_history'")[0].seq,9000,'migration must preserve deleted salary history IDs');
+  require('../src/store/money-v2-schema').prepareMoneyV2Schema(db,rows);
+  assert.equal(rows(db,"SELECT seq FROM sqlite_sequence WHERE name='sales_rep_salary_history'")[0].seq,9000,'repeated preparation preserves high-water mark');
+  const statements=rows(db,"SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY CASE type WHEN 'table' THEN 0 WHEN 'view' THEN 1 WHEN 'index' THEN 2 ELSE 3 END,name").map(row=>row.sql.trim().replace(/\r\n/g,'\n')+';');
+  const content='-- Generated Money V2 schema '+require('../src/shared/money-contract').MONEY_V2_TARGET.databaseSchemaVersion+' blueprint. Use the protected migration workflow, never run against a live ledger.\nPRAGMA foreign_keys=ON;\n\n'+statements.join('\n\n')+'\n';
+  const target=path.join(__dirname,'../database/schema-v2.sql');
+  if(process.argv.includes('--write')) fs.writeFileSync(target,content,'utf8');
+  assert(fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n')===content,'schema-v2.sql must match the candidate runtime schema');
+  const replay=new SQL.Database();replay.run(content);
+  assert.deepEqual(rows(replay,'PRAGMA foreign_key_check'),[]);
+  const inspect=db=>rows(db,"SELECT name,type FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name");
+  assert.deepEqual(inspect(replay),inspect(db));
+  replay.close();db.close();console.log('MONEY_V2_SCHEMA_PASS');
+})().catch(error=>{console.error(error.stack);process.exitCode=1;});

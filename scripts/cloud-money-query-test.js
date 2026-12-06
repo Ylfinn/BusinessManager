@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict');
+(async()=>{
+  const {dashboardSnapshotQuery}=await import('../cloud/worker/src/dashboard-query.js');
+  const {validateMoneySnapshot}=await import('../cloud/worker/src/dashboard-money.js');
+  const payload={module:'inventorySituation',amountFormatVersion:2,amountEncoding:'decimal',currencyCode:null,total:2,rows:[{name:'USD item',currencyCode:'USD',total:3,value:'12.34'},{name:'NGN item',currencyCode:'NGN',total:2,value:'150.00'}],summary:{total:2,stock:5,value:null,currencyCode:null}};
+  const usd=dashboardSnapshotQuery('inventorySituation',new URLSearchParams({currencyCode:'USD'}),payload);
+  assert.equal(usd.rows.length,1);assert.equal(usd.summary.value,'12.34');assert.equal(usd.summary.stock,3);assert.equal(usd.summary.total,1);
+  const ngn=dashboardSnapshotQuery('inventorySituation',new URLSearchParams({currencyCode:'NGN'}),payload);assert.equal(ngn.summary.value,'150.00');
+  assert.equal(dashboardSnapshotQuery('inventorySituation',new URLSearchParams(),payload).source,'unavailable');
+  const partial=dashboardSnapshotQuery('inventorySituation',new URLSearchParams({currencyCode:'USD'}),{...payload,total:200,truncated:true});
+  assert.equal(partial.summary.value,null);assert.equal(partial.summaryComplete,false);assert(partial.queryNotice);
+  assert.throws(()=>validateMoneySnapshot({...payload,rows:[{currencyCode:'USD',amountEncoding:'minor-integer',value:1234}]}),/标记/);
+  assert.throws(()=>validateMoneySnapshot({...payload,rows:[{currencyCode:'USD',value:12.34}]}),/字符串/);
+  assert.throws(()=>validateMoneySnapshot({...payload,rows:[{currencyCode:'USD',value:'12.345'}]}),/小数/);
+  for(const price of [{invalid:123},[],{encoding:'exact-ratio',numerator:'1',denominator:'2'}])assert.throws(()=>validateMoneySnapshot({...payload,module:'goodsManage',rows:[{currencyCode:'USD',price}]}),/字符串/);
+  assert.throws(()=>dashboardSnapshotQuery('inventorySituation',new URLSearchParams(),{...payload,encoding:'exact-ratio',numerator:'1',denominator:'2'}),/原始佣金/);
+  assert.throws(()=>validateMoneySnapshot({...payload,module:'commissionStats',rows:[{currencyCode:'USD',commission:{invalid:123},amountFields:['commission']}]}),/字符串/);
+  const ratio=n=>({encoding:'exact-ratio',numerator:String(n),denominator:'1'});
+  const commissions={...payload,module:'customerAccounts',currencyCode:'USD',rows:[{name:'A',currencyCode:'USD',paymentCommission:ratio(100)},{name:'B',currencyCode:'USD',paymentCommission:ratio(200)}],summary:{paymentCommission:ratio(300)}};
+  const filtered=dashboardSnapshotQuery('customerAccounts',new URLSearchParams({search:'A',currencyCode:'USD'}),commissions);
+  assert.deepEqual(filtered.summary.paymentCommission,ratio(100));
+  const incomplete=dashboardSnapshotQuery('customerAccounts',new URLSearchParams({search:'A',currencyCode:'USD'}),{...commissions,total:100,truncated:true});
+  assert.equal(incomplete.summary.paymentCommission,null);assert.equal(incomplete.summaryComplete,false);
+  const overflow={...payload,currencyCode:'USD',rows:[{name:'x',currencyCode:'USD',value:'90071992547409.91'},{name:'x',currencyCode:'USD',value:'0.01'}],summary:{value:null}};
+  assert.throws(()=>dashboardSnapshotQuery('inventorySituation',new URLSearchParams({search:'x',currencyCode:'USD'}),overflow),/范围/);
+  console.log('CLOUD_MONEY_QUERY_PASS');
+})().catch(error=>{console.error(error.stack);process.exitCode=1;});

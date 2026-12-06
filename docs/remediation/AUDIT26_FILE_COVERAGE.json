@@ -1,0 +1,3480 @@
+{
+  "createdAt": "2026-10-09T04:08:37.371Z",
+  "sourceFreeze": {
+    "file": "dist/validation/audit26-20261009-f14/frozen-runtime.json",
+    "sha256": "107be58e5e8949423da7175cad5ee8471fce4f4fdb93d461b992fd155dd85789",
+    "runtimeFiles": 222,
+    "testScriptManifest": "dist/validation/audit26-20261009-f14/test-script-hashes.json",
+    "testScriptFiles": 280,
+    "supplementalManifest": "dist/validation/audit26-20261009-f14/supplemental-source.json",
+    "supplementalFiles": 34
+  },
+  "scope": "Primary runtime plus supplemental owned site/gateway/CI/configuration and dependency manifests; dependencies themselves are covered by lock audits and module tests.",
+  "files": [
+    {
+      "file": "build/installer.nsh",
+      "sha256": "5096bec932e1aa517ccecd0ec94e11ae29eba239af34b0b9d10e68cbf23a94ec",
+      "syntax": null,
+      "review": "full-file-and-patch-review",
+      "note": "Full prior file and current patch/caller review; new helper calls and every custom cleanup checked.",
+      "independentReviews": [
+        {
+          "scope": "F12 build/installer.nsh、installer-helper.ps1 与新清理专项的限定只读复核",
+          "evidence": "independent-cleanup-source-review.json",
+          "sha256": "5096bec932e1aa517ccecd0ec94e11ae29eba239af34b0b9d10e68cbf23a94ec",
+          "method": "read-only source/control-flow review and SHA256 comparison; no production or test code executed"
+        }
+      ],
+      "previousReview": {
+        "sha256": "5096bec932e1aa517ccecd0ec94e11ae29eba239af34b0b9d10e68cbf23a94ec",
+        "review": "full-file-and-patch-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/admin/app.js",
+      "sha256": "af5d9cbc8297cc9e0cddae3623df3db012cebb49765082defc55a2b243a8e8d1",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "af5d9cbc8297cc9e0cddae3623df3db012cebb49765082defc55a2b243a8e8d1",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/admin/config.js",
+      "sha256": "b268c301f6a7c6e6ea23cf3efae65d94bad78569865157e8f8d428c29788f7ab",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "b268c301f6a7c6e6ea23cf3efae65d94bad78569865157e8f8d428c29788f7ab",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/admin/icons.js",
+      "sha256": "31f388f97c3fea8e21a5c6bffa8b226f57e62e480796086c6821eb7d75abba93",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "31f388f97c3fea8e21a5c6bffa8b226f57e62e480796086c6821eb7d75abba93",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/admin/index.html",
+      "sha256": "314b73fed7998778dc2532373a3eb7f1d26451b027cafde76e321ebf23807717",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "314b73fed7998778dc2532373a3eb7f1d26451b027cafde76e321ebf23807717",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/admin/reauth-complete.html",
+      "sha256": "dd03a9358f984ea39f08516b5f78889b58f6d20e895162696e3dfacf9cbd854c",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "dd03a9358f984ea39f08516b5f78889b58f6d20e895162696e3dfacf9cbd854c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/admin/reauth-complete.js",
+      "sha256": "970e18ed2e059ebadda0df10eed57f7f4e77d07e15fa692f4ec3b4d41875dc0c",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "970e18ed2e059ebadda0df10eed57f7f4e77d07e15fa692f4ec3b4d41875dc0c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/admin/styles.css",
+      "sha256": "e27368de9a38fa10462a8db21d72a5767c0f37b374e6eb0ec0a968c590c4355d",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "e27368de9a38fa10462a8db21d72a5767c0f37b374e6eb0ec0a968c590c4355d",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/package-lock.json",
+      "sha256": "f7df42b390cef8dab10ce02343626a4d8622eaa8072993ab74797bc06e7ce736",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "f7df42b390cef8dab10ce02343626a4d8622eaa8072993ab74797bc06e7ce736",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/package.json",
+      "sha256": "1d934a86672b7b47f385c82628452eb6dfdc205a0e14a3704bf5220ab007e769",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1d934a86672b7b47f385c82628452eb6dfdc205a0e14a3704bf5220ab007e769",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/src/filter-controls.css",
+      "sha256": "08deec758e7cd286e43b21d58a94549f7a27acffeb62f9bf4a90be645c7152a4",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "08deec758e7cd286e43b21d58a94549f7a27acffeb62f9bf4a90be645c7152a4",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/src/filter-controls.ts",
+      "sha256": "9bfe0b826f377f7a655028e58f29cd8ba571886be10a9d24a0fd15a4ccd1f834",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "9bfe0b826f377f7a655028e58f29cd8ba571886be10a9d24a0fd15a4ccd1f834",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/src/goods-suggestions.ts",
+      "sha256": "173788e8832ab030bc2bcae7676bd730c30e9094cfe925e4ca8944adc71f2d18",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "173788e8832ab030bc2bcae7676bd730c30e9094cfe925e4ca8944adc71f2d18",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/src/main.ts",
+      "sha256": "e98e8c41c83dd1df3b8b2903e45151cf27657e523a55db4ce63467d3dc991f30",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "e98e8c41c83dd1df3b8b2903e45151cf27657e523a55db4ce63467d3dc991f30",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/src/styles.css",
+      "sha256": "3d466e987b3e60f10c29d93a3879d6128c2f43d5918da86f88a9757b91290a86",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3d466e987b3e60f10c29d93a3879d6128c2f43d5918da86f88a9757b91290a86",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/src/vite-env.d.ts",
+      "sha256": "21d9c220914a03cfc16029cf5ce74eb7f5a20575a0dd8a6d12d85f840fe24833",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "21d9c220914a03cfc16029cf5ce74eb7f5a20575a0dd8a6d12d85f840fe24833",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/src/worker-configuration.d.ts",
+      "sha256": "605395771cdd05665c7c4aa8160064303a38e13a2726703ca69c28e23fd8623b",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "605395771cdd05665c7c4aa8160064303a38e13a2726703ca69c28e23fd8623b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/src/worker.ts",
+      "sha256": "45cc8265f73d1a0f3c035032f856863cfc85a259b9a35c71da056231e9540d18",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "45cc8265f73d1a0f3c035032f856863cfc85a259b9a35c71da056231e9540d18",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/dashboard/src/workspace.css",
+      "sha256": "75f3ec61418522c555f42c5a6eda89bec7219de3c255efd5a1524ed24492e941",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "75f3ec61418522c555f42c5a6eda89bec7219de3c255efd5a1524ed24492e941",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/release-gateway/package-lock.json",
+      "sha256": "afada30569caec33feefb23e9d71e06c8241d90ad2278a640267ea98607112a3",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "afada30569caec33feefb23e9d71e06c8241d90ad2278a640267ea98607112a3",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/release-gateway/package.json",
+      "sha256": "df6d7d27d189d64fe75d333867636ec612fc71980d70204e5b8bdc3f8666dadc",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "df6d7d27d189d64fe75d333867636ec612fc71980d70204e5b8bdc3f8666dadc",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/site/package-lock.json",
+      "sha256": "cf0a724a48771cc157a1b4c882d8f8edde2b90d9164e758af3d62b5c15fb0af5",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "cf0a724a48771cc157a1b4c882d8f8edde2b90d9164e758af3d62b5c15fb0af5",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/site/package.json",
+      "sha256": "3aa5497129aed4cb10df8c6fce5788c0aba21412f0d85b05e9ffb81f1a83f31d",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3aa5497129aed4cb10df8c6fce5788c0aba21412f0d85b05e9ffb81f1a83f31d",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0001_initial.sql",
+      "sha256": "1f8e70ffb1c595dc69bbd11748356c521966e4f428545c8fc4e20689d14f9c97",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1f8e70ffb1c595dc69bbd11748356c521966e4f428545c8fc4e20689d14f9c97",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0002_device_identity.sql",
+      "sha256": "04fa545c779f1eeb925a6f11deb7e811a08cf4c506ce863280bc6adb2445e923",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "04fa545c779f1eeb925a6f11deb7e811a08cf4c506ce863280bc6adb2445e923",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0003_device_reactivation_limit.sql",
+      "sha256": "ed30a6a56c891a21a0ffe69856065b9f35b51c8fcd4813a3b409de7737e4e6dd",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ed30a6a56c891a21a0ffe69856065b9f35b51c8fcd4813a3b409de7737e4e6dd",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0004_seller_console.sql",
+      "sha256": "86ea5b8011a2d85746c63966b6c0426542df04533c82f2aec6708909be4c0267",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "86ea5b8011a2d85746c63966b6c0426542df04533c82f2aec6708909be4c0267",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0005_custom_license_expiry.sql",
+      "sha256": "6ec65e92b78098f04cda5c74cf365265ac8fc863f36d27531ada1cf035eb1282",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "6ec65e92b78098f04cda5c74cf365265ac8fc863f36d27531ada1cf035eb1282",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0006_release_semver.sql",
+      "sha256": "4137793fe353bd9c3b55909d9a160e56bd1a40c87b8902f6b828e759eee2bc03",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "4137793fe353bd9c3b55909d9a160e56bd1a40c87b8902f6b828e759eee2bc03",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0007_backup_integrity.sql",
+      "sha256": "d0045f98abbc69f993c3d93326a15e9b2c02b88b6c5a20857f6acccb694e5e49",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "d0045f98abbc69f993c3d93326a15e9b2c02b88b6c5a20857f6acccb694e5e49",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0008_device_transfer_policy.sql",
+      "sha256": "830dc0f276cdefd214ae16ddc9e19dad2b56032868faac1a27baacd4533073ee",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "830dc0f276cdefd214ae16ddc9e19dad2b56032868faac1a27baacd4533073ee",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0009_cloud_credentials.sql",
+      "sha256": "3bae7df4ab55cd8c3b7219c33fec7017aba1abb3f7d6e16ec32f5e9824a18bad",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3bae7df4ab55cd8c3b7219c33fec7017aba1abb3f7d6e16ec32f5e9824a18bad",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0010_dashboard.sql",
+      "sha256": "5b7708755854dd655bfe2e8ba3d74cc43b73783c8b40dd3f1a3035feb39b90b5",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "5b7708755854dd655bfe2e8ba3d74cc43b73783c8b40dd3f1a3035feb39b90b5",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0011_dashboard_password_session.sql",
+      "sha256": "94b1f7eb12a1a906f2a1e3a091b591372f40d37894d0c9e7ef7f05641e531cde",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "94b1f7eb12a1a906f2a1e3a091b591372f40d37894d0c9e7ef7f05641e531cde",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0012_dashboard_sync_cursor.sql",
+      "sha256": "ad255641c89ec3ebc296236b0c36185f7c522b0fc3486734c56f242b85275e64",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ad255641c89ec3ebc296236b0c36185f7c522b0fc3486734c56f242b85275e64",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0013_dashboard_sales_projection.sql",
+      "sha256": "3d00eb9c82e0b8116c747d18d9172fb3c66dbde92ed663db3c5ad4dd9647d8a9",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3d00eb9c82e0b8116c747d18d9172fb3c66dbde92ed663db3c5ad4dd9647d8a9",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0014_audit_remediation.sql",
+      "sha256": "35e6c6f478a7c6153656f707acddf9d5c8ed8873a7efdebc71790d6ac35ea876",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "35e6c6f478a7c6153656f707acddf9d5c8ed8873a7efdebc71790d6ac35ea876",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0015_remediation_operation_identity.sql",
+      "sha256": "ab64546f7dcc1f19bd5a4022e791085595c5779ac7a8e18580e506ad3f4cc3c1",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ab64546f7dcc1f19bd5a4022e791085595c5779ac7a8e18580e506ad3f4cc3c1",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0016_dashboard_ledger_generation.sql",
+      "sha256": "2b02821f09358fdbbdf9b229164db872e970f71470f5279005d4e59a432ea617",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "2b02821f09358fdbbdf9b229164db872e970f71470f5279005d4e59a432ea617",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0017_backup_ledger_generation.sql",
+      "sha256": "411d09c73fa25f6c68df90e8a37359e6c67abcd1293474d5d2b263178e20d507",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "411d09c73fa25f6c68df90e8a37359e6c67abcd1293474d5d2b263178e20d507",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0018_dashboard_primary_transfer.sql",
+      "sha256": "3c8e6652fa1879c8e6b89f85fe4c8d1f6dc3b7d0d98735d84bb566d226385547",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3c8e6652fa1879c8e6b89f85fe4c8d1f6dc3b7d0d98735d84bb566d226385547",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0019_ngn_remediation.sql",
+      "sha256": "93e77c09bd02d6e9ee5e9e1b13893a061e6f3ff3c881373ab73a568a9039ff10",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "93e77c09bd02d6e9ee5e9e1b13893a061e6f3ff3c881373ab73a568a9039ff10",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0020_dashboard_money_v2.sql",
+      "sha256": "1a7e876b8672f1964d1465e1492e04ba73ed089f5e3dfb24b80756424853eb4c",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1a7e876b8672f1964d1465e1492e04ba73ed089f5e3dfb24b80756424853eb4c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0021_release_data_contract.sql",
+      "sha256": "7566238764f61c705bc4f33daf66a53b6983663c1285454da70822a7e673c822",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "7566238764f61c705bc4f33daf66a53b6983663c1285454da70822a7e673c822",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/migrations/0022_audit26_authorization_operations.sql",
+      "sha256": "aed59aafb5dd62b877368a896f16ef27dbf9e2fc286f586beaddcd0237f590ea",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "aed59aafb5dd62b877368a896f16ef27dbf9e2fc286f586beaddcd0237f590ea",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/package-lock.json",
+      "sha256": "3b3c2bdefd8e9502b6c396f033106dbf59f0258175b63d5cb8e9fc3899ebdff9",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3b3c2bdefd8e9502b6c396f033106dbf59f0258175b63d5cb8e9fc3899ebdff9",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/package.json",
+      "sha256": "19c519151ad7966badba46b568a804a9ad9b4be5070a14503c4b3701b1675c91",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "19c519151ad7966badba46b568a804a9ad9b4be5070a14503c4b3701b1675c91",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/auth.js",
+      "sha256": "27e1bbc11436b33e5a184570b69cb1b5a368111eeb35841b4dc7b5bdbd8ccf4c",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "27e1bbc11436b33e5a184570b69cb1b5a368111eeb35841b4dc7b5bdbd8ccf4c",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/backup-upload-claims.js",
+      "sha256": "526f46e72bd393592799faa27e1cc2e6516352ce339614af7359dfc2ab8a2f8d",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "526f46e72bd393592799faa27e1cc2e6516352ce339614af7359dfc2ab8a2f8d",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/backups.js",
+      "sha256": "d4f1858d380bca6cd1ea46579a87dd6d60e1ad20aa09ebae4e71edc039b39895",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "d4f1858d380bca6cd1ea46579a87dd6d60e1ad20aa09ebae4e71edc039b39895",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/core.js",
+      "sha256": "ed01be0f2f3a6d954d96a8e7d154c2c652163a1aa1284fe082eab4e929a43968",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ed01be0f2f3a6d954d96a8e7d154c2c652163a1aa1284fe082eab4e929a43968",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/csv.js",
+      "sha256": "7bfbf881f140c589f90c36afb8e5bb6d7d44342211ac69ed54216d08d0c37cce",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "7bfbf881f140c589f90c36afb8e5bb6d7d44342211ac69ed54216d08d0c37cce",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/dashboard-money.js",
+      "sha256": "12cea4d930a9d4355442da3470115ca0090d30a22cb72fd91337d5880eefd181",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "12cea4d930a9d4355442da3470115ca0090d30a22cb72fd91337d5880eefd181",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/dashboard-query.js",
+      "sha256": "1cba840c83e006b37ed07f040a94d370276d6754780cd5e02adf13856341762c",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1cba840c83e006b37ed07f040a94d370276d6754780cd5e02adf13856341762c",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/dashboard-sales.js",
+      "sha256": "ddd2bf009545256104015daf99c23e3fa9b44b38f6a6d77027648a3ecc093fd8",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ddd2bf009545256104015daf99c23e3fa9b44b38f6a6d77027648a3ecc093fd8",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/dashboard.js",
+      "sha256": "a86f05d27d94c3d1aa7bdb1dadf1faaef9edfa01fe6781523566808c14bbbf4f",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "a86f05d27d94c3d1aa7bdb1dadf1faaef9edfa01fe6781523566808c14bbbf4f",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/index.js",
+      "sha256": "d3baee57d2a30b54ac5f2bd6be3099ea06fd990e5377270110cbcf4e81f689b0",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "d3baee57d2a30b54ac5f2bd6be3099ea06fd990e5377270110cbcf4e81f689b0",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/licenses.js",
+      "sha256": "054fc0ead29136a4a53862551086123bc6633f156b515a3e1071836cdeb303b3",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "054fc0ead29136a4a53862551086123bc6633f156b515a3e1071836cdeb303b3",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/release-manifest.js",
+      "sha256": "b9d03d145f77c575bb2e0c0e888f9576507d2707085ad66fb6d84daa4e7496ba",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "b9d03d145f77c575bb2e0c0e888f9576507d2707085ad66fb6d84daa4e7496ba",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/releases.js",
+      "sha256": "822002715c0242bd74e399f10c1fe4bb51c0bde25beadb1691f4ab8ff2de6d53",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "822002715c0242bd74e399f10c1fe4bb51c0bde25beadb1691f4ab8ff2de6d53",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/request-log.js",
+      "sha256": "1bf871f9b60352240d24ac66a21a143e1138f979ceb65cadba8126c66af8e6e2",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1bf871f9b60352240d24ac66a21a143e1138f979ceb65cadba8126c66af8e6e2",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/seller-console.js",
+      "sha256": "f708539a6f58bd323be07307289a29b3574cfa3ef3a828a4d24e39119d531fa7",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "f708539a6f58bd323be07307289a29b3574cfa3ef3a828a4d24e39119d531fa7",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/semver.js",
+      "sha256": "061543c9d133fa4ad661157ce6c47a17a572a5e1bda593f9e36c5e7e85068ba0",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "061543c9d133fa4ad661157ce6c47a17a572a5e1bda593f9e36c5e7e85068ba0",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "cloud/worker/src/worker-configuration.d.ts",
+      "sha256": "1485cafa6024a6c9298479e2e5d737947c0fef350ac9de1634eb7b148978ad02",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1485cafa6024a6c9298479e2e5d737947c0fef350ac9de1634eb7b148978ad02",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "database/schema-v2.sql",
+      "sha256": "3eb422bfbb020e7f3a7be8b15adee6489a900c13f42829441558025c640f3b02",
+      "syntax": null,
+      "review": "source-inventory-and-module-verification",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3eb422bfbb020e7f3a7be8b15adee6489a900c13f42829441558025c640f3b02",
+        "review": "source-inventory-and-module-verification",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "database/schema.sql",
+      "sha256": "1d8974113059afd799dfa7f184e3807ed65c505b39d564fe1c3d6576943d47c1",
+      "syntax": null,
+      "review": "source-inventory-and-module-verification",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1d8974113059afd799dfa7f184e3807ed65c505b39d564fe1c3d6576943d47c1",
+        "review": "source-inventory-and-module-verification",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "electron-builder.json",
+      "sha256": "a57700210ab11875bef69458a40d6e08ea7fc3a1b37a45f15a6f931477aa55d7",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "a57700210ab11875bef69458a40d6e08ea7fc3a1b37a45f15a6f931477aa55d7",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "launcher-src/installer-helper.ps1",
+      "sha256": "201e33063b6f7433657cab17065c0e62507abf1f808ab6d52d348a9b7d29d0fc",
+      "syntax": null,
+      "review": "full-file-and-patch-review",
+      "note": "Full file and patch review, including cleanup scope, literal paths, enumeration and removal order, legacy discovery and staging.",
+      "independentReviews": [
+        {
+          "scope": "F12 build/installer.nsh、installer-helper.ps1 与新清理专项的限定只读复核",
+          "evidence": "independent-cleanup-source-review.json",
+          "sha256": "201e33063b6f7433657cab17065c0e62507abf1f808ab6d52d348a9b7d29d0fc",
+          "method": "read-only source/control-flow review and SHA256 comparison; no production or test code executed"
+        }
+      ],
+      "previousReview": {
+        "sha256": "201e33063b6f7433657cab17065c0e62507abf1f808ab6d52d348a9b7d29d0fc",
+        "review": "full-file-and-patch-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "launcher-src/launcher.js",
+      "sha256": "8603f5ca907cf521290c0e28c482779cecd4763e0d379a63212c4d6891f3512d",
+      "syntax": true,
+      "review": "source-inventory-and-module-verification",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "8603f5ca907cf521290c0e28c482779cecd4763e0d379a63212c4d6891f3512d",
+        "review": "source-inventory-and-module-verification",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "launcher-src/package.json",
+      "sha256": "2f37eb3a3afadfe36df328cfb00976246ab863278f94a970ed6b96a16a391090",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "2f37eb3a3afadfe36df328cfb00976246ab863278f94a970ed6b96a16a391090",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "package.json",
+      "sha256": "4432594410b960ea5e5c99801da96237e9312b279abcda986c9dff1d83cb421e",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "4432594410b960ea5e5c99801da96237e9312b279abcda986c9dff1d83cb421e",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "scripts/build-nsis.js",
+      "sha256": "9a0a25757178fc66331f6c365b23970b56cc1d2a113162fe48c7f9b0ab9d8404",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "9a0a25757178fc66331f6c365b23970b56cc1d2a113162fe48c7f9b0ab9d8404",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "scripts/builder-preload.js",
+      "sha256": "307f2c55483728a67f0b37afd710f959e7b52e1bc9398ca5b88320a9d04e950c",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "307f2c55483728a67f0b37afd710f959e7b52e1bc9398ca5b88320a9d04e950c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "scripts/builder-proxy-compat.js",
+      "sha256": "17af3eee3f142c0900bbfa957c908b104a0986dcf0930ac49579400472132c71",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "17af3eee3f142c0900bbfa957c908b104a0986dcf0930ac49579400472132c71",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "scripts/prepare-launcher.js",
+      "sha256": "f370fff499c643e24548eddcad107ab4044e9bb31bece956e3baa73d5b162cdf",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "f370fff499c643e24548eddcad107ab4044e9bb31bece956e3baa73d5b162cdf",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "scripts/prepare-release-config.js",
+      "sha256": "51de9be6dc2a61825fc528fb6023f0e491c4b881598b1f2d0043096107bd7f40",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "51de9be6dc2a61825fc528fb6023f0e491c4b881598b1f2d0043096107bd7f40",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/ai-attachments.js",
+      "sha256": "4cde10e4f9c54ea81d49915f94f04dc72719c14a82ad95d4238b5a9ffbb2f5c6",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "4cde10e4f9c54ea81d49915f94f04dc72719c14a82ad95d4238b5a9ffbb2f5c6",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/ai-business.js",
+      "sha256": "dc01035f3e1870dc9e9e1216deab7fcaee5a76a4cf5a594888424bc42349fda3",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "dc01035f3e1870dc9e9e1216deab7fcaee5a76a4cf5a594888424bc42349fda3",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/ai-catalog.js",
+      "sha256": "6838d04a657555434b4528e11843e7393db2932908d842a7730c229ee316d20e",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "6838d04a657555434b4528e11843e7393db2932908d842a7730c229ee316d20e",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/ai-context.js",
+      "sha256": "2a4e1317d754e811eb12a4a4272991a3a4b9f9674b147755a082582af94d737c",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "2a4e1317d754e811eb12a4a4272991a3a4b9f9674b147755a082582af94d737c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/ai-data-grants.js",
+      "sha256": "94ec36527895b3bf29fabe2721eaf70c9d28eab076a626f0112dfaeb2663919b",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "94ec36527895b3bf29fabe2721eaf70c9d28eab076a626f0112dfaeb2663919b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/ai-document-process.js",
+      "sha256": "d4b562662468b36922f51a6d79f1340e70890135be8d1e27bcc0e56266d683b8",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "d4b562662468b36922f51a6d79f1340e70890135be8d1e27bcc0e56266d683b8",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/ai-document-runner.js",
+      "sha256": "7ce511d28517555cc9cf75ffc9dc3ee0124ba0e74310011758e7b2a969580f3f",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "7ce511d28517555cc9cf75ffc9dc3ee0124ba0e74310011758e7b2a969580f3f",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/ai-service.js",
+      "sha256": "ed7b4052cab8eecf7b38fabc728513ebbf81fe78a63878f205aade153ef08d90",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ed7b4052cab8eecf7b38fabc728513ebbf81fe78a63878f205aade153ef08d90",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/cloud-backup.js",
+      "sha256": "527d1a0929b82ecfbb0d93b67177c81aa56ce5103cb91475e6afb5e769780c9c",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "527d1a0929b82ecfbb0d93b67177c81aa56ce5103cb91475e6afb5e769780c9c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/cloud-dashboard-live-server.js",
+      "sha256": "14a5cfa00b523f0078e8cc339b25b89d2f7f24cb57f6377503142678782ae830",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "14a5cfa00b523f0078e8cc339b25b89d2f7f24cb57f6377503142678782ae830",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/cloud-dashboard-sales-sync.js",
+      "sha256": "cf5337c8a9a9a20901c93d0217d3c084a77d3030575f27a6c89ca182ad77b880",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "cf5337c8a9a9a20901c93d0217d3c084a77d3030575f27a6c89ca182ad77b880",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/cloud-dashboard-sync.js",
+      "sha256": "d7a8b16375a7ada353d4abed8e947533f9cc998e5d928c40713c88bb9763579d",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "d7a8b16375a7ada353d4abed8e947533f9cc998e5d928c40713c88bb9763579d",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/cloud-dashboard-tunnel.js",
+      "sha256": "78ff54b1b4f4a4dfe819ed64e3e6c41719a9aa173b73411688f94872b2041d66",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "78ff54b1b4f4a4dfe819ed64e3e6c41719a9aa173b73411688f94872b2041d66",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/cloud-dashboard.js",
+      "sha256": "0dfaa572d541f081944dff35b0bac79e9cd772e89ffb4fd8329a40361638b2ee",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "0dfaa572d541f081944dff35b0bac79e9cd772e89ffb4fd8329a40361638b2ee",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/cloud-service.js",
+      "sha256": "0d8150f30271c25efafd8bde6a9334d4d93fbab6e2aa86d18d3a687d66b267d9",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "0d8150f30271c25efafd8bde6a9334d4d93fbab6e2aa86d18d3a687d66b267d9",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/diagnostics.js",
+      "sha256": "31a2e1f74a49d02b6e3a250a9229a3feec605e96749929a5ba949e8e3ff932c8",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "31a2e1f74a49d02b6e3a250a9229a3feec605e96749929a5ba949e8e3ff932c8",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/lifecycle-registry.js",
+      "sha256": "76b3d24059c1682d60c5cf863a579d9344511299c44be45a7baba498e8be26e2",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "76b3d24059c1682d60c5cf863a579d9344511299c44be45a7baba498e8be26e2",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/main.js",
+      "sha256": "944515d49cf6b6cdb62ec99f6e5adb09174bcf5d820e79c68e0df9f8e7b22afe",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "944515d49cf6b6cdb62ec99f6e5adb09174bcf5d820e79c68e0df9f8e7b22afe",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/maintenance-auth.js",
+      "sha256": "6a350878928975f66db451b35548f8f745940ea7df9eb986489d0c9206dfc261",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "6a350878928975f66db451b35548f8f745940ea7df9eb986489d0c9206dfc261",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/maintenance-preload.js",
+      "sha256": "67245caeac0f48f7d144ba5a536ee6a452df4b0165c484d5aaaad8a8ed89a563",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "67245caeac0f48f7d144ba5a536ee6a452df4b0165c484d5aaaad8a8ed89a563",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/maintenance.css",
+      "sha256": "8dcec5980b59b72efe5f0397cdbb63278766bc6b0928ba91eb8edd7cf691cf38",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "8dcec5980b59b72efe5f0397cdbb63278766bc6b0928ba91eb8edd7cf691cf38",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/maintenance.html",
+      "sha256": "203b240f9bdc6d98483d9e230b62e6bc38dc698c9133edef07bfc659d319556b",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "203b240f9bdc6d98483d9e230b62e6bc38dc698c9133edef07bfc659d319556b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/maintenance.js",
+      "sha256": "56eda7d49fd977c74e80853f957754a97e70ab44f12deacd358aabfcb4fd1511",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "56eda7d49fd977c74e80853f957754a97e70ab44f12deacd358aabfcb4fd1511",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/mobile-server.js",
+      "sha256": "15b63f625517669a3bd35e820b9832f93d1ec5ea902227d20696a75fb08208f9",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "15b63f625517669a3bd35e820b9832f93d1ec5ea902227d20696a75fb08208f9",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/mobile/index.html",
+      "sha256": "8f215d34d8c24dc68351e41e869e4fc82b6b89cfda66344614f7407ac19526f3",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "8f215d34d8c24dc68351e41e869e4fc82b6b89cfda66344614f7407ac19526f3",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/mobile/mobile.css",
+      "sha256": "99658650e6bdcec9110190b22e35914b88d11c83c4baef5ce5da13624e2b221c",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "99658650e6bdcec9110190b22e35914b88d11c83c4baef5ce5da13624e2b221c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/mobile/mobile.js",
+      "sha256": "717581bd0b317935f4f4008507c5425b3a152743e5c88b4585de199923c175a2",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "717581bd0b317935f4f4008507c5425b3a152743e5c88b4585de199923c175a2",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/mobile/workspace.css",
+      "sha256": "e04848a8bd4194e0783da42cdf17521557ff6f8970e876a71048c27a631bc83e",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "e04848a8bd4194e0783da42cdf17521557ff6f8970e876a71048c27a631bc83e",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/money-launcher-client.js",
+      "sha256": "0f83ba00d103e15716ff83df160918bc58fe5ac572940f9d01a0d0f1b4cc25be",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "0f83ba00d103e15716ff83df160918bc58fe5ac572940f9d01a0d0f1b4cc25be",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/money-maintenance-controller.js",
+      "sha256": "79592449987db2189a19dd5d70d77e6cb8aa34fecfcae4ea9ea4c894aa6b510a",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "79592449987db2189a19dd5d70d77e6cb8aa34fecfcae4ea9ea4c894aa6b510a",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/money-maintenance-preload.js",
+      "sha256": "16eed92e93b0587ce0f0a0f85afbb507f5d3eb2e399e58a1de83d9836d5c5c73",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "16eed92e93b0587ce0f0a0f85afbb507f5d3eb2e399e58a1de83d9836d5c5c73",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/money-maintenance-renderer.js",
+      "sha256": "e7fe02740d9374989e0611f8741c21553ca3ab834fd7aa933c2b3df7e41974b0",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "e7fe02740d9374989e0611f8741c21553ca3ab834fd7aa933c2b3df7e41974b0",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/money-maintenance-window.js",
+      "sha256": "d842c21e8eeed4538e6c581b91a161554a547afc79054139a4ca3f47ce50c064",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "d842c21e8eeed4538e6c581b91a161554a547afc79054139a4ca3f47ce50c064",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/money-maintenance.html",
+      "sha256": "49dcee6bded0af6218bded523eca0ed8760364ccfb5c0c61f07e8536fbe3a13c",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "49dcee6bded0af6218bded523eca0ed8760364ccfb5c0c61f07e8536fbe3a13c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/mutation-delta.js",
+      "sha256": "51f9fceb3047bc37639b5b52fa49bf57edd090590b4f60d5b500f0f395387d4b",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "51f9fceb3047bc37639b5b52fa49bf57edd090590b4f60d5b500f0f395387d4b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/mutation-descriptors.js",
+      "sha256": "82a14cdaac3966ad6b0a67dd9e8dc4aceef09cedd758272c9584c72908611f1b",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "82a14cdaac3966ad6b0a67dd9e8dc4aceef09cedd758272c9584c72908611f1b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/preload.js",
+      "sha256": "0ba646bc22722fe72bfd8f41f62cf68d1101009336ee44672f35da2160fc4ca9",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "0ba646bc22722fe72bfd8f41f62cf68d1101009336ee44672f35da2160fc4ca9",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/release-config.js",
+      "sha256": "0e6716b16d87abdff396b0a50f8253549ac88864e2a58fab1e1daf71e212500d",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "0e6716b16d87abdff396b0a50f8253549ac88864e2a58fab1e1daf71e212500d",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/release-config.json",
+      "sha256": "1787d0b4530961cf7c4762fca8923e202e09bdae0fb13d09b7b0ea0a872f846b",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1787d0b4530961cf7c4762fca8923e202e09bdae0fb13d09b7b0ea0a872f846b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/release-manifest.js",
+      "sha256": "60e79c86186ff5a09f0670c77e8d9a9491c27d9dd710eef37dc852bb99d03131",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "60e79c86186ff5a09f0670c77e8d9a9491c27d9dd710eef37dc852bb99d03131",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/ai-center.js",
+      "sha256": "af7e778e7a946bf791078a46366f0fdc4a602db5465b78ec3f881aab0ec24f6c",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "af7e778e7a946bf791078a46366f0fdc4a602db5465b78ec3f881aab0ec24f6c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/app.js",
+      "sha256": "8f299e24a59e1aaebbca2ca9577ccd9e111797000f19dda919656b21d7c7040d",
+      "syntax": true,
+      "review": "source-inventory-and-module-verification",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "8f299e24a59e1aaebbca2ca9577ccd9e111797000f19dda919656b21d7c7040d",
+        "review": "source-inventory-and-module-verification",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/cloud-pages.js",
+      "sha256": "e9cc58dcdfc2214d9aff3134ad3996b8e76721382fd5cd0e5e9d86908ead532d",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "e9cc58dcdfc2214d9aff3134ad3996b8e76721382fd5cd0e5e9d86908ead532d",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/dialog-system.js",
+      "sha256": "ca634a19b5a7dc53899077d2b8d00f71083adb9988a116044c4a82cc3fd0ac81",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ca634a19b5a7dc53899077d2b8d00f71083adb9988a116044c4a82cc3fd0ac81",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/experience.css",
+      "sha256": "b1c23e52ad942ada34c7d1cdb80e82ff121343668f7d82975264d30fa9a62b71",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "b1c23e52ad942ada34c7d1cdb80e82ff121343668f7d82975264d30fa9a62b71",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/index.html",
+      "sha256": "ac4b177329d26c58324d49326ec28b61d9234427d099fbefe4d80ef4b55eaf8b",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ac4b177329d26c58324d49326ec28b61d9234427d099fbefe4d80ef4b55eaf8b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/inventory-pages.js",
+      "sha256": "623f60ae616c8050d370f41b4a7261fd775332b9b95e7f07389778e999ee773f",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "623f60ae616c8050d370f41b4a7261fd775332b9b95e7f07389778e999ee773f",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/module-config.js",
+      "sha256": "3847dd829f26cf9cbe4b23e913d239d8669701ccbfb975979af1b6f096abb1dc",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3847dd829f26cf9cbe4b23e913d239d8669701ccbfb975979af1b6f096abb1dc",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/money-api.js",
+      "sha256": "7db00b9a8cadcf0ef4866cd8aed1930a2a07e4f223f682f7b8944639a84a3a5f",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "7db00b9a8cadcf0ef4866cd8aed1930a2a07e4f223f682f7b8944639a84a3a5f",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/navigation.js",
+      "sha256": "7d19569f31fcd228f9269961707663e268e619f56b78d1cc8a91ab9848d1bbb9",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "7d19569f31fcd228f9269961707663e268e619f56b78d1cc8a91ab9848d1bbb9",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/order-pages.js",
+      "sha256": "4643e400624e29ec6cdbd59a53744902bf2a60915c3124541881edea04670763",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "4643e400624e29ec6cdbd59a53744902bf2a60915c3124541881edea04670763",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/print.css",
+      "sha256": "4a33b0058f7d9961a9cf4b6e518c13489c1166e536082a07efa4627d3e0002f8",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "4a33b0058f7d9961a9cf4b6e518c13489c1166e536082a07efa4627d3e0002f8",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/print.html",
+      "sha256": "692795ef431a70efcd3c14de53c152fd478c3e8d49e0223e2ad1a15be57db05a",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "692795ef431a70efcd3c14de53c152fd478c3e8d49e0223e2ad1a15be57db05a",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/report-pages.js",
+      "sha256": "1658dd2b7b9f659d092c72fdaab5ff0ef5950b6e7e98ac1aecc691272ac8bb02",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1658dd2b7b9f659d092c72fdaab5ff0ef5950b6e7e98ac1aecc691272ac8bb02",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/styles.css",
+      "sha256": "65e5c1897cad5e3d8ce48d3cd6c7cfeba0a4b063bf43dfb0a7e48c1b50c7f2b4",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "65e5c1897cad5e3d8ce48d3cd6c7cfeba0a4b063bf43dfb0a7e48c1b50c7f2b4",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/table-system.js",
+      "sha256": "d0956e3c1007d3ccbc289a8760368125bf23ad91325b447f314d3e7f9bd0513a",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "d0956e3c1007d3ccbc289a8760368125bf23ad91325b447f314d3e7f9bd0513a",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/renderer/tutorial-library.js",
+      "sha256": "db798c1ee90df6de3223c9ef9a5d576e38e81dff3e078b1e7ec015e97c1cdb2b",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "db798c1ee90df6de3223c9ef9a5d576e38e81dff3e078b1e7ec015e97c1cdb2b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/security/rate-limiter.js",
+      "sha256": "caf6956f35e61ee8cbd31b5814f8e4e1036c1f41027b8380239f4b0b4db26efa",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "caf6956f35e61ee8cbd31b5814f8e4e1036c1f41027b8380239f4b0b4db26efa",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/security/sql-validator.js",
+      "sha256": "808831363d60a88567f4183e097c7e87112a5d3ca504ab53850e8c7875ccb21f",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "808831363d60a88567f4183e097c7e87112a5d3ca504ab53850e8c7875ccb21f",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/session-marker.js",
+      "sha256": "4f6ccc24438b48fd220640dc69e2e6d7f63f4664990a9cb0d2e25bdbe0ac9978",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "4f6ccc24438b48fd220640dc69e2e6d7f63f4664990a9cb0d2e25bdbe0ac9978",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/ai-period.js",
+      "sha256": "fa982e08fc24edf00136f937a6226906d482e732795463b2ce32fb0873d2843c",
+      "syntax": true,
+      "review": "primary-full-read",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "fa982e08fc24edf00136f937a6226906d482e732795463b2ce32fb0873d2843c",
+        "review": "primary-full-read",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/business-number.js",
+      "sha256": "22d6a473cf9adba99ec37d21d201ecb3057826b1cfaa46e2fc35fe98eb456c0b",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "22d6a473cf9adba99ec37d21d201ecb3057826b1cfaa46e2fc35fe98eb456c0b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/business-time.js",
+      "sha256": "a6aa67e29cd493c123331847dd5505c69dfd60f7b3675a6bfff0bd0b314a2923",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "a6aa67e29cd493c123331847dd5505c69dfd60f7b3675a6bfff0bd0b314a2923",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/commission-allocation.js",
+      "sha256": "cdee0d21981cdeea9f5b79c79aab2bcfd06ac3ffb565bad6c421506dbb71cd84",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "cdee0d21981cdeea9f5b79c79aab2bcfd06ac3ffb565bad6c421506dbb71cd84",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/commission-return.js",
+      "sha256": "43c2c3b5a144b2077f06c3962eb658a50f58eb96ffb9fd999b51d2bd4ff00741",
+      "syntax": true,
+      "review": "independent-focused-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [
+        {
+          "scope": "F11 X13 period_targets_json.quantity 可省略兼容及生产写入/完整备份上下游，只读复核",
+          "evidence": "../audit26-20261009-f11/independent-quantity-review.json",
+          "sha256": "43c2c3b5a144b2077f06c3962eb658a50f58eb96ffb9fd999b51d2bd4ff00741",
+          "method": "read-only source and frozen-hash cross-check; production modules not executed"
+        }
+      ],
+      "previousReview": {
+        "sha256": "43c2c3b5a144b2077f06c3962eb658a50f58eb96ffb9fd999b51d2bd4ff00741",
+        "review": "independent-focused-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/customer-commission.js",
+      "sha256": "92ed24be8128b0d5bbeb5c146285f1f82f839cbfcfe8ff545bd0e143388f7e2a",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "92ed24be8128b0d5bbeb5c146285f1f82f839cbfcfe8ff545bd0e143388f7e2a",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/dashboard-sales-protocol.mjs",
+      "sha256": "1c8a1884885e1a9a7740e6381f2f1270cd3b512f19a605565586b315a1a79053",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1c8a1884885e1a9a7740e6381f2f1270cd3b512f19a605565586b315a1a79053",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/exact-ratio.js",
+      "sha256": "04092f8a0456a0ec82e47ae3b03591b4735652a5c4cee8cc9f1ad256ecf16eac",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "04092f8a0456a0ec82e47ae3b03591b4735652a5c4cee8cc9f1ad256ecf16eac",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/finance-manual.js",
+      "sha256": "6252eefcb37a724922aab30a20aaa3b3c0a385ba8769691abe029cde04f4e4e4",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "6252eefcb37a724922aab30a20aaa3b3c0a385ba8769691abe029cde04f4e4e4",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/goods-name.js",
+      "sha256": "379a45a30ca886f3c703f47e05183770d8e786f967a7af5a9d95694c7796ff2d",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "379a45a30ca886f3c703f47e05183770d8e786f967a7af5a9d95694c7796ff2d",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/goods-size.js",
+      "sha256": "ff7c53bb900bce95e1d8c31e9e736c237f0e2a4421cf952c91afa463812f9c2a",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ff7c53bb900bce95e1d8c31e9e736c237f0e2a4421cf952c91afa463812f9c2a",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/installed-launcher.js",
+      "sha256": "b4d7680d3d3ae8c9d85677cebeb44729ab7ad08f0370e76d38acaf46ce0c1ca8",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "b4d7680d3d3ae8c9d85677cebeb44729ab7ad08f0370e76d38acaf46ce0c1ca8",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/local-time.js",
+      "sha256": "46341b74f863f9de1ac385e6713625e5b46c062b60b79d8dd6c5fb233eed9dd7",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "46341b74f863f9de1ac385e6713625e5b46c062b60b79d8dd6c5fb233eed9dd7",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/maintenance-journal.js",
+      "sha256": "8cd95593e562f9e22b1a662f8adf6d21264dcc4d5478c0f4d6f020891360e9ab",
+      "syntax": true,
+      "review": "focused-read",
+      "note": "Atomic metadata, bounded Windows retries, path validation and durable journal setup.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "8cd95593e562f9e22b1a662f8adf6d21264dcc4d5478c0f4d6f020891360e9ab",
+        "review": "focused-read",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/mobile-goods-order.js",
+      "sha256": "099734657db85a7d99ab078aee4256c0eae3ce3235882f05e8ec849cbe902ecd",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "099734657db85a7d99ab078aee4256c0eae3ce3235882f05e8ec849cbe902ecd",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/mobile-identity.js",
+      "sha256": "129ce4f4b09dedcf3bdd03d8ee52550f223f7ed2a436cbda383850a5fd8619b8",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "129ce4f4b09dedcf3bdd03d8ee52550f223f7ed2a436cbda383850a5fd8619b8",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/mobile-order.js",
+      "sha256": "f4cbf691894e9b3db07a8214cb25948ba2b866e4b7873901d9db66d2728c50fd",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "f4cbf691894e9b3db07a8214cb25948ba2b866e4b7873901d9db66d2728c50fd",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/mobile-submission.js",
+      "sha256": "09d5d04a589a4c4339cbc10c87fb9049cfac6d10e82057a697da24591b77edd6",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "09d5d04a589a4c4339cbc10c87fb9049cfac6d10e82057a697da24591b77edd6",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/money-contract.js",
+      "sha256": "1274eaf896f30c500f6cf851afbb04f135352722eba9913facd0bc4dbb7c0459",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1274eaf896f30c500f6cf851afbb04f135352722eba9913facd0bc4dbb7c0459",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/money-fields.json",
+      "sha256": "b2a3031bfd6e7d9349b0f7e1e5f85366e30a909640627648341f15c4fb6769dd",
+      "syntax": null,
+      "review": "source-inventory-and-module-verification",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "b2a3031bfd6e7d9349b0f7e1e5f85366e30a909640627648341f15c4fb6769dd",
+        "review": "source-inventory-and-module-verification",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/money-scope.js",
+      "sha256": "1e3324fe7552c93e5977ce09bdf4c827c30ef5361fca5790432369ee7ae2b7c2",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1e3324fe7552c93e5977ce09bdf4c827c30ef5361fca5790432369ee7ae2b7c2",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/money-wire.js",
+      "sha256": "c448807a837c491b9556491bf2c293879daac5d821eaea032e78351c30579051",
+      "syntax": true,
+      "review": "source-inventory-and-module-verification",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "c448807a837c491b9556491bf2c293879daac5d821eaea032e78351c30579051",
+        "review": "source-inventory-and-module-verification",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/money.d.ts",
+      "sha256": "9b5cbd85dcbd0c73faedb7f6e5325b85c65fdeb746fc1875d5ef65ee47f7b362",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "9b5cbd85dcbd0c73faedb7f6e5325b85c65fdeb746fc1875d5ef65ee47f7b362",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/money.js",
+      "sha256": "2feaac3aeb5b9b65975204fd2f8d233395ca5719e53a4cefc521fe6b102fdaa1",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "2feaac3aeb5b9b65975204fd2f8d233395ca5719e53a4cefc521fe6b102fdaa1",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/order-search.js",
+      "sha256": "509895595e7d36ca659b530b67087a39c3809a04e10a5fe1914c9fe8dda88a2a",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "509895595e7d36ca659b530b67087a39c3809a04e10a5fe1914c9fe8dda88a2a",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/person-name.js",
+      "sha256": "5104131983e2ac82c7a910d83f2d3a54b2f4abdee4e86f29d4fcd06f111956e4",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "5104131983e2ac82c7a910d83f2d3a54b2f4abdee4e86f29d4fcd06f111956e4",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/print-security.js",
+      "sha256": "a0824001e6af77acc5816efb813b0f16bde25438fde760a59db53ff39ea059a5",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "a0824001e6af77acc5816efb813b0f16bde25438fde760a59db53ff39ea059a5",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/qr.js",
+      "sha256": "54136a0d49534f8a81dd2adc8927252fc90b919f0342c880a401b0ab43ec1f59",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "54136a0d49534f8a81dd2adc8927252fc90b919f0342c880a401b0ab43ec1f59",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/seed-data.js",
+      "sha256": "557b47153addb22f3460916765dad4f3ce39d64d5687b43dce4ecc7a458549bf",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "557b47153addb22f3460916765dad4f3ce39d64d5687b43dce4ecc7a458549bf",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/storage-paths.js",
+      "sha256": "6196edd228b73211fbf7847655fd415976581e992eb1c54ae28949b41b52dd03",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "6196edd228b73211fbf7847655fd415976581e992eb1c54ae28949b41b52dd03",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/ui-icons.js",
+      "sha256": "6c43d0ac5aed98d288b6a2260d0740096e54cdba6bf34daa4927990520601ffd",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "6c43d0ac5aed98d288b6a2260d0740096e54cdba6bf34daa4927990520601ffd",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/ui-motion.js",
+      "sha256": "3db6d83064ef7a614e73b1ea93bd56bc75ad337cf113f14ff3f5055d7e1dd9d8",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3db6d83064ef7a614e73b1ea93bd56bc75ad337cf113f14ff3f5055d7e1dd9d8",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/update-data-contract.js",
+      "sha256": "f5101fbdc3663bfa9f326abcffa720639546767023de3252dfa60d80c81a9045",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "f5101fbdc3663bfa9f326abcffa720639546767023de3252dfa60d80c81a9045",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/shared/utc-time.js",
+      "sha256": "6ebfd124a925e9731e0bee99b1b534984880c1bcc8f0a0cb6dca0315753a7cda",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "6ebfd124a925e9731e0bee99b1b534984880c1bcc8f0a0cb6dca0315753a7cda",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store.js",
+      "sha256": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691",
+      "syntax": true,
+      "review": "independent-focused-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [
+        {
+          "scope": "F11 X13 period_targets_json.quantity 可省略兼容及生产写入/完整备份上下游，只读复核",
+          "evidence": "../audit26-20261009-f11/independent-quantity-review.json",
+          "sha256": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691",
+          "method": "read-only source and frozen-hash cross-check; production modules not executed"
+        }
+      ],
+      "previousReview": {
+        "sha256": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691",
+        "review": "independent-focused-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/ai-snapshot.js",
+      "sha256": "ddbef028ad449d5ba6ba523fdf42c1155cb5990bee46ae1869e35afa93ef48b3",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ddbef028ad449d5ba6ba523fdf42c1155cb5990bee46ae1869e35afa93ef48b3",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/audit-schema.js",
+      "sha256": "f08085a6ec1c24cb45a8566f2c95aa53bc6217ff772dce6b798ac294634df546",
+      "syntax": true,
+      "review": "independent-focused-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [
+        {
+          "scope": "F11 X13 period_targets_json.quantity 可省略兼容及生产写入/完整备份上下游，只读复核",
+          "evidence": "../audit26-20261009-f11/independent-quantity-review.json",
+          "sha256": "f08085a6ec1c24cb45a8566f2c95aa53bc6217ff772dce6b798ac294634df546",
+          "method": "read-only source and frozen-hash cross-check; production modules not executed"
+        }
+      ],
+      "previousReview": {
+        "sha256": "f08085a6ec1c24cb45a8566f2c95aa53bc6217ff772dce6b798ac294634df546",
+        "review": "independent-focused-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/backup-numeric.js",
+      "sha256": "cf702a6354b0a3455974504f348d9b1d07cda7abf110f12a36c38f7c5c5055a0",
+      "syntax": true,
+      "review": "source-inventory-and-module-verification",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "cf702a6354b0a3455974504f348d9b1d07cda7abf110f12a36c38f7c5c5055a0",
+        "review": "source-inventory-and-module-verification",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/business-backup.js",
+      "sha256": "63c0423c399df851cb390723c969e381713ffcc9224565961d8705706b4dac40",
+      "syntax": true,
+      "review": "independent-focused-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [
+        {
+          "scope": "F11 X13 period_targets_json.quantity 可省略兼容及生产写入/完整备份上下游，只读复核",
+          "evidence": "../audit26-20261009-f11/independent-quantity-review.json",
+          "sha256": "63c0423c399df851cb390723c969e381713ffcc9224565961d8705706b4dac40",
+          "method": "read-only source and frozen-hash cross-check; production modules not executed"
+        }
+      ],
+      "previousReview": {
+        "sha256": "63c0423c399df851cb390723c969e381713ffcc9224565961d8705706b4dac40",
+        "review": "independent-focused-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/currency-profiles.js",
+      "sha256": "e857827dcbae8bbeaa61bed0e39466d1b52b3ca623dd4f8bad5461cc344405f8",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "e857827dcbae8bbeaa61bed0e39466d1b52b3ca623dd4f8bad5461cc344405f8",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/customer-commission.js",
+      "sha256": "0ce312ac937d8bce472b121f11a4dc9cf8ce05cef7afaff1a5bcd9f4eb0cf030",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "0ce312ac937d8bce472b121f11a4dc9cf8ce05cef7afaff1a5bcd9f4eb0cf030",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/customer-funds-merge.js",
+      "sha256": "12b63f74d566e24944ec22dceb209f162425171d5cd3d4c3fc718e19bf9bf496",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "12b63f74d566e24944ec22dceb209f162425171d5cd3d4c3fc718e19bf9bf496",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/customer-funds-sources.js",
+      "sha256": "2609fe5c67546300f36196c49a6f5675352b9b9e923815f4d10e1334b32a5b44",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "2609fe5c67546300f36196c49a6f5675352b9b9e923815f4d10e1334b32a5b44",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/customer-funds.js",
+      "sha256": "5f3c3267b405420bd33ceec4c727e36e7641b4afd935a1f529e9b67915227d54",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "5f3c3267b405420bd33ceec4c727e36e7641b4afd935a1f529e9b67915227d54",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/database-maintenance-lease.js",
+      "sha256": "2b32ac7db023b5b154852fc3be96b0d82bd83ca7703432b6fa78e083e5f7ece1",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "2b32ac7db023b5b154852fc3be96b0d82bd83ca7703432b6fa78e083e5f7ece1",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/financial-events.js",
+      "sha256": "31cc0389442d5c71abd11e8aa5e1b50d989e727c7e356f12fea3e2cd6f855877",
+      "syntax": true,
+      "review": "primary-full-read",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "31cc0389442d5c71abd11e8aa5e1b50d989e727c7e356f12fea3e2cd6f855877",
+        "review": "primary-full-read",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/history-fix23.js",
+      "sha256": "63380abadc5c981e29a8269a2eaf103e2b8174cf013d08365952fc77e0a24db3",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "63380abadc5c981e29a8269a2eaf103e2b8174cf013d08365952fc77e0a24db3",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/history-money.js",
+      "sha256": "ea00c6a7a59f07c4b9989539ff8034437d443fdbd03434218fbc988030c45b35",
+      "syntax": true,
+      "review": "full-file-review",
+      "note": "Full file: source-aware presentation, preserved original evidence, raw-only fallback and replay receipts.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ea00c6a7a59f07c4b9989539ff8034437d443fdbd03434218fbc988030c45b35",
+        "review": "full-file-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/history-repair.js",
+      "sha256": "7898c5bac14cc26dc2a7ae72147e975b20ec2d7fdaae0a372c04660aaa49dae6",
+      "syntax": true,
+      "review": "source-inventory-and-module-verification",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "7898c5bac14cc26dc2a7ae72147e975b20ec2d7fdaae0a372c04660aaa49dae6",
+        "review": "source-inventory-and-module-verification",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/isolated-import-worker.js",
+      "sha256": "cc20ce47c0c8e11052f918ccd7edc850147611821563f6702c43f3b3f17b2249",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "cc20ce47c0c8e11052f918ccd7edc850147611821563f6702c43f3b3f17b2249",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/maintenance-authority.js",
+      "sha256": "4feab2b4081f60ff59bbbb1ffd2ac45ff3e1d76f6f4df71465a155c5b52ea4ca",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "4feab2b4081f60ff59bbbb1ffd2ac45ff3e1d76f6f4df71465a155c5b52ea4ca",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/maintenance-sqlite.js",
+      "sha256": "3bb66f00b410a2517a74fe6a5693924e245f127806acfd5eb26bbb568ec62c19",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3bb66f00b410a2517a74fe6a5693924e245f127806acfd5eb26bbb568ec62c19",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-accounts.js",
+      "sha256": "6b8efa6d07d6541f32e438fb98693dcbea3cce9c6d4b23d405b632174d717b28",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "6b8efa6d07d6541f32e438fb98693dcbea3cce9c6d4b23d405b632174d717b28",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-candidate-worker.js",
+      "sha256": "a20756b8eaa8c8ca4c0a21cef753454b6ae641a7db04f3ebaecb84f2be96ed40",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "a20756b8eaa8c8ca4c0a21cef753454b6ae641a7db04f3ebaecb84f2be96ed40",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-candidate.js",
+      "sha256": "3bab709c2966207cdb26170c2aadddaf9e69ae15e33f48c7dde93f13ef870881",
+      "syntax": true,
+      "review": "independent-focused-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [
+        {
+          "scope": "F11 X13 period_targets_json.quantity 可省略兼容及生产写入/完整备份上下游，只读复核",
+          "evidence": "../audit26-20261009-f11/independent-quantity-review.json",
+          "sha256": "3bab709c2966207cdb26170c2aadddaf9e69ae15e33f48c7dde93f13ef870881",
+          "method": "read-only source and frozen-hash cross-check; production modules not executed"
+        }
+      ],
+      "previousReview": {
+        "sha256": "3bab709c2966207cdb26170c2aadddaf9e69ae15e33f48c7dde93f13ef870881",
+        "review": "independent-focused-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-format.js",
+      "sha256": "994d37b3a7d423617d136560ff15d1b0cfd689f4cae40d6b91a6ae250d87dad1",
+      "syntax": true,
+      "review": "primary-full-read",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "994d37b3a7d423617d136560ff15d1b0cfd689f4cae40d6b91a6ae250d87dad1",
+        "review": "primary-full-read",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-maintenance.js",
+      "sha256": "f516b105c06f79e35dedd198f09d14c49725709e9e3d29037a047e903352cdbd",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "f516b105c06f79e35dedd198f09d14c49725709e9e3d29037a047e903352cdbd",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-migration-tasks.js",
+      "sha256": "ff357d75fb543d8f3b0e11374938c2c7c09d29117d3ee3f216559ebef9da52b2",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "ff357d75fb543d8f3b0e11374938c2c7c09d29117d3ee3f216559ebef9da52b2",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-migration.js",
+      "sha256": "8bcb9cd92dfa89d8cb56fdfe9f2c91dbbb85286fe82026fd38c068badebd543f",
+      "syntax": true,
+      "review": "focused-read",
+      "note": "Changed return defaults, current commission JSON conversion and immutable history source-format metadata.",
+      "independentReviews": [
+        {
+          "scope": "F11 X13 period_targets_json.quantity 可省略兼容及生产写入/完整备份上下游，只读复核",
+          "evidence": "../audit26-20261009-f11/independent-quantity-review.json",
+          "sha256": "8bcb9cd92dfa89d8cb56fdfe9f2c91dbbb85286fe82026fd38c068badebd543f",
+          "method": "read-only source and frozen-hash cross-check; production modules not executed"
+        }
+      ],
+      "previousReview": {
+        "sha256": "8bcb9cd92dfa89d8cb56fdfe9f2c91dbbb85286fe82026fd38c068badebd543f",
+        "review": "focused-read",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-projection.js",
+      "sha256": "0af1cbde110c0eac321fd08b7060a8c212019cf12fc0462436876a9946a35326",
+      "syntax": true,
+      "review": "primary-full-read",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "0af1cbde110c0eac321fd08b7060a8c212019cf12fc0462436876a9946a35326",
+        "review": "primary-full-read",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-replacement.js",
+      "sha256": "1a896ccb9a042b1760eb4c4d4e8e63782af4175f468c880770a7f1cb050a7447",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "1a896ccb9a042b1760eb4c4d4e8e63782af4175f468c880770a7f1cb050a7447",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-reporting.js",
+      "sha256": "873e16038e17f4a17829d1745060d70fa49432b0beb9bd44b1ed38625804128e",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "873e16038e17f4a17829d1745060d70fa49432b0beb9bd44b1ed38625804128e",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-runtime.js",
+      "sha256": "66d4ebacdd5309451773c980197c803cd8b271f20c56b8226b243358d25e2e56",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "66d4ebacdd5309451773c980197c803cd8b271f20c56b8226b243358d25e2e56",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-sales-projection.js",
+      "sha256": "5c2e2cbb162de2835bde7a7185a7843d1fa24e9beaef674c036e0cddfccf652b",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "5c2e2cbb162de2835bde7a7185a7843d1fa24e9beaef674c036e0cddfccf652b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-sql.js",
+      "sha256": "b36b126b2f2e53bbc86fc762311727b12962387a9981d4834ad7cc6b187e7cf8",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "b36b126b2f2e53bbc86fc762311727b12962387a9981d4834ad7cc6b187e7cf8",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-v2-integrity.js",
+      "sha256": "0a27a59e563af5122c6cda57537a0e4374916ca8443ec1d1084b9f439697039a",
+      "syntax": true,
+      "review": "focused-read-with-writer-and-backup-callers",
+      "note": "Primary full return-target function/patch review, cumulative state writer and original ledger paths; original failure, cleared-period and legitimate finance-toggle sequences independently reproduced.",
+      "independentReviews": [
+        {
+          "scope": "F11 X13 period_targets_json.quantity 可省略兼容及生产写入/完整备份上下游，只读复核",
+          "evidence": "../audit26-20261009-f11/independent-quantity-review.json",
+          "sha256": "ba47e21c6dd8b3f5bef5ac4f85c9a314e2284722e130aa94e002acf7c70906c7",
+          "method": "read-only source and frozen-hash cross-check; production modules not executed"
+        },
+        {
+          "scope": "AUD-X18 and two sequence variants",
+          "evidence": "../audit26-20261009-f13/independent-recovery-review.json",
+          "sha256": "0a27a59e563af5122c6cda57537a0e4374916ca8443ec1d1084b9f439697039a",
+          "method": "Independent read-only review followed by primary actual SQL reproduction and both-engine tests"
+        }
+      ],
+      "previousReview": {
+        "sha256": "ba47e21c6dd8b3f5bef5ac4f85c9a314e2284722e130aa94e002acf7c70906c7",
+        "review": "focused-read",
+        "sourceUnchanged": false
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/money-v2-schema.js",
+      "sha256": "25ae04d3069ee529afa089e49fa8d0a1b52c300678bb0110c5fe12806dde0bd4",
+      "syntax": true,
+      "review": "source-inventory-and-module-verification",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "25ae04d3069ee529afa089e49fa8d0a1b52c300678bb0110c5fe12806dde0bd4",
+        "review": "source-inventory-and-module-verification",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/monthly-return.js",
+      "sha256": "e9eabad893ba4ee300c1878a683c0223c8dad71ee5c4e19cfdfa9e69a2553598",
+      "syntax": true,
+      "review": "independent-focused-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [
+        {
+          "scope": "F11 X13 period_targets_json.quantity 可省略兼容及生产写入/完整备份上下游，只读复核",
+          "evidence": "../audit26-20261009-f11/independent-quantity-review.json",
+          "sha256": "e9eabad893ba4ee300c1878a683c0223c8dad71ee5c4e19cfdfa9e69a2553598",
+          "method": "read-only source and frozen-hash cross-check; production modules not executed"
+        }
+      ],
+      "previousReview": {
+        "sha256": "e9eabad893ba4ee300c1878a683c0223c8dad71ee5c4e19cfdfa9e69a2553598",
+        "review": "independent-focused-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/mutations/action-scope.js",
+      "sha256": "5564da56d1c4fe7306be130a5dbbe7bb43ea0c9b9ad0330cbd164eabad7ea3ea",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "5564da56d1c4fe7306be130a5dbbe7bb43ea0c9b9ad0330cbd164eabad7ea3ea",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/new-money-ledger.js",
+      "sha256": "3691feb79d0ea6900854a952954f8f676ec6788fb726aedb5f0fef8cb6af96f0",
+      "syntax": true,
+      "review": "primary-full-read",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3691feb79d0ea6900854a952954f8f676ec6788fb726aedb5f0fef8cb6af96f0",
+        "review": "primary-full-read",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/paid-return-commission.js",
+      "sha256": "09e74c0b104a93fafda0058a62b8e86e85bb8710450ba371732d211a3b8182c3",
+      "syntax": true,
+      "review": "independent-focused-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [
+        {
+          "scope": "F11 X13 period_targets_json.quantity 可省略兼容及生产写入/完整备份上下游，只读复核",
+          "evidence": "../audit26-20261009-f11/independent-quantity-review.json",
+          "sha256": "09e74c0b104a93fafda0058a62b8e86e85bb8710450ba371732d211a3b8182c3",
+          "method": "read-only source and frozen-hash cross-check; production modules not executed"
+        }
+      ],
+      "previousReview": {
+        "sha256": "09e74c0b104a93fafda0058a62b8e86e85bb8710450ba371732d211a3b8182c3",
+        "review": "independent-focused-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/physical-restore.js",
+      "sha256": "2a33da130c5c08324af8f8834949558d7db8815810368c90bd18aaade304ba71",
+      "syntax": true,
+      "review": "targeted-call-path-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "2a33da130c5c08324af8f8834949558d7db8815810368c90bd18aaade304ba71",
+        "review": "targeted-call-path-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/queries/result.js",
+      "sha256": "f01244e7124b40193502e7b07816f3bd201888f1cc2c5ef22d17259cfa827db4",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "f01244e7124b40193502e7b07816f3bd201888f1cc2c5ef22d17259cfa827db4",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/return-accounts.js",
+      "sha256": "b2ef7f4575ba42eb9684f43813e897b8d0d247e1d3a6f0730de103c595fc573c",
+      "syntax": true,
+      "review": "focused-read",
+      "note": "Legacy inspection, diagnoseResolution and applyResolution; not claimed as a new full-file read.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "b2ef7f4575ba42eb9684f43813e897b8d0d247e1d3a6f0730de103c595fc573c",
+        "review": "focused-read",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/return-funds.js",
+      "sha256": "a79c437457c1956c8fb414988d93e8142cc6ea322c89026c2fd5c77b92aca6e0",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "a79c437457c1956c8fb414988d93e8142cc6ea322c89026c2fd5c77b92aca6e0",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/store/table-inventory.json",
+      "sha256": "7224d755955ec58089fb2dcf29d516d3829be11c9967477380a35703f147ed4b",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "7224d755955ec58089fb2dcf29d516d3829be11c9967477380a35703f147ed4b",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/update-compatibility.js",
+      "sha256": "a21067c64c14c61ff4c5ce98815e4945ee663e7d8a4832a3190ab8cc2f2e497f",
+      "syntax": true,
+      "review": "source-inventory-and-module-verification",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "a21067c64c14c61ff4c5ce98815e4945ee663e7d8a4832a3190ab8cc2f2e497f",
+        "review": "source-inventory-and-module-verification",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "src/update-service.js",
+      "sha256": "7efa84ba041edceb5f1774e37ad4ea7376d3eb6cecc71dd06b1ceef75f5c16cb",
+      "syntax": true,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "7efa84ba041edceb5f1774e37ad4ea7376d3eb6cecc71dd06b1ceef75f5c16cb",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "vendor/ai-runtime/package-lock.json",
+      "sha256": "dfd129eafcb2baa209a507548118209992f0039d7f30417fb3238769cc93d9d1",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "dfd129eafcb2baa209a507548118209992f0039d7f30417fb3238769cc93d9d1",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "vendor/ai-runtime/package.json",
+      "sha256": "321d0ec12ea442edf036dd215655ea635aa0bafab318262c53ce9f24f8c29891",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "321d0ec12ea442edf036dd215655ea635aa0bafab318262c53ce9f24f8c29891",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "vendor/builder-runtime/package-lock.json",
+      "sha256": "3e9860b39c7793e71fc56af93dd0066843335ac1706b8783178e1643f9a89b2c",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "3e9860b39c7793e71fc56af93dd0066843335ac1706b8783178e1643f9a89b2c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "vendor/builder-runtime/package.json",
+      "sha256": "35178d5894458efd5f8864d841bca96fbad64e6dfc5191555070a844f266774a",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "35178d5894458efd5f8864d841bca96fbad64e6dfc5191555070a844f266774a",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "vendor/mobile-security/package-lock.json",
+      "sha256": "28f9b69eefee7ff695b89ad3a55a92a0199785597baa5cec5da0b91ac5b3622c",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "28f9b69eefee7ff695b89ad3a55a92a0199785597baa5cec5da0b91ac5b3622c",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "vendor/mobile-security/package.json",
+      "sha256": "bc4a937f5258081a72aab30f49d2c31f0e9c3081c87d8988ddbfe6db79fb8154",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "bc4a937f5258081a72aab30f49d2c31f0e9c3081c87d8988ddbfe6db79fb8154",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "vendor/update-runtime/package-lock.json",
+      "sha256": "e1e43081fc93bcf8e9236d613d7c7046d454f8e91bacdb6b5de65d6a57b75810",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "e1e43081fc93bcf8e9236d613d7c7046d454f8e91bacdb6b5de65d6a57b75810",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": "vendor/update-runtime/package.json",
+      "sha256": "33721fd09736f2e06b2f898999f2fb7500ae6a2bc8134a6ecfc1f1fdadde055e",
+      "syntax": null,
+      "review": "automated-or-module-review",
+      "note": "File inventoried and checked through its module; not claimed as individually read in full.",
+      "independentReviews": [],
+      "previousReview": {
+        "sha256": "33721fd09736f2e06b2f898999f2fb7500ae6a2bc8134a6ecfc1f1fdadde055e",
+        "review": "automated-or-module-review",
+        "sourceUnchanged": true
+      },
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "sha256": "76b156f357bb99d7b3f77c7cbc2dc8f0339c79e1838f8c04b1fd6092930fc296",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": ".github/workflows/release.yml",
+      "sha256": "b50954d7b8a9fd28b4b07c17ae411dd74c49a06cbbeb914a537426630d2c23dd",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/dashboard/index.html",
+      "sha256": "1c65e1981d4ec2c01f335ff9675d8bec768cdd6e9202f3f44a530177bd53c3bb",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/dashboard/public/sw.js",
+      "sha256": "1e5b3fdc51c5b137c9bee966b5eb3d1be02fad79fb9b3bcfef3018d1a91bc001",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/dashboard/tsconfig.app.json",
+      "sha256": "d06eae516f759c758387aaaf4e75e63a5dd3a9acea91b126370a089f740e2826",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/dashboard/tsconfig.worker.json",
+      "sha256": "8e6bd6d64f1e093c8ede408ad6f4cb9b8ebc7fd6ce3d69a195f38ca6bc4b5765",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/dashboard/wrangler.jsonc",
+      "sha256": "68458e8414442f0eb12530f7b12aa2761c71e0c17f507d0cf069708cd1b4bdb6",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/release-gateway/src/index.js",
+      "sha256": "2f07a291420c231a9f95cbc6d4f1373018389ab0fc00dd90e9b00dcc0763320f",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/release-gateway/test/release-gateway-test.js",
+      "sha256": "b1b56c29c1a0d51b2576811d7082d769e4dce60a1956e4477e4c5da112ef4aca",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/release-gateway/wrangler.jsonc",
+      "sha256": "5d1b0e68150166c3c02b74c0ab5845d3d480209701b5310c46766976940af4c8",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/index.html",
+      "sha256": "fb3f059a4234f6023e7b866d12a6407f03369419dbdc5c88b8c7137f69a1c8e5",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/public/404.css",
+      "sha256": "34fa0f113c8b140afafc5f0018c0326d2e3e7fdd9b779fd6150c9095d41c4f1c",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/public/404.html",
+      "sha256": "e897338ed74a8e20be048bdfbce2d3a426acc34e774c7edc66b5b64a39a8f67c",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/src/main.ts",
+      "sha256": "089e9e4cd30c1f9913c9070410122161091ed0c97d2ad9b3faa673000e78f4d8",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/src/styles.css",
+      "sha256": "f3c23a22758eeded81200dd02805bc026e8d026fb3ce3813b66acb4dd3108360",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/src/worker-configuration.d.ts",
+      "sha256": "f170050184596537409d463b1ee4fc6e6c043e652271b34f92b52ff1eaa14296",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/src/worker.ts",
+      "sha256": "3cf2d3cfd881e5439b83675081206db8e1851be36eeec6b467dd36f689428210",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/tests/worker.test.ts",
+      "sha256": "a8133896d250aad854680a1a82a0aa774281f94ebedc98029459245e7b8704b6",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/tsconfig.app.json",
+      "sha256": "5ab3f26d91d16ea421d3cfb8c9094832dd3732242225717c87d2fe6b96a0a297",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/tsconfig.worker.json",
+      "sha256": "35ed0655a3ba322abe0d03ae0c7b6888e0977e74f57025e3dbbb657459c69cff",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/vite.config.ts",
+      "sha256": "84c37007a4f06619266bf4cdf1c9c3eb9ba691d88465c9d4e496ecd40d3503ce",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/site/wrangler.jsonc",
+      "sha256": "376641ff72ac9ef2cd71cbd778a2d08c0fa3197df5981e8017674eabdcef09f7",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "cloud/worker/wrangler.jsonc",
+      "sha256": "e822415caa31275b0572f228a48e9b52133143fe7f168ecf334626fba585d251",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "scripts/fixtures/legacy-mobile-tls.json",
+      "sha256": "d5496f811d682d8db71ee2e1878b53297541ed9a61800be0218e91afe042a7af",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "vendor/native-sqlite/package-lock.json",
+      "sha256": "84adee6791a29ff41409198c88dfa9ef83946538bc0d05d6df6e21191c4eed31",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "vendor/native-sqlite/package.json",
+      "sha256": "515cbe3cb924d56b02386c1067c429c24a608c2a90430079985e22cbec753ba8",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "vendor/qr-runtime/package-lock.json",
+      "sha256": "351c4ec0eda1450ba3b98988b36826e67a710da22fa01210f28dacf5a5350083",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "vendor/qr-runtime/package.json",
+      "sha256": "1d2729e5a147ec0676532ac54a6f1f282fe7a1cd83b27acf4cfc8f9e6b5fd1f8",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "vendor/sqljs/package-lock.json",
+      "sha256": "0dd5bca95a962418a324748459e21290da595f640eadd7f2ba7748948b8c7045",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "vendor/sqljs/package.json",
+      "sha256": "0ba4e0f239eb3bc5a3b08091ca461d79d734e34a9c4f286d2ca8ba4ec60cc7f5",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "vendor/test-runner/package-lock.json",
+      "sha256": "f7c63fa917d952287789f8f78c2097d2e0bbef75e75bc6421e5c4917babf2bcf",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "vendor/test-runner/package.json",
+      "sha256": "cdb0932515dd0c54a2eb2b5c5ce136163e115dd2ae27b86a3d6e832c25c8d350",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "vendor/ui-motion/package-lock.json",
+      "sha256": "201e0b6b8c8a1c559ea12afc160ad31764c5484b9ea6d7c841dcc9374df7b453",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    },
+    {
+      "file": "vendor/ui-motion/package.json",
+      "sha256": "c03d553de9ed80e6a662ddaf0eb4799aa473f3e9a92909329340290046f8aeee",
+      "previousReview": null,
+      "finalRuntimeVerification": "F14 completed; applicable module tests, package checks and declared review scope",
+      "review": "inventory-and-automated-module-review",
+      "note": "Supplemental owned source/configuration or dependency lock; not claimed as individually read in full."
+    }
+  ],
+  "coverageMeaning": "Full reading, focused reading, independent review and automated/module verification are separate evidence levels. Inclusion does not mean every line was manually reviewed.",
+  "finalAcceptance": "complete-for-authorized-stage; individual read depth is stated per file, not inferred from test pass"
+}

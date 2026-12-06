@@ -1,0 +1,85 @@
+:root {
+  font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", system-ui, sans-serif;
+  color: #243247;
+  background: #f4f8ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  margin: 0;
+  place-items: center;
+  padding: 28px;
+}
+
+main {
+  width: min(620px, 100%);
+  border: 1px solid #dce4ef;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(24, 50, 84, 0.12);
+  padding: clamp(34px, 7vw, 70px);
+  text-align: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #0b1017;
+  font-size: 15px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.brand span {
+  width: 4px;
+  height: 21px;
+  border-radius: 999px;
+  background: #087ff5;
+}
+
+.code {
+  margin: 50px 0 5px;
+  color: #087ff5;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 0;
+  color: #0b1017;
+  font-size: clamp(34px, 7vw, 52px);
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+
+main > p:not(.code) {
+  margin: 17px 0 30px;
+  color: #68778d;
+  font-size: 15px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #087ff5;
+  color: #fff;
+  padding: 11px 24px;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.button:focus-visible {
+  outline: 3px solid rgba(8, 127, 245, 0.34);
+  outline-offset: 3px;
+}

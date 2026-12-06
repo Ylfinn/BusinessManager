@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@peculiar/x509": "1.14.2",
+    "selfsigned": "5.5.0"
+  }
+}

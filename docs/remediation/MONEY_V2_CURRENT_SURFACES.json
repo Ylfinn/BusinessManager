@@ -1,0 +1,2537 @@
+{
+  "schemaVersion": 18,
+  "backupVersion": 9,
+  "snapshotVersion": 3,
+  "amountFormatVersion": 2,
+  "sourceSchemaSha256": "de16fb6fc9a85af3e76e9c181694412b125518abd062f797789d1d050c1948fb",
+  "note": "SQL columns include retained raw-calculation evidence; not every numeric field is a spendable balance. Current execution evidence: AUDIT26_VALIDATION.md and AUDIT26_DELIVERY.json; MONEY_V2_ACCEPTANCE.md is historical.",
+  "moneyColumns": [
+    {
+      "table": "commission_allocation_correction",
+      "column": "earned_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_allocation_correction",
+      "column": "instant_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_allocation_correction",
+      "column": "wallet_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_allocation_correction",
+      "column": "deferred_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_allocation_correction",
+      "column": "recovery_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_return_state",
+      "column": "earned_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_return_state",
+      "column": "instant_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_return_state",
+      "column": "wallet_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_return_state",
+      "column": "deferred_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_return_state",
+      "column": "deferred_recovery_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_return_state",
+      "column": "component_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_return_state",
+      "column": "recovery_applied",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_return_state",
+      "column": "base_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_rule_component",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_rule_component",
+      "column": "threshold_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_rule_tier",
+      "column": "min_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_rule_tier",
+      "column": "max_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_rule_tier",
+      "column": "bonus_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "commission_rule_version",
+      "column": "money_step",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer",
+      "column": "return_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer",
+      "column": "commission_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_arrears_summary",
+      "column": "arrears",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_account",
+      "column": "available_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_account",
+      "column": "recovery_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_adjustment",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "column": "base_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "column": "earned_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "column": "deduction_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "column": "wallet_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "column": "offline_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "column": "deferred_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "column": "recovery_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "column": "balance_delta",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "column": "recovery_delta",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_payable",
+      "column": "base_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_payable",
+      "column": "gross_earned",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_payable",
+      "column": "instant_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_payable",
+      "column": "wallet_credited",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_payable",
+      "column": "offline_paid",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_payable",
+      "column": "recovery_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_payable",
+      "column": "adjustment_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_payable",
+      "column": "net_payable",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_payable_item",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_commission_settlement",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_fund_correction",
+      "column": "amount_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_correction",
+      "column": "recovery_offset_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_merge_transfer",
+      "column": "return_amount_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_merge_transfer",
+      "column": "prepayment_amount_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_movement",
+      "column": "available_delta",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_movement",
+      "column": "reserved_delta",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_opening",
+      "column": "amount_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_order_application",
+      "column": "amount_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_recovery_offset",
+      "column": "amount_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_reservation",
+      "column": "amount_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_source",
+      "column": "amount_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_source",
+      "column": "available_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_fund_source",
+      "column": "reserved_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_period_summary",
+      "column": "order_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_period_summary",
+      "column": "payable_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_period_summary",
+      "column": "arrears",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_period_summary",
+      "column": "returns_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_period_summary",
+      "column": "paid_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_period_summary",
+      "column": "commission_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_period_summary",
+      "column": "return_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_period_summary",
+      "column": "past_payment",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_period_summary",
+      "column": "payment_commission",
+      "sqlType": "REAL",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_period_summary",
+      "column": "return_commission",
+      "sqlType": "REAL",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "customer_receipt",
+      "column": "amount_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_refund",
+      "column": "amount_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_refund",
+      "column": "recovery_offset_minor",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "customer_return_account",
+      "column": "available_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "daily_financial_summary",
+      "column": "order_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "daily_financial_summary",
+      "column": "payable_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "daily_financial_summary",
+      "column": "arrears_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "daily_financial_summary",
+      "column": "cash_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "daily_financial_summary",
+      "column": "paid_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "daily_financial_summary",
+      "column": "past_payment",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "daily_financial_summary",
+      "column": "return_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "daily_financial_summary",
+      "column": "commission_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "daily_financial_summary",
+      "column": "returns_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_account",
+      "column": "opening_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "carried_opening_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "opening_adjustment",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "adjusted_opening_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "income_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "expense_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "transfer_in_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "transfer_out_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "reconciliation_adjustment",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "reversal_adjustment",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "closing_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "column": "actual_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_reconciliation",
+      "column": "system_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_reconciliation",
+      "column": "actual_balance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_reconciliation",
+      "column": "difference",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_transaction",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "finance_transaction_allocation",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "financial_adjustment",
+      "column": "order_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "financial_adjustment",
+      "column": "payable_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "financial_adjustment",
+      "column": "cash_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "financial_adjustment",
+      "column": "return_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "financial_adjustment",
+      "column": "commission_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "financial_adjustment",
+      "column": "customer_commission",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "financial_adjustment",
+      "column": "sales_commission",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "goods",
+      "column": "price",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "goods_currency_price",
+      "column": "original_price",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "goods_currency_price",
+      "column": "price",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "goods_period_summary",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "goods_price_history",
+      "column": "before_price",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "goods_price_history",
+      "column": "after_price",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "inventory_move_item",
+      "column": "unit_price",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "inventory_move_item",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "order_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "payable_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "arrears",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "cash_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "prepayment_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "return_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "commission_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "settlement_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "past_payment",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "returns_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "receivable_reduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "arrival_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "refund_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "customer_commission",
+      "sqlType": "TEXT",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "sales_commission",
+      "sqlType": "TEXT",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_financial_event",
+      "column": "sales_performance",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "money_goods_event",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "v2-money-service"
+    },
+    {
+      "table": "order_payment",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment",
+      "column": "cash_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment",
+      "column": "return_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment",
+      "column": "commission_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment",
+      "column": "commission_balance_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment",
+      "column": "commission_auto_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment",
+      "column": "remaining",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment",
+      "column": "commission_earned",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment",
+      "column": "commission_wallet_credit",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment",
+      "column": "commission_deferred",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment",
+      "column": "commission_recovery_applied",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "column": "payment_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "column": "commission_base",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "column": "commission_amount",
+      "sqlType": "REAL",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "column": "commission_earned",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "column": "commission_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "column": "commission_wallet_credit",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "column": "commission_deferred",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "column": "commission_recovery_applied",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "order_payment_tender",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "return_order",
+      "column": "deduction_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "return_order",
+      "column": "commission_reversal",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "return_order",
+      "column": "commission_recovery",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "return_order_item",
+      "column": "unit_price",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "return_order_item",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "return_order_item",
+      "column": "original_commission_earned",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "return_order_item",
+      "column": "commission_reversal",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_order",
+      "column": "order_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_order",
+      "column": "payable_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_order",
+      "column": "paid_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_order",
+      "column": "arrears_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_order_item",
+      "column": "unit_price",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_order_item",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "order_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "payable_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "arrears",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "returns_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "paid_amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "commission_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "return_deduction",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "past_payment",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "payment_commission",
+      "sqlType": "REAL",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "return_commission",
+      "sqlType": "REAL",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "column": "return_commission_base",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_rep_salary_history",
+      "column": "base_salary",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sales_representative",
+      "column": "base_salary",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sample_record_item",
+      "column": "unit_price",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    },
+    {
+      "table": "sample_record_item",
+      "column": "amount",
+      "sqlType": "INTEGER",
+      "source": "database/schema-v2.sql",
+      "classification": "registered-money-or-raw-calculation"
+    }
+  ],
+  "mutations": {
+    "desktop-customer-funds-receive": {
+      "permission": null,
+      "permissionsAll": [
+        "customerFundsReceive",
+        "financeEntry"
+      ],
+      "execution": "customer-funds",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-funds-allocate": {
+      "permission": null,
+      "permissionsAll": [
+        "customerFundsAllocate",
+        "orderMoney"
+      ],
+      "execution": "customer-funds",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-funds-refund-draft": {
+      "permission": "customerFundsRefund",
+      "permissionsAll": null,
+      "execution": "customer-funds",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-funds-refund-reserve": {
+      "permission": "customerFundsRefund",
+      "permissionsAll": null,
+      "execution": "customer-funds",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-funds-refund-cancel": {
+      "permission": "customerFundsRefund",
+      "permissionsAll": null,
+      "execution": "customer-funds",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-funds-refund-pay": {
+      "permission": null,
+      "permissionsAll": [
+        "customerFundsRefund",
+        "financeEntry"
+      ],
+      "execution": "customer-funds",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-funds-opening": {
+      "permission": "customerFundsOpening",
+      "permissionsAll": null,
+      "execution": "customer-funds",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-funds-offset-recovery": {
+      "permission": "customerFundsRefund",
+      "permissionsAll": null,
+      "execution": "customer-funds",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-funds-receipt-reverse": {
+      "permission": null,
+      "permissionsAll": [
+        "customerFundsCorrect",
+        "financeEntry"
+      ],
+      "execution": "customer-funds",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-funds-refund-reverse": {
+      "permission": null,
+      "permissionsAll": [
+        "customerFundsCorrect",
+        "customerFundsRefund",
+        "financeEntry"
+      ],
+      "execution": "customer-funds",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-history-repair-preview": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "history-repair",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-history-repair-confirm": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "history-repair",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "mobile-order": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "mobile",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "mobile-order-delete": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "mobile",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "order-payment": {
+      "permission": "orderMoney",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-order-create": {
+      "permission": "createOrder",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-order-save": {
+      "permission": "orderMoney",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-order-delete": {
+      "permission": "orderMoney",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-order-restore": {
+      "permission": null,
+      "permissionsAll": [
+        "orderManage",
+        "orderMoney"
+      ],
+      "execution": "special",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-order-void": {
+      "permission": "orderManage",
+      "permissionsAll": null,
+      "execution": "deprecated",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-save": {
+      "permission": "customerManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-delete": {
+      "permission": "customerManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-sales-rep-save": {
+      "permission": "salesRepManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "sales-rep",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-sales-rep-delete": {
+      "permission": "salesRepManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-save": {
+      "permission": [
+        "goodsManage",
+        "goodsMaintain"
+      ],
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-delete": {
+      "permission": [
+        "goodsManage",
+        "goodsMaintain"
+      ],
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-category-save": {
+      "permission": "goodsType",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-category-delete": {
+      "permission": "goodsType",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-category-move": {
+      "permission": "goodsType",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-batch-update": {
+      "permission": "goodsMaintain",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-batch-add": {
+      "permission": "goodsManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-import": {
+      "permission": "goodsManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-category-apply": {
+      "permission": [
+        "goodsType",
+        "goodsMaintain"
+      ],
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-order-sync": {
+      "permission": [
+        "goodsManage",
+        "goodsMaintain",
+        "goodsType"
+      ],
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-save": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-draft-delete": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-activate": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-publish": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-retire": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-archive": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-restore": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-group-save": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-group-member-save": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-group-members-schedule": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-assignment-save": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-assignment-end": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-period-generate": {
+      "permission": "commissionPeriodReview",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-period-review": {
+      "permission": "commissionPeriodReview",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-payable-settle": {
+      "permission": "commissionPayableSettle",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-payment-reverse": {
+      "permission": null,
+      "permissionsAll": [
+        "commissionPayableSettle",
+        "financeEntry"
+      ],
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-adjustment-save": {
+      "permission": "commissionAdjustmentManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-customer-merge": {
+      "permission": null,
+      "permissionsAll": [
+        "customerManage",
+        "commissionAdjustmentManage"
+      ],
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-period-close": {
+      "permission": "commissionPeriodReview",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-preset-apply": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "desktop-commission-setup-confirm": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "desktop-commission-setup-revise": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-rate-setting": {
+      "permission": "financialRules",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-ai-reminder-settings": {
+      "permission": "aiConfig",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-config-cache-sync": {
+      "permission": "configManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-column-visibility": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": "column-visibility"
+    },
+    "desktop-user-save": {
+      "permission": "userManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-user-reset-password": {
+      "permission": "userManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-user-change-password": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": "password-change"
+    },
+    "desktop-user-delete": {
+      "permission": "userManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-role-save": {
+      "permission": "roleManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-role-delete": {
+      "permission": "roleManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-system-record-save": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": "system-record"
+    },
+    "desktop-system-record-delete": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": "system-record"
+    },
+    "desktop-dictionary-item-save": {
+      "permission": "dictManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-dictionary-item-delete": {
+      "permission": "dictManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-dictionary-item-move": {
+      "permission": "dictManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-dictionary-color-supplement": {
+      "permission": "dictManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-account-save": {
+      "permission": "financeAccountManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-account-archive": {
+      "permission": "financeAccountManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-account-restore": {
+      "permission": "financeAccountManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-category-save": {
+      "permission": "financeCategoryManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-category-delete": {
+      "permission": "financeCategoryManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-category-set-status": {
+      "permission": "financeCategoryManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-category-remove": {
+      "permission": "financeCategoryManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-transaction-post": {
+      "permission": "financeEntry",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-transaction-reverse": {
+      "permission": [
+        "financeEntry",
+        "financeReconcile",
+        "financePeriodClose"
+      ],
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-transfer-post": {
+      "permission": "financeEntry",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-reconcile": {
+      "permission": "financeReconcile",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-link-toggle": {
+      "permission": "financeAccountManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-opening-adjustment-post": {
+      "permission": "financePeriodClose",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-period-close-month": {
+      "permission": "financePeriodClose",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-period-reopen-month": {
+      "permission": "financePeriodClose",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-period-close-year": {
+      "permission": "financePeriodClose",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-period-reopen-year": {
+      "permission": "financePeriodClose",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-return-save": {
+      "permission": "returnService",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "return",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-return-association-confirm": {
+      "permission": "returnService",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "return",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-migration-identity-confirm": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-return-delete": {
+      "permission": "returnService",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "return",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-sample-save": {
+      "permission": "sampleRegister",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "sample",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-sample-delete": {
+      "permission": "sampleRegister",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "sample",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-inventory-save": {
+      "permission": "inventoryMaintain",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "inventory",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-inventory-submit": {
+      "permission": "inventoryMaintain",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "inventory",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-inventory-delete": {
+      "permission": "inventoryMaintain",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "inventory",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-onboarding-start": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": true,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "desktop-onboarding-progress": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": true,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "desktop-onboarding-complete": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": true,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "desktop-onboarding-reset-tutorial": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": true,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "refresh-relational-cache": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "rebuild-period-summaries": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "check-period-summaries": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    }
+  },
+  "staticIpcChannels": [
+    "ai:attachments/choose",
+    "ai:attachments/preview",
+    "ai:attachments/remove",
+    "ai:catalog/get",
+    "ai:chat/cancel",
+    "ai:chat/delete",
+    "ai:chat/history",
+    "ai:chat/start",
+    "ai:chat/update",
+    "ai:documents/confirm",
+    "ai:documents/delete",
+    "ai:documents/list",
+    "ai:documents/preview",
+    "ai:health/list",
+    "ai:health/reset",
+    "ai:models/discover",
+    "ai:models/list",
+    "ai:models/test",
+    "ai:models/update",
+    "ai:models/update-catalog",
+    "ai:permissions/preview",
+    "ai:providers/delete",
+    "ai:providers/list",
+    "ai:providers/probe",
+    "ai:providers/reveal-key",
+    "ai:providers/save",
+    "ai:providers/test",
+    "ai:reminders/list",
+    "ai:reminders/run",
+    "ai:reminders/settings",
+    "ai:reminders/update-settings",
+    "ai:restock/create-draft",
+    "ai:restock/export",
+    "ai:restock/generate",
+    "ai:routes/get",
+    "ai:routes/save",
+    "app:commit-import",
+    "app:create-isolated-import",
+    "app:export-data",
+    "app:export-diagnostics",
+    "app:export-finance-report",
+    "app:export-report-workbook",
+    "app:export-report-workbook-from-database",
+    "app:export-today-report",
+    "app:get-display-metrics",
+    "app:get-mobile-status",
+    "app:get-state",
+    "app:import-data",
+    "app:open-external",
+    "app:preview-import",
+    "app:reset-state",
+    "app:save-state",
+    "app:select-import-preview",
+    "app:window-close-response",
+    "auth:admin-recovery-status",
+    "auth:bootstrap",
+    "auth:login",
+    "auth:logout",
+    "auth:recover-admin",
+    "auth:recovery-challenge",
+    "auth:regenerate-recovery-code",
+    "auth:session",
+    "auth:setup-initial-admin",
+    "auth:update-admin-recovery",
+    "cloud:account-status",
+    "cloud:backup-list",
+    "cloud:backup-restore",
+    "cloud:backup-run",
+    "cloud:bootstrap",
+    "cloud:change-password",
+    "cloud:dashboard-provision",
+    "cloud:dashboard-sync-status",
+    "cloud:deactivate-device",
+    "cloud:login",
+    "cloud:logout",
+    "cloud:recover",
+    "cloud:redeem",
+    "cloud:refresh",
+    "cloud:register",
+    "cloud:restore-package",
+    "db:bootstrap",
+    "db:engine-status",
+    "db:export-health-report",
+    "db:health-check",
+    "db:mutate",
+    "db:preview-business-no",
+    "db:query-delete-block",
+    "db:query-detail",
+    "db:query-dictionary-item-block",
+    "db:query-list",
+    "db:query-stats",
+    "maintenance:bootstrap",
+    "maintenance:confirm",
+    "maintenance:continue",
+    "maintenance:customers",
+    "maintenance:export-recovery",
+    "maintenance:export-report",
+    "maintenance:order",
+    "maintenance:refresh",
+    "maintenance:show-data",
+    "print:dispose",
+    "print:execute",
+    "print:list-printers",
+    "print:render-preview",
+    "print:save-pdf",
+    "update:acknowledge-install",
+    "update:cancel",
+    "update:cancel-maintenance",
+    "update:check",
+    "update:download",
+    "update:enter-maintenance",
+    "update:install",
+    "update:maintenance-status",
+    "update:status"
+  ],
+  "maintenanceIpc": [
+    "db:money-migration-list",
+    "db:money-migration-read",
+    "db:money-migration-create",
+    "db:money-migration-save",
+    "db:money-migration-build",
+    "db:money-migration-handoff",
+    "db:money-migration-import",
+    "db:money-migration-restore"
+  ],
+  "evidence": "MONEY_V2_ACCEPTANCE.md",
+  "listModules": [
+    "mobileCustomerFunds",
+    "customerFunds",
+    "historicalRepairIssues",
+    "historicalRepairHistory",
+    "orderManage",
+    "arrearsOrder",
+    "orderMoney",
+    "orderTrash",
+    "mobileOrders",
+    "mobileCustomers",
+    "mobileCommission",
+    "mobileReturns",
+    "mobileCatalogGoods",
+    "orderItemDetails",
+    "paymentFlowDetails",
+    "commissionCollectionPreview",
+    "commissionReturnPreview",
+    "returnAccountLedger",
+    "customerManage",
+    "accountDetails",
+    "returnService",
+    "returnAssociations",
+    "sampleRegister",
+    "sampleItemDetails",
+    "financialAdjustments",
+    "inventoryMaintain",
+    "inventoryMoveDetails",
+    "stockHistory",
+    "goodsPriceHistory",
+    "auditLog",
+    "salesRepManage",
+    "goodsManage",
+    "goodsMaintain",
+    "goods",
+    "goodsType",
+    "userManage",
+    "roleManage",
+    "configManage",
+    "deviceManage",
+    "dictManage",
+    "financeAccounts",
+    "financeBalances",
+    "financeLedger",
+    "financeReconciliations",
+    "financeCategories",
+    "financeReconcile",
+    "financePaymentAccounts",
+    "financePeriods",
+    "financePeriodDetail",
+    "financeAnnualSummary",
+    "financeCounterparties"
+  ],
+  "statsModules": [
+    "dailySales",
+    "dailySalesItemSummary",
+    "returnSourceQuantitySummary",
+    "customerArrears",
+    "customerAccounts",
+    "yearPurchaseRanking",
+    "commissionStats",
+    "salesRepStats",
+    "merchandisingStats",
+    "salesRanking",
+    "inventoryWarn",
+    "inventorySituation"
+  ]
+}

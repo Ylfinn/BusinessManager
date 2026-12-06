@@ -1,0 +1,42 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+(async()=>{
+  let source;
+  await require('./fixtures/money-v2-runtime.cjs').createMoneyV2RuntimeFixture({currency:'NGN',beforeMigration:async store=>{
+    await store.mutateActionInDatabase('desktop-sales-rep-save',{name:'Reviewed rep',baseSalary:10000,commissionRate:0,actor:'admin'});
+    source=await store.captureMoneyMigrationSource();return {};
+  }});
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'business-manager-money-task-test-'));
+  const {createMoneyMigrationTasks}=require('../src/store/money-migration-tasks');
+  let tasks=createMoneyMigrationTasks(root),valid=true;
+  const assertContext=()=>{if(!valid)throw Error('session expired');};
+  const created=await tasks.create(source,{actorId:1,assertContext});
+  assert(created.totalIssues>0);assert(!JSON.stringify(created).includes('activation_nonce'));
+  assert.throws(()=>tasks.read('../bad'),/编号无效/);
+  await assert.rejects(tasks.saveResolutions(created.taskId,{taskRevision:created.taskRevision+1,resolutions:{},assertContext}),/已变化/);
+  await assert.rejects(tasks.saveResolutions(created.taskId,{taskRevision:created.taskRevision,resolutions:{'sales_order:forged':'USD'},assertContext}),/只能确认/);
+  const resolutions=Object.fromEntries(created.issues.filter(row=>row.resolutionKey&&row.code==='MONEY_CURRENCY_REVIEW_REQUIRED').map(row=>[row.resolutionKey,'NGN']));
+  valid=false;await assert.rejects(tasks.saveResolutions(created.taskId,{taskRevision:created.taskRevision,resolutions,assertContext}),/session expired/);
+  assert.equal(tasks.read(created.taskId).taskRevision,created.taskRevision);valid=true;
+  const saved=await tasks.saveResolutions(created.taskId,{taskRevision:created.taskRevision,resolutions,assertContext});
+  assert.equal(saved.canConvert,true);
+  tasks=createMoneyMigrationTasks(root);assert.equal(tasks.read(created.taskId).canConvert,true,'confirmation persists across service restart');
+  const cancelledBuild=tasks.build(created.taskId,{taskRevision:saved.taskRevision,assertContext});valid=false;
+  await assert.rejects(cancelledBuild,/session expired/);valid=true;
+  assert.equal(tasks.read(created.taskId).stage,'review','late session expiry must not publish the candidate');
+  await assert.rejects(tasks.build(created.taskId,{taskRevision:saved.taskRevision,assertContext,publish:()=>{throw Error('source changed before publish');}}),/source changed/);
+  assert.equal(tasks.read(created.taskId).taskRevision,saved.taskRevision,'a changed live ledger leaves the review revision unchanged');
+  const built=await tasks.build(created.taskId,{taskRevision:saved.taskRevision,assertContext});
+  assert.equal(built.candidateReady,true);assert.equal(built.runtimeActivationReady,false);
+  assert.equal((await tasks.build(created.taskId,{taskRevision:built.taskRevision,assertContext})).taskRevision,built.taskRevision,'repeated build does not replace a saved candidate');
+  const dir=path.join(root,created.taskId),record=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8'));
+  const SQL=await require('../vendor/sqljs/node_modules/sql.js')(),db=new SQL.Database(fs.readFileSync(path.join(dir,record.candidateFile)));
+  try{assert.equal(db.exec('SELECT task_id FROM money_migration_control')[0].values[0][0],created.taskId);assert.throws(()=>db.run('DELETE FROM sales_representative'),/MONEY_MAINTENANCE_WRITE_BLOCKED/);}finally{db.close();}
+  const candidatePath=path.join(dir,record.candidateFile),candidateBytes=fs.readFileSync(candidatePath);
+  fs.appendFileSync(candidatePath,'damaged');tasks=createMoneyMigrationTasks(root);
+  assert.throws(()=>tasks.read(created.taskId),/候选库已损坏/);assert.equal(tasks.list()[0].stage,'invalid');
+  fs.unlinkSync(candidatePath);assert.throws(()=>tasks.read(created.taskId),/候选库缺失/);
+  fs.writeFileSync(candidatePath,candidateBytes,{flag:'wx'});
+  fs.appendFileSync(path.join(dir,'source.sqlite'),'changed');assert.throws(()=>tasks.read(created.taskId),/来源文件已改变/);
+  assert.equal(tasks.list()[0].stage,'invalid','damaged tasks remain visible for recovery');
+  console.log('MONEY_MIGRATION_TASKS_PASS',root);
+})().catch(error=>{console.error(error.stack);process.exitCode=1;});

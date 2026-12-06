@@ -1,0 +1,52 @@
+:root { color-scheme: light; font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; color: #17202a; background: #f4f6f8; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 720px; height: 100vh; display: grid; grid-template-rows: 58px minmax(0, 1fr) 70px; }
+header, footer { display: flex; align-items: center; justify-content: space-between; padding: 0 28px; background: #fff; border-color: #d9dee5; }
+header { border-bottom: 1px solid #d9dee5; }
+header > div { display: flex; align-items: baseline; gap: 12px; }
+header strong { font-size: 19px; }
+header span, .section-title span { color: #67717e; font-size: 13px; }
+.status { color: #8a4b08; background: #fff4df; border: 1px solid #ebcb91; border-radius: 4px; padding: 5px 10px; }
+main { min-height: 0; overflow: auto; padding: 24px 28px 32px; }
+.summary { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); border: 1px solid #d9dee5; background: #fff; border-radius: 6px; }
+.summary div { padding: 14px 16px; border-right: 1px solid #e4e8ed; }
+.summary div:last-child { border-right: 0; }
+.summary span, .summary strong { display: block; }
+.summary span { color: #67717e; font-size: 12px; margin-bottom: 5px; }
+.summary strong { font-size: 15px; overflow-wrap: anywhere; }
+.notice { display: none; margin: 16px 0; padding: 12px 14px; border-left: 4px solid #b15d00; background: #fff4df; line-height: 1.6; }
+.notice.visible { display: block; }
+.notice.error { border-color: #b42318; background: #fff0ee; color: #7a271a; }
+.worklist { margin-top: 22px; }
+.section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.section-title > div { display: flex; align-items: baseline; gap: 10px; }
+.pending { display: grid; gap: 8px; }
+.pending article { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; min-height: 72px; padding: 12px 14px; border: 1px solid #d9dee5; border-radius: 6px; background: #fff; }
+.pending article strong, .pending article span { display: block; }
+.pending article span { margin-top: 5px; color: #67717e; font-size: 13px; overflow-wrap: anywhere; }
+.empty { padding: 34px; text-align: center; color: #67717e; border: 1px dashed #c8ced6; background: #fff; }
+button, select, input { min-height: 36px; border: 1px solid #bcc4ce; border-radius: 4px; background: #fff; color: #17202a; font: inherit; }
+#maintenance-login { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; gap: 12px; align-items: end; padding: 14px; border: 1px solid #d9dee5; background: white; border-radius: 6px; }
+#maintenance-login > strong { grid-column: 1 / -1; }
+#maintenance-login label { display: grid; gap: 5px; font-size: 13px; }
+#maintenance-login input { width: 100%; min-width: 0; padding: 0 8px; }
+#maintenance-authenticated { display: flex; align-items: center; justify-content: space-between; }
+[hidden] { display: none !important; }
+button { padding: 0 14px; cursor: pointer; }
+button:hover:not(:disabled) { background: #eef2f5; }
+button:disabled { opacity: .52; cursor: not-allowed; }
+button.primary { color: #fff; border-color: #176b4d; background: #176b4d; }
+button.primary:hover:not(:disabled) { background: #10543c; }
+footer { border-top: 1px solid #d9dee5; }
+footer > div { display: flex; gap: 8px; }
+dialog { width: min(650px, calc(100vw - 48px)); max-height: calc(100vh - 80px); border: 1px solid #bbc3cc; border-radius: 6px; padding: 0; box-shadow: 0 18px 50px rgba(26, 35, 45, .22); }
+dialog::backdrop { background: rgba(26, 35, 45, .48); }
+dialog form { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: calc(100vh - 82px); }
+.dialog-head, .dialog-actions { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-color: #e0e4e9; }
+.dialog-head { border-bottom: 1px solid #e0e4e9; }
+.dialog-head button { min-width: 36px; padding: 0; font-size: 22px; }
+.dialog-actions { justify-content: flex-end; gap: 8px; border-top: 1px solid #e0e4e9; }
+#dialog-body { overflow: auto; padding: 18px; }
+#dialog-body label { display: grid; gap: 6px; margin-bottom: 14px; font-size: 13px; }
+#dialog-body select { width: 100%; padding: 0 10px; }
+@media (max-width: 820px) { .summary { grid-template-columns: repeat(2, minmax(120px, 1fr)); } .summary div:nth-child(2) { border-right: 0; } body { min-width: 640px; } }

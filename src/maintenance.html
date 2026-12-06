@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+  <title>数据维护</title>
+  <link rel="stylesheet" href="maintenance.css">
+</head>
+<body>
+  <header>
+    <div><strong>数据维护</strong><span id="version"></span></div>
+    <span id="classification" class="status">检查中</span>
+  </header>
+  <main>
+    <section class="summary" aria-live="polite">
+      <div><span>来源版本</span><strong id="source-version">-</strong></div>
+      <div><span>数据库版本</span><strong id="schema-version">-</strong></div>
+      <div><span>数据格式</span><strong id="data-format">-</strong></div>
+      <div><span>完整性</span><strong id="integrity">-</strong></div>
+    </section>
+    <div id="notice" class="notice" aria-live="assertive"></div>
+    <section class="worklist"><form id="maintenance-login"><strong>历史数据确认需要管理员登录</strong><label>管理员账号<input name="username" autocomplete="username" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><button type="submit">登录维护</button></form><div id="maintenance-authenticated" hidden><span id="maintenance-username"></span><button id="maintenance-logout" type="button">退出维护登录</button></div></section>
+    <section class="worklist">
+      <div class="section-title"><div><strong>待处理项目</strong><span id="pending-count"></span></div><button id="refresh" type="button">刷新</button></div>
+      <div id="pending" class="pending"></div>
+    </section>
+  </main>
+  <footer>
+    <div><button id="show-data" type="button">打开数据位置</button><button id="export-report" type="button">导出诊断报告</button><button id="export-recovery" type="button">导出恢复包</button></div>
+    <button id="continue" class="primary" type="button" disabled>继续启动新版本</button>
+  </footer>
+  <dialog id="repair-dialog"><form method="dialog"><div class="dialog-head"><strong id="dialog-title">确认历史关联</strong><button value="cancel" aria-label="关闭">×</button></div><div id="dialog-body"></div><div class="dialog-actions"><button value="cancel">取消</button><button id="dialog-confirm" value="default" class="primary">确认并重试迁移</button></div></form></dialog>
+  <script src="maintenance.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "business-manager-dashboard",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-08-27",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
+  },
+  "services": [
+    { "binding": "API", "service": "business-manager-cloud" },
+    { "binding": "SITE", "service": "business-manager-site" }
+  ],
+  "vars": {
+    "ENVIRONMENT": "development",
+    "API_BASE_URL": "http://127.0.0.1:8787",
+    "DASHBOARD_ROOT_DOMAIN": "falleaf.cc.cd",
+    "DASHBOARD_LIVE_TOKEN": "",
+  },
+  "env": {
+    "staging": {
+      "name": "business-manager-dashboard-staging",
+      "routes": [{ "pattern": "staging-dashboard.falleaf.cc.cd/*", "zone_name": "falleaf.cc.cd" }],
+      "services": [
+        { "binding": "API", "service": "business-manager-cloud-staging" },
+        { "binding": "SITE", "service": "business-manager-site-staging" }
+      ],
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "API_BASE_URL": "https://staging-api.falleaf.cc.cd",
+        "DASHBOARD_ROOT_DOMAIN": "staging-dashboard.falleaf.cc.cd",
+        "DASHBOARD_LIVE_TOKEN": "",
+      }
+    },
+    "production": {
+      "name": "business-manager-dashboard",
+      "workers_dev": false,
+      "routes": [{ "pattern": "*.falleaf.cc.cd/*", "zone_name": "falleaf.cc.cd" }],
+      "services": [
+        { "binding": "API", "service": "business-manager-cloud" },
+        { "binding": "SITE", "service": "business-manager-site" }
+      ],
+      "vars": {
+        "ENVIRONMENT": "production",
+        "API_BASE_URL": "https://api.falleaf.cc.cd",
+        "DASHBOARD_ROOT_DOMAIN": "falleaf.cc.cd",
+        "DASHBOARD_LIVE_TOKEN": "",
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+name: Publish verified Windows NSIS
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Publish the accepted installer internally or promote the same installer to stable
+        required: true
+        default: build_publish
+        type: choice
+        options: [build_publish, promote_stable]
+      evidence_run_id:
+        description: Actions run containing the complete accepted source, installer and evidence bundle
+        required: true
+        type: string
+      evidence_artifact_name:
+        description: Artifact containing index.json, artifacts/<version>/ and referenced evidence files
+        required: true
+        default: BusinessManager-validated-release
+        type: string
+      release_version:
+        description: Accepted bridge/transition/target artifact version (empty uses package.json)
+        required: false
+        type: string
+      build_mode:
+        description: Data contract of the accepted artifact
+        required: true
+        default: v2
+        type: choice
+        options: [bridge, v2-compat, v2]
+      minimum_supported_version:
+        description: Minimum supported version
+        required: false
+        type: string
+      mandatory:
+        description: Force this update
+        required: true
+        default: false
+        type: boolean
+      windows_signing:
+        description: Windows installer signing mode (tag releases remain signed-only)
+        required: true
+        default: signed
+        type: choice
+        options: [signed, unsigned]
+      release_notes:
+        description: Public release notes
+        required: true
+        default: "完善客户佣金、资金日记账、销售工资、商品批量维护和今日报表；统一商品完整名称与偶数尺寸规则，修复依赖及更新发布校验。Windows 未签名版本，安装时可能显示“未知发布者”。另修复旧版本升级时因历史客户同名或缺少稳定客户编号导致软件无法启动的问题；新增历史业务关联待确认工作台，由管理员确认真实客户后安全完成佣金迁移，不自动猜测客户、不改动历史金额。修复维护窗口不可见、桌面快捷方式无响应和重复维护进程问题。"
+        type: string
+
+jobs:
+  build-test-publish:
+    runs-on: windows-2022
+    permissions:
+      contents: read
+      actions: read
+    env:
+      BUSINESS_MANAGER_UPDATE_CHANNEL: internal
+      BUSINESS_MANAGER_DEFAULT_UPDATE_CHANNEL: stable
+      BUSINESS_MANAGER_RELEASE_EVIDENCE: dist/validated-release/index.json
+      BUSINESS_MANAGER_RELEASE_ARTIFACT_ROOT: dist/validated-release/artifacts
+      BUSINESS_MANAGER_RELEASE_VERSION: ${{ inputs.release_version || '' }}
+      BUSINESS_MANAGER_BUILD_MODE: ${{ inputs.build_mode || 'v2' }}
+      BUSINESS_MANAGER_MINIMUM_SUPPORTED_VERSION: ${{ inputs.minimum_supported_version || '' }}
+      BUSINESS_MANAGER_MANDATORY_UPDATE: ${{ inputs.mandatory && '1' || '0' }}
+      BUSINESS_MANAGER_ALLOW_UNSIGNED_STABLE: ${{ inputs.windows_signing == 'unsigned' && '1' || '0' }}
+      BUSINESS_MANAGER_RELEASE_NOTES: ${{ inputs.release_notes || github.event.head_commit.message || github.ref_name }}
+      BUSINESS_MANAGER_CLOUD_API_BASE_URL: ${{ secrets.BUSINESS_MANAGER_CLOUD_API_BASE_URL }}
+      BUSINESS_MANAGER_RELEASE_PUBLISH_API_BASE_URL: ${{ secrets.BUSINESS_MANAGER_RELEASE_PUBLISH_API_BASE_URL }}
+      BUSINESS_MANAGER_LICENSE_SIGNING_KEY_ID: ${{ secrets.BUSINESS_MANAGER_LICENSE_SIGNING_KEY_ID }}
+      BUSINESS_MANAGER_LICENSE_SIGNING_PUBLIC_JWK_B64: ${{ secrets.BUSINESS_MANAGER_LICENSE_SIGNING_PUBLIC_JWK_B64 }}
+      BUSINESS_MANAGER_BACKUP_KEY_ID: ${{ secrets.BUSINESS_MANAGER_BACKUP_KEY_ID }}
+      BUSINESS_MANAGER_BACKUP_PUBLIC_JWK_B64: ${{ secrets.BUSINESS_MANAGER_BACKUP_PUBLIC_JWK_B64 }}
+      BUSINESS_MANAGER_RELEASE_SIGNING_PUBLIC_JWK_B64: ${{ secrets.BUSINESS_MANAGER_RELEASE_SIGNING_PUBLIC_JWK_B64 }}
+      BUSINESS_MANAGER_RELEASE_SIGNING_PRIVATE_JWK_B64: ${{ secrets.BUSINESS_MANAGER_RELEASE_SIGNING_PRIVATE_JWK_B64 }}
+      BUSINESS_MANAGER_RELEASE_PUBLISH_TOKEN: ${{ secrets.BUSINESS_MANAGER_RELEASE_PUBLISH_TOKEN }}
+      BUSINESS_MANAGER_RELEASE_BUCKET: ${{ secrets.BUSINESS_MANAGER_RELEASE_BUCKET }}
+      CLOUDFLARE_ACCESS_CLIENT_ID: ${{ secrets.CLOUDFLARE_ACCESS_CLIENT_ID }}
+      CLOUDFLARE_ACCESS_CLIENT_SECRET: ${{ secrets.CLOUDFLARE_ACCESS_CLIENT_SECRET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
+      CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CSC_KEY_PASSWORD }}
+      BUSINESS_MANAGER_WINDOWS_PUBLISHER_NAME: ${{ secrets.BUSINESS_MANAGER_WINDOWS_PUBLISHER_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require an accepted evidence bundle
+        shell: powershell
+        env:
+          EVIDENCE_RUN_ID: ${{ inputs.evidence_run_id }}
+        run: |
+          if ($env:EVIDENCE_RUN_ID -notmatch '^\d+$') { throw 'Release requires an accepted evidence run. Dispatch this workflow with its run ID; a tag alone cannot publish.' }
+      - name: Download accepted installer and evidence without rebuilding
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.evidence_artifact_name }}
+          run-id: ${{ inputs.evidence_run_id }}
+          github-token: ${{ github.token }}
+          path: dist/validated-release
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            cloud/worker/package-lock.json
+            cloud/release-gateway/package-lock.json
+            cloud/site/package-lock.json
+
+            cloud/dashboard/package-lock.json
+            vendor/native-sqlite/package-lock.json
+            vendor/sqljs/package-lock.json
+            vendor/qr-runtime/package-lock.json
+            vendor/mobile-security/package-lock.json
+            vendor/ai-runtime/package-lock.json
+            vendor/update-runtime/package-lock.json
+            vendor/builder-runtime/package-lock.json
+            vendor/test-runner/package-lock.json
+      - name: Verify release publish endpoint
+        shell: cmd
+        run: node scripts\release-endpoint-preflight.js || exit /b 1
+      - name: Install desktop runtimes
+        if: ${{ github.event_name == 'push' || inputs.operation != 'promote_stable' }}
+        shell: cmd
+        run: |
+          call npm.cmd run install:native-sqlite || exit /b 1
+          call npm.cmd run install:sqlite || exit /b 1
+          call npm.cmd run install:qr-runtime || exit /b 1
+          call npm.cmd run install:mobile-security || exit /b 1
+          call npm.cmd run install:ai-runtime || exit /b 1
+          call npm.cmd run install:update-runtime || exit /b 1
+          call npm.cmd run install:builder-runtime || exit /b 1
+          call npm.cmd run install:test || exit /b 1
+          call npm.cmd run rebuild:native-sqlite || exit /b 1
+      - name: Install and verify Cloudflare Worker
+        if: ${{ github.event_name == 'push' || inputs.operation != 'promote_stable' }}
+        shell: cmd
+        working-directory: cloud/worker
+        run: |
+          call npm.cmd ci || exit /b 1
+          call npm.cmd run types || exit /b 1
+          call npm.cmd run check || exit /b 1
+      - name: Verify release gateway
+        if: ${{ github.event_name == 'push' || inputs.operation != 'promote_stable' }}
+        shell: cmd
+        working-directory: cloud/release-gateway
+        run: |
+          call npm.cmd ci || exit /b 1
+          call npm.cmd run test || exit /b 1
+          call npm.cmd run check || exit /b 1
+      - name: Install public website dependencies
+        if: ${{ github.event_name == 'push' || inputs.operation != 'promote_stable' }}
+        shell: cmd
+        run: call npm.cmd ci --prefix cloud\site || exit /b 1
+      - name: Install dashboard dependencies
+        if: ${{ github.event_name == 'push' || inputs.operation != 'promote_stable' }}
+        shell: cmd
+        run: call npm.cmd ci --prefix cloud\dashboard || exit /b 1
+      - name: Full regression
+        if: ${{ github.event_name == 'push' || inputs.operation != 'promote_stable' }}
+        shell: cmd
+        run: call npm.cmd run test:all || exit /b 1
+      - name: Verify complete release evidence for the accepted installer
+        if: ${{ github.event_name == 'push' || inputs.operation != 'promote_stable' }}
+        shell: cmd
+        run: node scripts\release-evidence.js --phase=internal || exit /b 1
+      - name: Publish encrypted release to R2
+        if: ${{ github.event_name == 'push' || inputs.operation != 'promote_stable' }}
+        shell: cmd
+        run: node scripts\publish-release.js || exit /b 1
+      - name: Promote verified internal build to stable without rebuilding
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.operation == 'promote_stable' }}
+        shell: cmd
+        run: node scripts\promote-release-stable.js || exit /b 1
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'push' || inputs.operation != 'promote_stable' }}
+        with:
+          # github.ref_name may contain `/` for branches such as codex/update-safe-rollback;
+          # artifact names must be portable across NTFS and other filesystem implementations.
+          name: BusinessManager-${{ github.run_number }}-${{ env.BUSINESS_MANAGER_UPDATE_CHANNEL }}
+          path: |
+            dist/validated-release/index.json
+            dist/validated-release/artifacts/**/*.exe
+            dist/validated-release/artifacts/**/*.blockmap
+            dist/validated-release/artifacts/**/latest.yml
+            dist/validated-release/artifacts/**/*.data-contract.json
+          if-no-files-found: error

@@ -1,0 +1,30 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const sourcePath=process.argv.find(value=>value.startsWith('--source='))?.slice(9)||path.join(__dirname,'../src/main.js');
+const code=fs.readFileSync(sourcePath,'utf8');
+const start=code.indexOf('function desktopSalesRepScope('),end=code.indexOf('function deleteBlockScopePayload(',start);
+assert(start>=0&&end>start,'Main customer ownership source must be present');
+const source={customers:[{id:1,name:'Customer A',salesRep:'Rep A'},{id:2,name:'Customer B',salesRep:'Rep B'}]};
+const context=vm.createContext({currentState:source,authError:(errorCode,message,status)=>Object.assign(new Error(message),{code:errorCode,status})});
+vm.runInContext(code.slice(start,end)+'\nthis.guard=assertMutationDataScope;',context);
+const selected={user:{id:10},access:{admin:false,dataScope:'selected',salesReps:['Rep A']}};
+const none={user:{id:11},access:{admin:false,dataScope:'none',salesReps:['Rep A']}};
+const admin={user:{id:1},access:{admin:true,dataScope:'all',salesReps:[]}};
+const checks=[];
+function allowed(name,payload,session=selected){context.guard(session,'desktop-customer-save',payload,source);checks.push(name);}
+function denied(name,payload,session=selected){assert.throws(()=>context.guard(session,'desktop-customer-save',payload,source),{code:'DATA_SCOPE_FORBIDDEN'});checks.push(name);}
+allowed('in-scope edit keeps allowed representative',{id:1,name:'Customer A',salesRep:'Rep A'});
+allowed('in-scope customer may rename to a new unique name',{id:1,name:'Customer A renamed',salesRep:'Rep A'});
+allowed('in-scope edited name is not used to look up a different original row',{id:1,name:'Customer B',salesRep:'Rep A'});
+denied('out-of-scope immutable id cannot rename into allowed scope',{id:2,name:'Private renamed',salesRep:'Rep A'});
+denied('out-of-scope immutable id cannot hide behind another existing name',{id:2,name:'Customer A',salesRep:'Rep A'});
+denied('out-of-scope ordinary edit rejects',{id:2,name:'Customer B',salesRep:'Rep A'});
+denied('allowed customer cannot be moved into an unassigned representative',{id:1,name:'Customer A renamed',salesRep:'Rep B'});
+allowed('new customer may be created for an allowed representative',{name:'New Customer',salesRep:'Rep A'});
+denied('no-id existing out-of-scope name remains protected',{name:'Customer B',salesRep:'Rep A'});
+denied('new customer cannot use an unassigned representative',{name:'New Customer',salesRep:'Rep B'});
+denied('none scope cannot use renderer-supplied representative list',{id:1,name:'Customer A renamed',salesRep:'Rep A'},none);
+allowed('administrator may edit and rename any original customer',{id:2,name:'Admin renamed',salesRep:'Rep A'},admin);
+assert.equal(checks.length,12);
+console.log(JSON.stringify({kind:'customer-edit-scope-regression',checks,passed:true,acceptance:false}));
+console.log('CUSTOMER_EDIT_SCOPE_PASS');

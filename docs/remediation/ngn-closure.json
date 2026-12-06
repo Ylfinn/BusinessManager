@@ -1,0 +1,325 @@
+{
+  "date": "2026-10-03",
+  "scope": "14项奈拉审查修复；金额V2继续暂停；不发布、不部署、不修改正式账本",
+  "originalEvidence": "C:/Users/yh/AppData/Local/Temp/business-manager-ngn-readonly-audit-e6e974428df84e4bab01c0577b53e377",
+  "status": "complete-with-listed-external-limits",
+  "items": [
+    {
+      "id": "UPDATE-ROOT",
+      "title": "更新根目录与版本槽清理",
+      "status": "closed",
+      "tests": "scripts/update-compatibility-test.js; scripts/update-launcher-test.js; scripts/update-installer-helper-test.js"
+    },
+    {
+      "id": "BACKUP-NGN-RAW",
+      "title": "旧奈拉原始佣金完整备份往返",
+      "status": "closed",
+      "tests": "scripts/ngn-business-test.js (backup, native/sqljs)"
+    },
+    {
+      "id": "RESTORE-SESSION",
+      "title": "恢复操作身份及最后提交边界",
+      "status": "closed",
+      "tests": "scripts/ngn-ipc-test.js; scripts/cloud-backup-test.js"
+    },
+    {
+      "id": "DASHBOARD-EXPORT",
+      "title": "注销/换账本后的旧导出",
+      "status": "closed",
+      "tests": "scripts/ngn-dashboard-lifecycle-test.js; scripts/cloud-dashboard-ui-test.js"
+    },
+    {
+      "id": "FINANCE-INTERNAL",
+      "title": "手工资金类型、来源及关联限制",
+      "status": "closed",
+      "tests": "scripts/ngn-core-test.js; scripts/ngn-ipc-test.js (native/sqljs)"
+    },
+    {
+      "id": "SETUP-RETURN",
+      "title": "退货readiness与历史配置补救",
+      "status": "closed",
+      "tests": "scripts/ngn-business-test.js (six modes, native/sqljs); scripts/commission-setup-ui-test.js"
+    },
+    {
+      "id": "MOBILE-DELETE",
+      "title": "移动删除的订单审计门禁",
+      "status": "closed",
+      "tests": "scripts/ngn-business-test.js (lifecycle, native/sqljs)"
+    },
+    {
+      "id": "REP-ADJUSTMENT",
+      "title": "销售改名及负调整身份一致",
+      "status": "closed",
+      "tests": "scripts/ngn-business-test.js (lifecycle, native/sqljs)"
+    },
+    {
+      "id": "LICENSE-RENEWAL",
+      "title": "续费与过期判断并发",
+      "status": "closed",
+      "tests": "scripts/remediation-cloud-test.js (NGN-LICENSE-RACE)"
+    },
+    {
+      "id": "DASHBOARD-TIMEOUT",
+      "title": "后台完整正文及解析超时",
+      "status": "closed",
+      "tests": "scripts/ngn-dashboard-lifecycle-test.js"
+    },
+    {
+      "id": "TUNNEL-ORPHAN",
+      "title": "开通任务持久化、未知结果及清理",
+      "status": "closed",
+      "tests": "scripts/remediation-cloud-test.js (CLOUD-05 fault matrix)"
+    },
+    {
+      "id": "ACCOUNT-AUDIT",
+      "title": "账号状态操作标识及成功审计",
+      "status": "closed",
+      "tests": "scripts/remediation-cloud-test.js (NGN-ACCOUNT-AUDIT)"
+    },
+    {
+      "id": "LICENSE-COUNTS",
+      "title": "有效授权统计和展示",
+      "status": "closed",
+      "tests": "scripts/remediation-cloud-test.js (NGN-LICENSE-STATUS)"
+    },
+    {
+      "id": "AI-PERIOD",
+      "title": "严格日期、相对年份及业务时区",
+      "status": "closed",
+      "tests": "scripts/ngn-core-test.js; scripts/ai-core-test.js"
+    }
+  ],
+  "independentReview": {
+    "status": "targeted-review-pass",
+    "finalEvidence": "C:/Users/yh/AppData/Local/Temp/ngn-review-final-chain-JpkxbO",
+    "scope": "更新清理/平铺兼容、恢复授权、资金输入及后台导出；非全部产品零缺陷保证"
+  },
+  "dependencyAudit": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "vendor/ai-runtime",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "vendor/builder-runtime",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "vendor/mobile-security",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "vendor/native-sqlite",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "vendor/qr-runtime",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "vendor/sqljs",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "vendor/test-runner",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "vendor/ui-motion",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "vendor/update-runtime",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "cloud/worker",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "cloud/site",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "cloud/dashboard",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "dir": "cloud/release-gateway",
+        "exit": 0,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    }
+  ],
+  "compatibility": {
+    "schema": 17,
+    "backup": 8,
+    "amountFormat": 1,
+    "originalUserBackup": {
+      "orders": 17,
+      "payments": 1,
+      "pendingOrders": 16,
+      "ruleVersions": 3,
+      "sourceUnchanged": true,
+      "evidence": "business-manager-backup-compatibility-z4E3k8"
+    }
+  },
+  "finalSuite": {
+    "stages": 152,
+    "status": "passed",
+    "result": "TEST_ALL_PASS",
+    "log": "C:/Users/yh/AppData/Local/Temp/business-manager-ngn-complete-3812577a331b4635bb0c091a1e510346.log",
+    "sourceHashesUnchanged": true,
+    "checkedSourceFiles": 377
+  },
+  "stress100k": {
+    "status": "passed",
+    "orders": 100000,
+    "result": "STRESS_TEST_PASS",
+    "log": "C:/Users/yh/AppData/Local/Temp/business-manager-ngn-final-100k-5b6e82c40c4e4070b9e27e64b6df1138.log"
+  },
+  "externalVerification": [
+    "公网Cloudflare和生产AI供应商未调用",
+    "真实安装程序和打印机硬件未执行"
+  ]
+}

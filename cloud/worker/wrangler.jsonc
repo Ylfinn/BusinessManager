@@ -1,0 +1,175 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "business-manager-cloud",
+	"main": "src/index.js",
+	"compatibility_date": "2026-07-19",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"limits": { "cpu_ms": 300000, "subrequests": 10000 },
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1,
+		"logs": { "enabled": true, "invocation_logs": false }
+	},
+	"assets": {
+		"directory": "../admin",
+		"binding": "ADMIN_ASSETS",
+		"html_handling": "none",
+		"run_worker_first": true
+	},
+	"vars": {
+		"ENVIRONMENT": "development",
+		"PUBLIC_API_BASE_URL": "http://127.0.0.1:8787",
+		"ADMIN_ORIGIN": "http://127.0.0.1:8787",
+		"SELLER_EMAIL": "developer@example.com",
+		"ACCESS_TEAM_DOMAIN": "",
+		"ACCESS_AUD": "",
+		"LICENSE_SIGNING_KEY_ID": "license-v1",
+		"BACKUP_KEY_ID": "backup-v1",
+		"RESTORE_PACKAGE_PROTOCOL": "2",
+		"RESTORE_LEGACY_DISABLED": "0",
+		"DEFAULT_CLOUD_QUOTA_BYTES": "524288000",
+		"MAX_BACKUP_ORIGINAL_BYTES": "34359738368",
+		"MAX_BACKUP_COMPRESSION_RATIO": "100",
+		"OFFLINE_LEASE_DAYS": "30",
+		"SELLER_SENSITIVE_AUTH_MAX_AGE_SECONDS": "600"
+		,"DASHBOARD_LIVE_TOKEN": ""
+		,"DASHBOARD_ROOT_DOMAIN": "falleaf.cc.cd"
+		,"DASHBOARD_ROOT_ZONE": "falleaf.cc.cd"
+		,"CLOUDFLARE_ACCOUNT_ID": "a1e3ef0db1ddaf96ab81489e29a0e804"
+		,"CLOUDFLARE_ZONE_ID": "afb1880ba7ccb943807c83eabf07326e"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "business-manager-cloud",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "BACKUPS",
+			"bucket_name": "business-manager-backups"
+		},
+		{
+			"binding": "RELEASES",
+			"bucket_name": "business-manager-releases"
+		}
+	],
+	"triggers": {
+		"crons": [
+			"17 3 * * *"
+		]
+	},
+	"env": {
+		"staging": {
+			"name": "business-manager-cloud-staging",
+			"routes": [
+				{
+					"pattern": "staging-api.falleaf.cc.cd",
+					"custom_domain": true
+				},
+				{
+					"pattern": "staging-api.falleaf.cc.cd/*",
+					"zone_name": "falleaf.cc.cd"
+				}
+			],
+			"vars": {
+				"ENVIRONMENT": "staging",
+				"PUBLIC_API_BASE_URL": "https://staging-api.falleaf.cc.cd",
+				"ADMIN_ORIGIN": "https://staging-api.falleaf.cc.cd",
+				"SELLER_EMAIL": "falleaf520@163.com",
+				"ACCESS_TEAM_DOMAIN": "snowy-waterfall-677b.cloudflareaccess.com",
+				"ACCESS_AUD": "41c41085a4fb99561331fd3266718332f090f9d6da42adaddc148db7b6f38534",
+				"LICENSE_SIGNING_KEY_ID": "license-v1",
+				"BACKUP_KEY_ID": "backup-v1",
+				"RESTORE_PACKAGE_PROTOCOL": "3",
+				"RESTORE_LEGACY_DISABLED": "1",
+				"DEFAULT_CLOUD_QUOTA_BYTES": "524288000",
+				"MAX_BACKUP_ORIGINAL_BYTES": "34359738368",
+				"MAX_BACKUP_COMPRESSION_RATIO": "100",
+				"OFFLINE_LEASE_DAYS": "30",
+				"SELLER_SENSITIVE_AUTH_MAX_AGE_SECONDS": "600"
+				,"DASHBOARD_LIVE_TOKEN": ""
+				,"DASHBOARD_ROOT_DOMAIN": "staging-dashboard.falleaf.cc.cd"
+				,"DASHBOARD_ROOT_ZONE": "falleaf.cc.cd"
+				,"CLOUDFLARE_ACCOUNT_ID": "a1e3ef0db1ddaf96ab81489e29a0e804"
+				,"CLOUDFLARE_ZONE_ID": "afb1880ba7ccb943807c83eabf07326e"
+			},
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "business-manager-cloud-staging",
+					"database_id": "596b5fe5-9e36-4a6b-a5ed-5eb5afc67b2f",
+					"migrations_dir": "migrations"
+				}
+			],
+			"r2_buckets": [
+				{
+					"binding": "BACKUPS",
+					"bucket_name": "business-manager-backups-staging"
+				},
+				{
+					"binding": "RELEASES",
+					"bucket_name": "business-manager-releases-staging"
+				}
+			]
+		},
+		"production": {
+			"name": "business-manager-cloud",
+			"workers_dev": false,
+			"routes": [
+				{
+					"pattern": "api.falleaf.cc.cd",
+					"custom_domain": true
+				},
+				{
+					"pattern": "api.falleaf.cc.cd/*",
+					"zone_name": "falleaf.cc.cd"
+				}
+			],
+			"vars": {
+				"ENVIRONMENT": "production",
+				"PUBLIC_API_BASE_URL": "https://api.falleaf.cc.cd",
+				"ADMIN_ORIGIN": "https://api.falleaf.cc.cd",
+				"SELLER_EMAIL": "falleaf520@163.com",
+				"ACCESS_TEAM_DOMAIN": "snowy-waterfall-677b.cloudflareaccess.com",
+				"ACCESS_AUD": "41c41085a4fb99561331fd3266718332f090f9d6da42adaddc148db7b6f38534",
+				"LICENSE_SIGNING_KEY_ID": "license-v1",
+				"BACKUP_KEY_ID": "backup-v1",
+				"RESTORE_PACKAGE_PROTOCOL": "3",
+				"RESTORE_LEGACY_DISABLED": "1",
+				"DEFAULT_CLOUD_QUOTA_BYTES": "524288000",
+				"MAX_BACKUP_ORIGINAL_BYTES": "34359738368",
+				"MAX_BACKUP_COMPRESSION_RATIO": "100",
+				"OFFLINE_LEASE_DAYS": "30",
+				"SELLER_SENSITIVE_AUTH_MAX_AGE_SECONDS": "600"
+				,"DASHBOARD_LIVE_TOKEN": ""
+				,"DASHBOARD_ROOT_DOMAIN": "falleaf.cc.cd"
+				,"DASHBOARD_ROOT_ZONE": "falleaf.cc.cd"
+				,"CLOUDFLARE_ACCOUNT_ID": "a1e3ef0db1ddaf96ab81489e29a0e804"
+				,"CLOUDFLARE_ZONE_ID": "afb1880ba7ccb943807c83eabf07326e"
+			},
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "business-manager-cloud",
+					"database_id": "bc5d1fee-7abb-4bef-9e92-25106602632a",
+					"migrations_dir": "migrations"
+				}
+			],
+			"r2_buckets": [
+				{
+					"binding": "BACKUPS",
+					"bucket_name": "business-manager-backups"
+				},
+				{
+					"binding": "RELEASES",
+					"bucket_name": "business-manager-releases"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const repo=path.resolve(__dirname,'../..'),root=process.env.BM_PERMISSION_FIXTURE_ROOT;
+assert(root&&path.basename(root).startsWith('business-manager-commission-permission-'));
+Object.assign(process.env,{BUSINESS_MANAGER_NEW_LEDGER_V2:'1',BUSINESS_MANAGER_USER_DATA:root,BUSINESS_MANAGER_ALLOW_TEST_FIXTURES:'0',BUSINESS_MANAGER_V2_RUNTIME_TEST:'0',BUSINESS_MANAGER_DISABLE_NATIVE_SQLITE:'0'});
+const helper=require(path.join(repo,'scripts/fixtures/scale-native-ledger.cjs'));
+let pool;
+(async()=>{try{pool=helper.newPool(root);await pool.start();const api=helper.calls(pool),runtime=await api.call('queryRuntimeState'),hash=require(path.join(repo,'src/shared/mobile-order')).hashPassword;
+await api.call('setupInitialAdminSecurityInDatabase',[{user:{...runtime.users[0],username:'commission-admin',password:hash('CommissionFixture123!'),mustChangePassword:false},settings:{...runtime.settings,initialAdminSetupRequired:false},securityQuestion:'Isolated permission fixture?',securityAnswerHash:hash('fixture-only'),recoveryCodeHash:hash('fixture-only-recovery'),audit:{actor:'admin',action:'initial-admin-setup',entityType:'users',entityId:1,summary:'Permission fixture'}}]);
+await api.action('desktop-onboarding-start',{mode:'new'});const company=runtime.configs.find(r=>r.code==='company_name');await api.action('desktop-system-record-save',{...company,entity:'configs',value:'Commission Permission Company'});const draft=await api.commission('desktop-commission-preset-apply',{mode:'disabled'});await api.commission('desktop-commission-setup-confirm',{versionId:draft.versionId,confirmed:true});await api.action('desktop-onboarding-progress',{stepId:'company',status:'completed'});await api.action('desktop-onboarding-complete',{teachingSkipped:true});
+await api.action('desktop-sales-rep-save',{name:'Permission Rep',baseSalary:'0',commissionRate:0});
+const customers=[];for(const name of ['Permission Implicit','Permission Authorized','Permission External','Permission Wallet']){const r=await api.action('desktop-customer-save',{name,salesRep:'Permission Rep'});customers.push(r.row);}
+const account=(await api.call('mutateFinanceInDatabase',['desktop-finance-account-save',{name:'Permission Bank',accountType:'bank',bankName:'Fixture Bank',accountNumber:'1234567890',currency:'NGN',openingBalance:'10000',openingDate:'2026-01-01',actor:'admin',actorId:1}])).account;
+const date=new Date();date.setUTCDate(1);date.setUTCMonth(date.getUTCMonth()-1);const period=date.toISOString().slice(0,7);
+for(const customer of customers)await api.commission('desktop-commission-adjustment-save',{customerId:customer.id,currencyCode:'NGN',amount:'500',period,reason:'Isolated payable entitlement'});
+await api.commission('desktop-commission-period-generate',{period});await api.commission('desktop-commission-period-review',{period,reason:'Isolated payable review'});
+const due=await api.call('queryDatabaseList',[{module:'commissionPayables',filters:{period},page:1,pageSize:20}]);
+const roles=[];for(const [label,permissions] of [['No entry',['commissionPayableSettle']],['With entry',['commissionPayableSettle','financeEntry']]]){const role=await api.action('desktop-role-save',{name:'Permission '+label,code:label==='No entry'?'permission_no_entry':'permission_with_entry',scope:'指定销售代表',dataScopeSalesReps:['Permission Rep'],dataScopeFinanceAccounts:[account.id],permissions});const username=label==='No entry'?'settler-no-entry':'settler-with-entry';await api.action('desktop-user-save',{nickname:label,username,password:'SettlementFixture123!',roleId:role.id,status:'启用'});roles.push({username,roleId:role.id,permissions});}
+fs.writeFileSync(path.join(root,'prepared.json'),JSON.stringify({root,file:path.join(root,'business-manager.sqlite'),accountId:account.id,customers,payables:due.rows,period,roles},null,2)+'\n',{flag:'wx'});
+}finally{await pool?.close();}})().catch(e=>{console.error(e.stack);process.exitCode=1});

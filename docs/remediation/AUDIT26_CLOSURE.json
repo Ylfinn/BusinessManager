@@ -1,0 +1,3316 @@
+{
+  "startedAt": "2026-10-07T17:41:18.119Z",
+  "evidenceRoot": "C:\\Users\\yh\\Documents\\MPcopy\\dist\\validation\\audit26-20261009-f14",
+  "originalAuditRoot": "C:/Users/yh/AppData/Local/Temp/business-manager-production-audit-JWaZ0a",
+  "boundaries": {
+    "production": false,
+    "officialLedger": false,
+    "officialInstallation": false
+  },
+  "items": [
+    {
+      "id": "AUD-01",
+      "sourceId": "UPGRADE-AUDIT-01",
+      "title": "桥接版在启动器提交前接受业务写入，稳定观察失败后回滚丢失已提交数据",
+      "status": "closed",
+      "originalEvidence": [
+        "bridge-packaged-crash.cjs",
+        "bridge-packaged-crash.json",
+        "bridge-write-before-commit.cjs",
+        "bridge-write-before-commit.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-upgrade-runtime-test.cjs"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "upgrade-independent-current.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-upgrade-runtime",
+            "audit26-upgrade-orphan-sqljs",
+            "audit26-upgrade-legacy-sqljs"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "启动器提交前仍可写业务，观察失败后旧库覆盖新写入",
+      "modifiedScope": [
+        "src/shared/maintenance-journal.js",
+        "src/main.js",
+        "src/store.js",
+        "launcher-src/launcher.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-upgrade-runtime-test.cjs"
+      ],
+      "compatibilityImpact": "提交前统一写屏障，提交后只续作，不自动覆盖旧库",
+      "originalReproduction": {
+        "status": "reproduced-full-packaged-chain",
+        "trigger": "旧格式账本升级至bridge后，用户在15秒启动稳定观察期间成功提交业务；候选此时崩溃或退出。",
+        "expected": "提交前应封锁共享业务写入，或检测到新写入后禁止旧库覆盖。",
+        "actual": "客户及对应审计被旧备份覆盖。",
+        "evidence": [
+          "bridge-packaged-crash.cjs",
+          "bridge-packaged-crash.json",
+          "bridge-write-before-commit.cjs",
+          "bridge-write-before-commit.json"
+        ]
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.067Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/shared/maintenance-journal.js": "8cd95593e562f9e22b1a662f8adf6d21264dcc4d5478c0f4d6f020891360e9ab",
+        "src/main.js": "944515d49cf6b6cdb62ec99f6e5adb09174bcf5d820e79c68e0df9f8e7b22afe",
+        "src/store.js": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691",
+        "launcher-src/launcher.js": "8603f5ca907cf521290c0e28c482779cecd4763e0d379a63212c4d6891f3512d"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-02",
+      "sourceId": "UPGRADE-AUDIT-02",
+      "title": "通用物理备份恢复在原库移走后中断，重启会创建空白V2账本",
+      "status": "closed",
+      "originalEvidence": [
+        "physical-restore-crash.cjs",
+        "physical-restore-crash.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-maintenance-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "upgrade-independent-current.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-maintenance",
+            "audit26-maintenance-sqljs"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "物理恢复仅依赖catch/finally，强杀后缺失主文件误初始化",
+      "modifiedScope": [
+        "src/store/physical-restore.js",
+        "src/store/maintenance-sqlite.js",
+        "src/shared/maintenance-journal.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-maintenance-test.js"
+      ],
+      "compatibilityImpact": "本机持久日志与数据库提交证据决定恢复方向",
+      "originalReproduction": {
+        "status": "reproduced-native-process-interruption",
+        "trigger": "云备份/恢复包共用的物理恢复，原库已rename到.restore-previous，候选尚未rename到主库时进程终止。",
+        "expected": "发现未完成恢复任务，持锁续作/还原或保持维护，禁止识别为新账本。",
+        "actual": "loadState成功返回0客户0订单的新V2账本；原库和待恢复库仍在旁边但启动未处理，可能继续产生第二套业务。",
+        "evidence": [
+          "physical-restore-crash.cjs",
+          "physical-restore-crash.json"
+        ]
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/store/physical-restore.js": "2a33da130c5c08324af8f8834949558d7db8815810368c90bd18aaade304ba71",
+        "src/store/maintenance-sqlite.js": "3bb66f00b410a2517a74fe6a5693924e245f127806acfd5eb26bbb568ec62c19",
+        "src/shared/maintenance-journal.js": "8cd95593e562f9e22b1a662f8adf6d21264dcc4d5478c0f4d6f020891360e9ab"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-03",
+      "sourceId": "UPGRADE-AUDIT-03",
+      "title": "安装来源版本未验证，损坏本机指针可将旧槽清理路径带出安装根",
+      "status": "closed",
+      "originalEvidence": [
+        "installer-source-version-traversal.cjs",
+        "installer-source-version-traversal.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/update-installer-helper-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "upgrade-independent-current.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "update-installer-helper"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "来源与清理未统一验证真实直属目录和专用标识",
+      "modifiedScope": [
+        "src/shared/maintenance-journal.js",
+        "launcher-src/launcher.js",
+        "src/update-service.js"
+      ],
+      "regressionTests": [
+        "scripts/update-installer-helper-test.js"
+      ],
+      "compatibilityImpact": "异常停止清理；未知槽和回滚槽保留",
+      "originalReproduction": {
+        "status": "reproduced-discovery-and-path-resolution; destructive-cleanup-not-executed",
+        "trigger": "已安装程序的current.json中slot仍指向合法versions/0.1.24，但version被损坏/手改为..\\..\\outside-business-folder；随后正常安装桥接更新。",
+        "expected": "异常版本/不匹配槽身份必须在任何复制和删除前拒绝。",
+        "actual": "发现阶段通过；经静态核对，下游BMRestorePreviousSlot在任何prepare-bootstrap/validatePendingLayout之前执行RMDir /r，未检查路径/版本/标识。",
+        "evidence": [
+          "installer-source-version-traversal.cjs",
+          "installer-source-version-traversal.json"
+        ]
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/shared/maintenance-journal.js": "8cd95593e562f9e22b1a662f8adf6d21264dcc4d5478c0f4d6f020891360e9ab",
+        "launcher-src/launcher.js": "8603f5ca907cf521290c0e28c482779cecd4763e0d379a63212c4d6891f3512d",
+        "src/update-service.js": "7efa84ba041edceb5f1774e37ad4ea7376d3eb6cecc71dd06b1ceef75f5c16cb"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-04",
+      "sourceId": "FIN-AUDIT-01",
+      "title": "跨币种转账按最小单位直接乘汇率，单位不同时放大或缩小资金；浮点半值也舍入错误",
+      "status": "closed",
+      "originalEvidence": [
+        "financial-probes.cjs",
+        "fx-native.json",
+        "fx-sqljs.json",
+        "fx-ui-correct-rejected.png"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-business-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "primary-code-and-independent-oracle",
+          "evidence": [
+            "scripts/audit26-business-test.js"
+          ],
+          "notes": "Primary reviewed the affected calculation/event/calendar code. Expected values are fixed business examples, not generated using the production calculation."
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-business",
+            "audit26-business-native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "换汇忽略源目标单位因子且使用浮点汇率",
+      "modifiedScope": [
+        "src/shared/money.js",
+        "src/store.js",
+        "src/renderer/app.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-business-test.js"
+      ],
+      "compatibilityImpact": "精确乘除，仅在目标入账边界舍入",
+      "originalReproduction": {
+        "trigger": "USD 12.34，汇率 1 USD = 600 XOF，目标 XOF 7404",
+        "expected": "扣 USD 12.34、增加 XOF 7404；汇率作用于主单位，再按目标币种最小单位入账",
+        "actual": "正确金额被拒；填写 XOF 740400 被接受并实际入账。USD 行1234最小单位，XOF行740400最小单位",
+        "evidence": [
+          "financial-probes.cjs",
+          "fx-native.json",
+          "fx-sqljs.json",
+          "fx-ui-correct-rejected.png"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/shared/money.js": "2feaac3aeb5b9b65975204fd2f8d233395ca5719e53a4cefc521fe6b102fdaa1",
+        "src/store.js": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691",
+        "src/renderer/app.js": "8f299e24a59e1aaebbca2ca9577ccd9e111797000f19dda919656b21d7c7040d"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-05",
+      "sourceId": "UIAI-01",
+      "title": "AI清单后方表头导致前方商品行丢失，仍能确认并入库",
+      "status": "closed",
+      "originalEvidence": [
+        "ai-document-ipc-result.json",
+        "ai-document-ipc-probe.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-ai-document-evidence-test.js",
+            "scripts/audit26-ui-ipc-independent-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-ai-document-evidence",
+            "audit26-ui-ipc-independent"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "多表头覆盖前段数据，库存提交无来源完整性证据",
+      "modifiedScope": [
+        "src/ai-document-process.js",
+        "src/ai-document-runner.js",
+        "src/store.js",
+        "src/renderer/ai-center.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-ai-document-evidence-test.js",
+        "scripts/audit26-ui-ipc-independent-test.js"
+      ],
+      "compatibilityImpact": "parser6逐行顺序核对；旧清单不得自动补库存",
+      "originalReproduction": {
+        "trigger": "两个数据区分别有2件和3件，后方表头更完整",
+        "expected": "前区应保留并匹配或提示核对，不能静默丢行",
+        "actual": "真实解析→确认→库存提交均成功，只入库后区3件",
+        "evidence": [
+          "ai-document-ipc-result.json",
+          "ai-document-ipc-probe.cjs"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/ai-document-process.js": "d4b562662468b36922f51a6d79f1340e70890135be8d1e27bcc0e56266d683b8",
+        "src/ai-document-runner.js": "7ce511d28517555cc9cf75ffc9dc3ee0124ba0e74310011758e7b2a969580f3f",
+        "src/store.js": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691",
+        "src/renderer/ai-center.js": "af7e778e7a946bf791078a46366f0fdc4a602db5465b78ec3f881aab0ec24f6c"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-06",
+      "sourceId": "UIAI-02",
+      "title": "打印PDF选文件期间注销，仍导出旧内容并覆盖目标",
+      "status": "closed",
+      "originalEvidence": [
+        "ui-ai-desktop-followup-result.json",
+        "ui-ai-desktop-followup.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-output-publication-test.js",
+            "scripts/audit26-report-snapshot-test.js",
+            "scripts/audit26-ui-ipc-independent-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-report-snapshot",
+            "audit26-report-snapshot--native",
+            "audit26-output-publication",
+            "audit26-ui-ipc-independent"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "打印令牌与最终输出缺少当前会话验证",
+      "modifiedScope": [
+        "src/main.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-output-publication-test.js",
+        "scripts/audit26-report-snapshot-test.js",
+        "scripts/audit26-ui-ipc-independent-test.js"
+      ],
+      "compatibilityImpact": "固定报表快照；失效不得发布或损坏原目标",
+      "originalReproduction": {
+        "trigger": "生成打印预览后选择保存路径，期间退出登录",
+        "expected": "会话失效后不应写出旧业务内容或覆盖原文件",
+        "actual": "真实logout后saved:true，原目标被PDF替换",
+        "evidence": [
+          "ui-ai-desktop-followup-result.json",
+          "ui-ai-desktop-followup.cjs"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/main.js": "944515d49cf6b6cdb62ec99f6e5adb09174bcf5d820e79c68e0df9f8e7b22afe"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-07",
+      "sourceId": "CLD-01",
+      "title": "并发兑换可撤销管理员刚完成的账号暂停，验证仍签发新离线授权",
+      "status": "closed",
+      "originalEvidence": [
+        "cloud-license-suspension-race.cjs",
+        "cloud-license-suspension-race-results.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-cloud-auth-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-cloud.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-cloud-auth"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "签发兑换未在线性化事务中核验账号与授权版本",
+      "modifiedScope": [
+        "cloud/worker/src/auth.js",
+        "cloud/worker/src/licenses.js",
+        "cloud/worker/migrations/0022_audit26_authorization_operations.sql"
+      ],
+      "regressionTests": [
+        "scripts/audit26-cloud-auth-test.js"
+      ],
+      "compatibilityImpact": "服务端操作ID条件事务；发送前复核",
+      "originalReproduction": {
+        "trigger": "账号验证/兑换请求已通过accountSession后，管理员真实暂停接口在授权写事务前成功完成。",
+        "expected": "事务应重新核验账号与会话；暂停后不能签发新授权，兑换不能恢复active。",
+        "actual": "本地D1实际调用暂停返回200；validate仍200并签发30天offlineUntil，redeem仍200签发授权且account.status从suspended改回active。",
+        "evidence": [
+          "cloud-license-suspension-race.cjs",
+          "cloud-license-suspension-race-results.json"
+        ],
+        "status": "recorded-execution-in-original-evidence"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "cloud/worker/src/auth.js": "27e1bbc11436b33e5a184570b69cb1b5a368111eeb35841b4dc7b5bdbd8ccf4c",
+        "cloud/worker/src/licenses.js": "054fc0ead29136a4a53862551086123bc6633f156b515a3e1071836cdeb303b3",
+        "cloud/worker/migrations/0022_audit26_authorization_operations.sql": "aed59aafb5dd62b877368a896f16ef27dbf9e2fc286f586beaddcd0237f590ea"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-08",
+      "sourceId": "FIN-AUDIT-02",
+      "title": "零金额订单删除后，V2统计仍计入订单数和商品销量",
+      "status": "closed",
+      "originalEvidence": [
+        "zero-order-probe.cjs",
+        "zero-order-native.json",
+        "zero-order-sqljs.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-business-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "primary-code-and-independent-oracle",
+          "evidence": [
+            "scripts/audit26-business-test.js"
+          ],
+          "notes": "Primary reviewed the affected calculation/event/calendar code. Expected values are fixed business examples, not generated using the production calculation."
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-business",
+            "audit26-business-native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "统计按金额符号推断方向，遗漏零金额事件",
+      "modifiedScope": [
+        "src/store/financial-events.js",
+        "src/store.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-business-test.js"
+      ],
+      "compatibilityImpact": "按adjustmentType判断；派生算法3不重写历史交易",
+      "originalReproduction": {
+        "trigger": "单价0、数量2的订单→登记零金额收款→删除订单",
+        "expected": "零收款先让订单财务生效；删除后撤销该单的统计贡献，保留历史调整证据",
+        "actual": "删除前后dailySales都是1单2件；money_goods_event仍仅有原订单的+2件，未生成反向销量",
+        "evidence": [
+          "zero-order-probe.cjs",
+          "zero-order-native.json",
+          "zero-order-sqljs.json"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/store/financial-events.js": "31cc0389442d5c71abd11e8aa5e1b50d989e727c7e356f12fea3e2cd6f855877",
+        "src/store.js": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-09",
+      "sourceId": "UIAI-03",
+      "title": "AI选文件期间注销后仍读目录、保存任务并返回匹配结果",
+      "status": "closed",
+      "originalEvidence": [
+        "ai-document-ipc-result.json",
+        "ai-document-ipc-probe.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-ui-ipc-independent-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-ui-ipc-independent"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "清单选择解析调用没有贯穿全程的可信会话",
+      "modifiedScope": [
+        "src/main.js",
+        "src/ai-document-runner.js",
+        "src/ai-service.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-ui-ipc-independent-test.js"
+      ],
+      "compatibilityImpact": "私有暂存同一文件字节；取消解析并逐await复验",
+      "originalReproduction": {
+        "trigger": "AI清单文件选择挂起，退出登录，再完成文件选择",
+        "expected": "取消失效任务，不再读取授权目录或保存原身份任务",
+        "actual": "返回ready任务及商品ID/名称，以已注销身份保存新记录；未调用外部视觉模型",
+        "evidence": [
+          "ai-document-ipc-result.json",
+          "ai-document-ipc-probe.cjs"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/main.js": "944515d49cf6b6cdb62ec99f6e5adb09174bcf5d820e79c68e0df9f8e7b22afe",
+        "src/ai-document-runner.js": "7ce511d28517555cc9cf75ffc9dc3ee0124ba0e74310011758e7b2a969580f3f",
+        "src/ai-service.js": "ed7b4052cab8eecf7b38fabc728513ebbf81fe78a63878f205aade153ef08d90"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-10",
+      "sourceId": "UIAI-04",
+      "title": "AI日期只匹配片段，错误查询仍标记已核验",
+      "status": "closed",
+      "originalEvidence": [
+        "ui-ai-desktop-result.json",
+        "ui-ai-desktop-probe.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-ai-period-independent-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-ai-period-independent"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "期间解析接受无效日期或部分识别",
+      "modifiedScope": [
+        "src/shared/ai-period.js",
+        "src/ai-business.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-ai-period-independent-test.js"
+      ],
+      "compatibilityImpact": "完整期间严格日历及业务时区；歧义要求确认",
+      "originalReproduction": {
+        "trigger": "询问2026年3月1日至4月1日销售额或4月31日",
+        "expected": "解析完整范围；不存在或无法确定的日期要求确认",
+        "actual": "两者均查3月1日至3月4日；前天还会变为全部授权数据",
+        "evidence": [
+          "ui-ai-desktop-result.json",
+          "ui-ai-desktop-probe.cjs"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/shared/ai-period.js": "fa982e08fc24edf00136f937a6226906d482e732795463b2ce32fb0873d2843c",
+        "src/ai-business.js": "dc01035f3e1870dc9e9e1216deab7fcaee5a76a4cf5a594888424bc42349fda3"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-11",
+      "sourceId": "UIAI-05",
+      "title": "V2佣金统计空结果抛缺少币种错误",
+      "status": "closed",
+      "originalEvidence": [
+        "empty-statistics-result.json",
+        "empty-statistics-probe.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-business-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "primary-code-and-independent-oracle",
+          "evidence": [
+            "scripts/audit26-business-test.js"
+          ],
+          "notes": "Primary reviewed the affected calculation/event/calendar code. Expected values are fixed business examples, not generated using the production calculation."
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-business",
+            "audit26-business-native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "空统计无币种却返回金额零",
+      "modifiedScope": [
+        "src/store.js",
+        "src/ai-business.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-business-test.js"
+      ],
+      "compatibilityImpact": "无币种金额null，合法币种零值保留协议校验",
+      "originalReproduction": {
+        "trigger": "新账本无佣金数据，或筛选结果为空",
+        "expected": "正常返回空表与合法的零/null汇总",
+        "actual": "result.summary.salesAmount缺少币种；格式1同场景正常",
+        "evidence": [
+          "empty-statistics-result.json",
+          "empty-statistics-probe.cjs"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/store.js": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691",
+        "src/ai-business.js": "dc01035f3e1870dc9e9e1216deab7fcaee5a76a4cf5a594888424bc42349fda3"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-12",
+      "sourceId": "UIAI-06",
+      "title": "下拉搜索防抖期间接受旧响应，可能选错客户或订单",
+      "status": "closed",
+      "originalEvidence": [
+        "ui-ai-desktop-followup-result.json",
+        "ui-ai-desktop-followup.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-ui-ipc-independent-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-ui-ipc-independent"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "防抖等待期间旧选项可被Enter选中",
+      "modifiedScope": [
+        "src/renderer/app.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-ui-ipc-independent-test.js"
+      ],
+      "compatibilityImpact": "输入变化即失效旧代次与选项",
+      "originalReproduction": {
+        "trigger": "A查询已发出，改输B，B防抖尚未结束时A返回，再按Enter",
+        "expected": "只允许选择与当前输入/请求代次匹配的结果",
+        "actual": "输入B但菜单显示A，Enter实际选入customer-A",
+        "evidence": [
+          "ui-ai-desktop-followup-result.json",
+          "ui-ai-desktop-followup.cjs"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/renderer/app.js": "8f299e24a59e1aaebbca2ca9577ccd9e111797000f19dda919656b21d7c7040d"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-13",
+      "sourceId": "UIAI-07",
+      "title": "客户分组成员旧失败覆盖新标签页成功结果",
+      "status": "closed",
+      "originalEvidence": [
+        "ui-ai-desktop-followup-result.json",
+        "ui-ai-desktop-followup.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-ui-ipc-independent-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-ui-ipc-independent"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "分组切换旧错误和finally污染新标签",
+      "modifiedScope": [
+        "src/renderer/app.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-ui-ipc-independent-test.js"
+      ],
+      "compatibilityImpact": "成功失败收尾同一页面代次",
+      "originalReproduction": {
+        "trigger": "旧当前成员请求挂起，切待加入，新请求成功，旧请求随后失败",
+        "expected": "旧失败不能改变新标签页",
+        "actual": "新列表被旧请求网络错误覆盖",
+        "evidence": [
+          "ui-ai-desktop-followup-result.json",
+          "ui-ai-desktop-followup.cjs"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/renderer/app.js": "8f299e24a59e1aaebbca2ca9577ccd9e111797000f19dda919656b21d7c7040d"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-14",
+      "sourceId": "UIAI-08",
+      "title": "移动佣金旧刷新失败覆盖新刷新成功",
+      "status": "closed",
+      "originalEvidence": [
+        "mobile-independent-result.json",
+        "mobile-independent-probe.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-mobile-stale-error-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-mobile-stale-error"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "移动佣金内层查询与外层提示代次不一致",
+      "modifiedScope": [
+        "src/mobile/mobile.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-mobile-stale-error-test.js"
+      ],
+      "compatibilityImpact": "旧请求结果和收尾不得影响新页面",
+      "originalReproduction": {
+        "trigger": "连续刷新，第二次先成功，第一次随后503",
+        "expected": "保留最新成功内容与提示",
+        "actual": "已显示刷新成功后又变成旧失败",
+        "evidence": [
+          "mobile-independent-result.json",
+          "mobile-independent-probe.cjs"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/mobile/mobile.js": "717581bd0b317935f4f4008507c5425b3a152743e5c88b4585de199923c175a2"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-15",
+      "sourceId": "UIAI-09",
+      "title": "旧佣金详情异步返回覆盖新表单，丢失未保存草稿",
+      "status": "closed",
+      "originalEvidence": [
+        "ui-final-sweep-result.json",
+        "ui-final-sweep.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-ui-ipc-independent-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-ui-ipc-independent"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "详情异步返回未检查弹窗归属，覆盖新草稿",
+      "modifiedScope": [
+        "src/renderer/app.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-ui-ipc-independent-test.js"
+      ],
+      "compatibilityImpact": "弹窗生命周期保护详情、来源、结算及库存",
+      "originalReproduction": {
+        "trigger": "请求佣金详情后打开并填写新客户表单，旧详情随后返回",
+        "expected": "不能用旧请求替换新表单",
+        "actual": "新客户表单被旧佣金详情替换",
+        "evidence": [
+          "ui-final-sweep-result.json",
+          "ui-final-sweep.cjs"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/renderer/app.js": "8f299e24a59e1aaebbca2ca9577ccd9e111797000f19dda919656b21d7c7040d"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-16",
+      "sourceId": "CLD-02",
+      "title": "V2同步成功后的空闲轮次误报云端不支持，停止心跳",
+      "status": "closed",
+      "originalEvidence": [
+        "cloud-idle-v2-sync.cjs",
+        "cloud-idle-v2-sync-result.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-cloud-capability-test.js",
+            "scripts/audit26-cloud-idle-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-cloud.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-cloud-capability",
+            "audit26-cloud-idle"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "未查询能力与不支持混淆，空闲重复校准",
+      "modifiedScope": [
+        "src/cloud-dashboard-sync.js",
+        "src/cloud-dashboard-sales-sync.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-cloud-capability-test.js",
+        "scripts/audit26-cloud-idle-test.js"
+      ],
+      "compatibilityImpact": "能力缓存绑定服务器账号及generation，保留心跳",
+      "originalReproduction": {
+        "trigger": "无新增业务、同一天，上一轮已取得V2能力及完整镜像。",
+        "expected": "保留/更新真实能力证据并继续正常idle与定期heartbeat。",
+        "actual": "直接新建CloudDashboardSync连续flush：首次idle且发送/status与heartbeat；第二次无网络请求即报DASHBOARD_MONEY_UPGRADE_REQUIRED。",
+        "evidence": [
+          "cloud-idle-v2-sync.cjs",
+          "cloud-idle-v2-sync-result.json"
+        ],
+        "status": "recorded-execution-in-original-evidence"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/cloud-dashboard-sync.js": "d7a8b16375a7ada353d4abed8e947533f9cc998e5d928c40713c88bb9763579d",
+        "src/cloud-dashboard-sales-sync.js": "cf5337c8a9a9a20901c93d0217d3c084a77d3030575f27a6c89ca182ad77b880"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-17",
+      "sourceId": "CLD-03",
+      "title": "云镜像查询在会话撤销或账本generation变化后仍返回旧明细",
+      "status": "closed",
+      "originalEvidence": [
+        "cloud-new-probes.cjs",
+        "cloud-new-probes-results.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-cloud-read-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-cloud.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-cloud-read"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "云查询完成后未按当前会话权限generation验证",
+      "modifiedScope": [
+        "cloud/worker/src/dashboard.js",
+        "cloud/worker/src/dashboard-query.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-cloud-read-test.js"
+      ],
+      "compatibilityImpact": "query/batch/unchanged发送前复核",
+      "originalReproduction": {
+        "trigger": "镜像SELECT已读取旧值，返回前发生服务端会话撤销/恢复换代。",
+        "expected": "读取结束、发送数据前复核会话与当前generation，失效应返回错误。",
+        "actual": "GET/query及实际前端所用POST/query-batch两个入口，在撤销和换代四个反例中均200旧明细；batch仍携带旧generation/ready:true。",
+        "evidence": [
+          "cloud-new-probes.cjs",
+          "cloud-new-probes-results.json"
+        ],
+        "status": "recorded-execution-in-original-evidence"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "cloud/worker/src/dashboard.js": "a86f05d27d94c3d1aa7bdb1dadf1faaef9edfa01fe6781523566808c14bbbf4f",
+        "cloud/worker/src/dashboard-query.js": "1cba840c83e006b37ed07f040a94d370276d6754780cd5e02adf13856341762c"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-18",
+      "sourceId": "CLD-04",
+      "title": "经营后台业务日期取操作系统时区，偏离公司业务时区",
+      "status": "closed",
+      "originalEvidence": [
+        "cloud-new-probes.cjs",
+        "cloud-new-probes-results.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-cloud-timezone-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-cloud.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-cloud-timezone"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "同步及后台业务日期使用服务器时区",
+      "modifiedScope": [
+        "src/cloud-dashboard-sync.js",
+        "cloud/worker/src/dashboard-query.js",
+        "cloud/worker/src/dashboard.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-cloud-timezone-test.js"
+      ],
+      "compatibilityImpact": "可信公司日期；非法配置释放claim并允许重试",
+      "originalReproduction": {
+        "trigger": "公司配置Africa/Lagos，主电脑操作系统不在该时区，日/月边界附近。",
+        "expected": "2026-10-01T00:30Z按公司Lagos为2026-10-01。",
+        "actual": "真实本地HTTP实时bootstrap在America/Los_Angeles系统时区返回2026-09-30，businessTimeZone也写成America/Los_Angeles。",
+        "evidence": [
+          "cloud-new-probes.cjs",
+          "cloud-new-probes-results.json"
+        ],
+        "status": "recorded-execution-in-original-evidence"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/cloud-dashboard-sync.js": "d7a8b16375a7ada353d4abed8e947533f9cc998e5d928c40713c88bb9763579d",
+        "cloud/worker/src/dashboard-query.js": "1cba840c83e006b37ed07f040a94d370276d6754780cd5e02adf13856341762c",
+        "cloud/worker/src/dashboard.js": "a86f05d27d94c3d1aa7bdb1dadf1faaef9edfa01fe6781523566808c14bbbf4f"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-19",
+      "sourceId": "CLD-05",
+      "title": "后台库存价值重新转Number，丢失合法V2金额精度",
+      "status": "closed",
+      "originalEvidence": [
+        "cloud-inventory-precision.cjs",
+        "cloud-inventory-precision-result.json",
+        "cloud-inventory-precision.png"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-cloud-money-ui-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-cloud-money-ui"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "库存价值先转Number再相乘求和丢精度",
+      "modifiedScope": [
+        "cloud/dashboard/src"
+      ],
+      "regressionTests": [
+        "scripts/audit26-cloud-money-ui-test.js"
+      ],
+      "compatibilityImpact": "共享money精确乘数量与合计后格式化",
+      "originalReproduction": {
+        "trigger": "USD单价90071992547409.91（最小单位MAX_SAFE整数），库存1。",
+        "expected": "库存价值90,071,992,547,409.91。",
+        "actual": "真实Chromium界面显示90,071,992,547,409.9；普通12.34×3正确显示37.02。",
+        "evidence": [
+          "cloud-inventory-precision.cjs",
+          "cloud-inventory-precision-result.json",
+          "cloud-inventory-precision.png"
+        ],
+        "status": "recorded-execution-in-original-evidence"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {},
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-20",
+      "sourceId": "CLD-06",
+      "title": "卡密已并发兑换后，停用请求仍报告成功并记录错误审计",
+      "status": "closed",
+      "originalEvidence": [
+        "cloud-license-suspension-race.cjs",
+        "cloud-license-suspension-race-results.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-cloud-auth-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-cloud.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-cloud-auth"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "卡密成功审计未绑定实际条件更新",
+      "modifiedScope": [
+        "cloud/worker/src/seller-console.js",
+        "cloud/worker/migrations/0022_audit26_authorization_operations.sql"
+      ],
+      "regressionTests": [
+        "scripts/audit26-cloud-auth-test.js"
+      ],
+      "compatibilityImpact": "更新审计响应同一服务端操作ID，冲突不报成功",
+      "originalReproduction": {
+        "trigger": "停用先读到active，同一时刻客户实际兑换成功，再执行停用批次。",
+        "expected": "冲突响应且不写成功停用审计。",
+        "actual": "兑换200；停用随后也200/status:disabled；实际SQL为redeemed，审计写active→disabled。",
+        "evidence": [
+          "cloud-license-suspension-race.cjs",
+          "cloud-license-suspension-race-results.json"
+        ],
+        "status": "recorded-execution-in-original-evidence"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "cloud/worker/src/seller-console.js": "f708539a6f58bd323be07307289a29b3574cfa3ef3a828a4d24e39119d531fa7",
+        "cloud/worker/migrations/0022_audit26_authorization_operations.sql": "aed59aafb5dd62b877368a896f16ef27dbf9e2fc286f586beaddcd0237f590ea"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-21",
+      "sourceId": "CLD-07",
+      "title": "不支持的云镜像导出筛选仍返回成功空CSV",
+      "status": "closed",
+      "originalEvidence": [
+        "cloud-new-probes.cjs",
+        "cloud-new-probes-results.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-cloud-read-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-cloud.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-cloud-read"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "镜像不支持筛选被当成成功空CSV",
+      "modifiedScope": [
+        "cloud/worker/src/dashboard.js",
+        "cloud/worker/src/dashboard-query.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-cloud-read-test.js"
+      ],
+      "compatibilityImpact": "不支持明确失败，部分结果保留真实total",
+      "originalReproduction": {
+        "trigger": "调用受支持导出API /v1/dashboard/export/dailySales?salesRep=Staff&currencyCode=NGN，但只有云镜像。",
+        "expected": "镜像缺少代表维度时应明确拒绝或查询完整兼容投影，不把无法查询当成零条。",
+        "actual": "dashboardSnapshotQuery明确source:unavailable/errorCode:DASHBOARD_FILTER_REQUIRES_LIVE，但export仍200，CSV仅两列标题，x-dashboard-export-total=0/truncated=0并写export审计。",
+        "evidence": [
+          "cloud-new-probes.cjs",
+          "cloud-new-probes-results.json"
+        ],
+        "status": "recorded-execution-in-original-evidence"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "cloud/worker/src/dashboard.js": "a86f05d27d94c3d1aa7bdb1dadf1faaef9edfa01fe6781523566808c14bbbf4f",
+        "cloud/worker/src/dashboard-query.js": "1cba840c83e006b37ed07f040a94d370276d6754780cd5e02adf13856341762c"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-22",
+      "sourceId": "MIGRATION-RETURN-01",
+      "title": "正常V1退货生成的合法金额字段未登记，导致V2迁移被阻止",
+      "status": "closed",
+      "originalEvidence": [
+        "v1-normal-return-candidate-result.json",
+        "v1-normal-return-clean-probe.cjs",
+        "v1-normal-return-source.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-history-return-migration-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-v1-return-defaults",
+            "audit26-history-return-migration",
+            "audit26-history-return-migration--native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "合法V1退货四类金额字段缺少转换契约",
+      "modifiedScope": [
+        "src/shared/money-fields.json",
+        "src/store/money-migration.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-history-return-migration-test.js",
+        "scripts/audit26-v1-return-defaults-test.js"
+      ],
+      "compatibilityImpact": "补齐嵌套快照币种与转换；未知字段仍拒绝",
+      "originalReproduction": {
+        "trigger": "完全正常的V1商品→订单→收款→关联退货→完整备份→生成V2候选",
+        "expected": "支持自有V1业务生成的退货字段，按已声明币种精确转换",
+        "actual": "原备份未修改，backup8/format1；候选review-required，10处MONEY_FIELD_REVIEW_REQUIRED涉及grossReturnAmount、commissionReturnedEligibleBase、commissionSnapshot.grossAmount、lineTargets.deferredRecovery",
+        "evidence": [
+          "v1-normal-return-candidate-result.json",
+          "v1-normal-return-clean-probe.cjs",
+          "v1-normal-return-source.json"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "finalSourceHashes": {
+        "src/shared/money-fields.json": "b2a3031bfd6e7d9349b0f7e1e5f85366e30a909640627648341f15c4fb6769dd",
+        "src/store/money-migration.js": "8bcb9cd92dfa89d8cb56fdfe9f2c91dbbb85286fe82026fd38c068badebd543f"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-23",
+      "sourceId": "HISTORY-V2-01",
+      "title": "V2历史退货余额核对确认写入格式1账户，随即被格式保护拒绝",
+      "status": "closed",
+      "originalEvidence": [
+        "historical-v2-opening-result.json",
+        "historical-v2-candidates-probe.cjs",
+        "supplemental-business-review.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-history-opening-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-history-opening",
+            "audit26-history-opening--native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "历史退货余额承接硬编码格式1",
+      "modifiedScope": [
+        "src/store.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-history-opening-test.js"
+      ],
+      "compatibilityImpact": "使用可信连接金额格式，不接受客户端覆盖",
+      "originalReproduction": {
+        "trigger": "合法旧格式非零历史退货余额经导入和完整迁移候选验证，V2历史核对中确认其币种",
+        "expected": "按V2金额格式保存账户和核对证据，事务完成",
+        "actual": "预览正常；确认报RETURN_ACCOUNT_FORMAT_UNSUPPORTED，事务回滚，核对记录仍preview",
+        "evidence": [
+          "historical-v2-opening-result.json",
+          "historical-v2-candidates-probe.cjs",
+          "supplemental-business-review.json"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "finalSourceHashes": {
+        "src/store.js": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-24",
+      "sourceId": "HISTORY-V2-02",
+      "title": "旧佣金分摊迁移到V2后，历史修复预览缺少V2规则上下文",
+      "status": "closed",
+      "originalEvidence": [
+        "historical-v2-commission-result.json",
+        "historical-v2-allocation-probe.cjs",
+        "supplemental-business-review.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-history-allocation-test.js",
+            "scripts/audit26-history-usd-rounding-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "independent-ui-ai.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-history-allocation",
+            "audit26-history-allocation--native",
+            "audit26-history-usd-rounding",
+            "audit26-history-usd-rounding--native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "历史佣金预览缺少原V2币种及舍入上下文",
+      "modifiedScope": [
+        "src/store/customer-commission.js",
+        "src/shared/customer-commission.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-history-allocation-test.js",
+        "scripts/audit26-history-usd-rounding-test.js"
+      ],
+      "compatibilityImpact": "原规则版本贯穿预览确认，不自动补差",
+      "originalReproduction": {
+        "trigger": "合法旧分摊算法元数据经完整候选验证转换为V2，打开return-commission历史核对预览",
+        "expected": "用原单V2快照和原规则准确生成核对建议",
+        "actual": "预览直接报COMMISSION_MONEY_FORMAT_MISMATCH，未产生修复预览",
+        "evidence": [
+          "historical-v2-commission-result.json",
+          "historical-v2-allocation-probe.cjs",
+          "supplemental-business-review.json"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/store/customer-commission.js": "0ce312ac937d8bce472b121f11a4dc9cf8ce05cef7afaff1a5bcd9f4eb0cf030",
+        "src/shared/customer-commission.js": "92ed24be8128b0d5bbeb5c146285f1f82f839cbfcfe8ff545bd0e143388f7e2a"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-25",
+      "sourceId": "CALENDAR-01",
+      "title": "不存在的佣金生效月份可发布并应用",
+      "status": "closed",
+      "originalEvidence": [
+        "commission-calendar-result.json",
+        "commission-calendar-probe.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-business-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "primary-code-and-independent-oracle",
+          "evidence": [
+            "scripts/audit26-business-test.js"
+          ],
+          "notes": "Primary reviewed the affected calculation/event/calendar code. Expected values are fixed business examples, not generated using the production calculation."
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-business",
+            "audit26-business-native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "佣金发布应用截止日期仅检查字形",
+      "modifiedScope": [
+        "src/shared/business-time.js",
+        "src/store/customer-commission.js",
+        "src/shared/customer-commission.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-business-test.js"
+      ],
+      "compatibilityImpact": "严格日历校验后执行立即或下月生效规则",
+      "originalReproduction": {
+        "trigger": "通过正常共享佣金动作发布并应用effectiveFrom=2027-13-01",
+        "expected": "事务前拒绝无效日历日期，不改变原默认规则安排",
+        "actual": "scheduled版本和公司应用均保存，原默认规则effective_to也被写为无效日期",
+        "evidence": [
+          "commission-calendar-result.json",
+          "commission-calendar-probe.cjs"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/shared/business-time.js": "a6aa67e29cd493c123331847dd5505c69dfd60f7b3675a6bfff0bd0b314a2923",
+        "src/store/customer-commission.js": "0ce312ac937d8bce472b121f11a4dc9cf8ce05cef7afaff1a5bcd9f4eb0cf030",
+        "src/shared/customer-commission.js": "92ed24be8128b0d5bbeb5c146285f1f82f839cbfcfe8ff545bd0e143388f7e2a"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-26",
+      "sourceId": "MAINTENANCE-01",
+      "title": "旧维护入口无管理员认证即可确认历史付款归属",
+      "status": "closed",
+      "originalEvidence": [
+        "legacy-maintenance-write.json",
+        "legacy-maintenance-write.cjs",
+        "supplemental-helpers-review.json"
+      ],
+      "checks": [
+        {
+          "layer": "focused-regression",
+          "scripts": [
+            "scripts/audit26-ui-ipc-independent-test.js",
+            "scripts/money-maintenance-window-test.js"
+          ],
+          "run": "final-f4-test-all",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "independent-review",
+          "evidence": "upgrade-independent-current.json",
+          "note": "Review evidence is combined with the primary code-path review, direct SQL checks and final regression; not a substitute for those checks.",
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-regression",
+          "status": "passed",
+          "evidence": "test-all.log",
+          "steps": 292,
+          "evidenceRoot": "../audit26-20261008-f4"
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-ui-ipc-independent",
+            "money-maintenance-window",
+            "money-maintenance-window-native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "rootCause": "旧维护历史归属写入未绑定管理员和任务证据",
+      "modifiedScope": [
+        "src/maintenance-auth.js",
+        "src/main.js",
+        "src/maintenance.js"
+      ],
+      "regressionTests": [
+        "scripts/audit26-ui-ipc-independent-test.js",
+        "scripts/money-maintenance-window-test.js"
+      ],
+      "compatibilityImpact": "只读诊断保留；写入需可信管理员、revision与指纹",
+      "originalReproduction": {
+        "trigger": "本机以--maintenance任意任务标识打开旧维护界面，不登录，确认历史付款客户身份",
+        "expected": "历史业务归属变更须管理员认证、可信任务及可追溯身份",
+        "actual": "真实维护IPC确认成功，待核对3→2，审计仅maintenance；无可信启动器attempt",
+        "evidence": [
+          "legacy-maintenance-write.json",
+          "legacy-maintenance-write.cjs",
+          "supplemental-helpers-review.json"
+        ],
+        "status": "reproduced"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "finalResult": "Original counterexample and targeted variants passed; final frozen-source regression passed.",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalSourceHashes": {
+        "src/maintenance-auth.js": "6a350878928975f66db451b35548f8f745940ea7df9eb986489d0c9206dfc261",
+        "src/main.js": "944515d49cf6b6cdb62ec99f6e5adb09174bcf5d820e79c68e0df9f8e7b22afe",
+        "src/maintenance.js": "56eda7d49fd977c74e80853f957754a97e70ab44f12deacd358aabfcb4fd1511"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    }
+  ],
+  "updatedAt": "2026-10-09T04:08:37.371Z",
+  "sourceFreeze": {
+    "file": "dist/validation/audit26-20261009-f14/frozen-runtime.json",
+    "sha256": "107be58e5e8949423da7175cad5ee8471fce4f4fdb93d461b992fd155dd85789",
+    "runtimeFiles": 222,
+    "testScriptManifest": "dist/validation/audit26-20261009-f14/test-script-hashes.json",
+    "testScriptFiles": 280,
+    "supplementalManifest": "dist/validation/audit26-20261009-f14/supplemental-source.json",
+    "supplementalFiles": 34
+  },
+  "finalAcceptance": {
+    "status": "complete-for-authorized-stage",
+    "completedAt": "2026-10-09T04:08:37.371Z",
+    "sourceFreeze": {
+      "file": "dist/validation/audit26-20261009-f14/frozen-runtime.json",
+      "sha256": "107be58e5e8949423da7175cad5ee8471fce4f4fdb93d461b992fd155dd85789",
+      "runtimeFiles": 222,
+      "testScriptManifest": "dist/validation/audit26-20261009-f14/test-script-hashes.json",
+      "testScriptFiles": 280,
+      "supplementalManifest": "dist/validation/audit26-20261009-f14/supplemental-source.json",
+      "supplementalFiles": 34
+    },
+    "artifactDirectory": "dist/validation/audit26-20261009-f14",
+    "regression": {
+      "passed": true,
+      "fromStart": true,
+      "steps": 322,
+      "evidence": "regression/summary.json"
+    },
+    "stress": {
+      "passed": true,
+      "v1Orders": 100000,
+      "v2Orders": 100000,
+      "v2Engine": "native",
+      "sourceRowsPerEngine": 10000,
+      "engines": [
+        "native",
+        "sqljs"
+      ],
+      "mutationsDetected": 6,
+      "evidence": "stress/summary.json"
+    },
+    "installation": {
+      "passed": true,
+      "bridgeVersion": "0.1.51",
+      "targetVersion": "0.1.52",
+      "oldVersions": [
+        "0.1.19",
+        "0.1.20",
+        "0.1.21",
+        "0.1.22",
+        "0.1.23",
+        "0.1.24"
+      ],
+      "evidence": "final-installation.json",
+      "environmentInterruptionsRetained": true
+    },
+    "productionPublished": false,
+    "officialLedgerModified": false
+  },
+  "additionalFindings": [
+    {
+      "id": "AUD-X01",
+      "related": "AUD-01",
+      "title": "Electron ASAR虚拟文件系统导致物理归档哈希失败",
+      "status": "closed",
+      "rootCause": "Electron fs把app.asar当作虚拟目录；维护检查需original-fs。",
+      "scope": [
+        "src/shared/maintenance-journal.js"
+      ],
+      "regressions": [
+        "scripts/audit26-asar-maintenance-test.js",
+        "scripts/audit26-installed-upgrade-test.js"
+      ],
+      "beforeEvidence": "asar-hash-before.js;installed-upgrade-1.log",
+      "afterEvidence": "asar-final-2.log;installed-upgrade-2.log",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-asar-maintenance"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/shared/maintenance-journal.js": "8cd95593e562f9e22b1a662f8adf6d21264dcc4d5478c0f4d6f020891360e9ab"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-X02",
+      "related": "AUD-01",
+      "title": "CIM输出编码损坏中文安装路径，使候选进程身份核验失败",
+      "status": "closed",
+      "rootCause": "PowerShell CIM输出未显式UTF-8。",
+      "scope": [
+        "launcher-src/launcher.js"
+      ],
+      "regressions": [
+        "scripts/audit26-upgrade-runtime-test.cjs",
+        "scripts/audit26-installed-upgrade-test.js"
+      ],
+      "afterEvidence": "installed-upgrade-2.log",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-upgrade-runtime",
+            "audit26-upgrade-orphan-sqljs",
+            "audit26-upgrade-legacy-sqljs"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "launcher-src/launcher.js": "8603f5ca907cf521290c0e28c482779cecd4763e0d379a63212c4d6891f3512d"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-X03",
+      "related": "AUD-02",
+      "title": "零字节或截断SQLite被当成新账本，旧JSON覆盖重建后的新业务",
+      "status": "closed",
+      "rootCause": "存在性保护只处理文件缺失，没有拒绝已有空文件。",
+      "scope": [
+        "src/shared/maintenance-journal.js"
+      ],
+      "regressions": [
+        "scripts/audit26-legacy-json-guard-test.cjs"
+      ],
+      "beforeEvidence": "legacy-json-zero-primary.json",
+      "afterEvidence": "legacy-json-final-independent.json",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-legacy-json-guard"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/shared/maintenance-journal.js": "8cd95593e562f9e22b1a662f8adf6d21264dcc4d5478c0f4d6f020891360e9ab"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-X04",
+      "related": "AUD-02",
+      "title": "JSON-only来源可能错载演示账本，回滚后又无法重试桥接",
+      "status": "closed",
+      "rootCause": "当前JSON未优先且presence例外未绑定已验证的单次恢复。",
+      "scope": [
+        "src/store.js",
+        "src/shared/maintenance-journal.js"
+      ],
+      "regressions": [
+        "scripts/audit26-upgrade-runtime-test.cjs",
+        "scripts/audit26-legacy-json-guard-test.cjs"
+      ],
+      "afterEvidence": "legacy-json-final-independent.json",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-upgrade-runtime",
+            "audit26-upgrade-orphan-sqljs",
+            "audit26-upgrade-legacy-sqljs",
+            "audit26-legacy-json-guard"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/store.js": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691",
+        "src/shared/maintenance-journal.js": "8cd95593e562f9e22b1a662f8adf6d21264dcc4d5478c0f4d6f020891360e9ab"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-X05",
+      "related": "AUD-02",
+      "title": "显式物理恢复回退本机安装提交标记及业务编号高水位",
+      "status": "closed",
+      "rootCause": "从旧业务备份恢复机器状态及编号，可能重复发号或误判安装状态。",
+      "scope": [
+        "src/store/physical-restore.js"
+      ],
+      "regressions": [
+        "scripts/audit26-upgrade-runtime-test.cjs"
+      ],
+      "afterEvidence": "round2-update-then-physical-restore.json;round2-physical-restore-business-number.json",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-upgrade-runtime",
+            "audit26-upgrade-orphan-sqljs",
+            "audit26-upgrade-legacy-sqljs"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/store/physical-restore.js": "2a33da130c5c08324af8f8834949558d7db8815810368c90bd18aaade304ba71"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-X06",
+      "related": "dependencies",
+      "title": "global-agent升级后特殊字符代理凭据无法正确解码",
+      "status": "closed",
+      "rootCause": "global-agent4.1.3 URL用户名密码与旧链解码不同。",
+      "scope": [
+        "scripts/builder-proxy-compat.js",
+        "scripts/builder-preload.js"
+      ],
+      "regressions": [
+        "scripts/audit26-download-runtime-test.js",
+        "scripts/audit26-proxy-policy-test.js"
+      ],
+      "compatibilityImpact": "仅在核验过版本与源码哈希的构建进程包装，不修改node_modules。",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-proxy-policy",
+            "audit26-download-runtime"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "scripts/builder-proxy-compat.js": "17af3eee3f142c0900bbfa957c908b104a0986dcf0930ac49579400472132c71",
+        "scripts/builder-preload.js": "307f2c55483728a67f0b37afd710f959e7b52e1bc9398ca5b88320a9d04e950c"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-X07",
+      "related": "V2 stress acceptance",
+      "title": "V2收款统计投影缺少订单ID索引，重复扫描整张明细表导致收款长时间无响应",
+      "status": "closed",
+      "rootCause": "日范围父表索引筛出订单后，子表无order_id首列索引，查询计划对每个父订单全扫明细。",
+      "scope": [
+        "src/store.js",
+        "src/store/money-projection.js",
+        "database/schema.sql",
+        "database/schema-v2.sql"
+      ],
+      "regressions": [
+        "scripts/audit26-money-projection-index-test.js",
+        "scripts/audit26-v2-order-stress-test.js"
+      ],
+      "beforeEvidence": "business-manager-v2-order-stress-XB8y1T/result.json;business-manager-v2-index-probe-CjCYKo/result.json",
+      "afterEvidence": "trace-stress-payment-fixed.log",
+      "compatibilityImpact": "新增查询索引，不改变金额、业务数据或schema18；正常已启用V2可补索引，维护候选不被修改。",
+      "previousValidation": {
+        "status": "closed",
+        "closedAt": "2026-10-08T06:33:34.075Z",
+        "evidenceRoot": "../audit26-20261008-f4"
+      },
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-projection-index",
+            "audit26-projection-index-native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/store.js": "c8ecc97cdc7d56266cb00111b05dd26bfcf34e4be5bbdb202196d5410715e691",
+        "src/store/money-projection.js": "0af1cbde110c0eac321fd08b7060a8c212019cf12fc0462436876a9946a35326",
+        "database/schema.sql": "1d8974113059afd799dfa7f184e3807ed65c505b39d564fe1c3d6576943d47c1",
+        "database/schema-v2.sql": "3eb422bfbb020e7f3a7be8b15adee6489a900c13f42829441558025c640f3b02"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z"
+    },
+    {
+      "id": "AUD-X08",
+      "related": "AUD-22",
+      "title": "旧版合法退货省略零佣金字段导致迁移误报快照冲突",
+      "status": "closed",
+      "rootCause": "0.1.24 stores explicit SQL zeros but omits commissionReversal and commissionRecovery from both payload and presentation; the verifier required those optional keys.",
+      "scope": [
+        "src/store/money-migration.js"
+      ],
+      "regressions": [
+        "scripts/audit26-v1-return-defaults-test.js",
+        "scripts/audit26-installed-upgrade-test.js"
+      ],
+      "originalReproduction": {
+        "sourceVersion": "0.1.24",
+        "sql": {
+          "commission_reversal": 0,
+          "commission_recovery": 0
+        },
+        "payloadFields": "both omitted",
+        "presentationFields": "both omitted",
+        "actual": "MONEY_PRESENTATION_SNAPSHOT_CONFLICT for both fields",
+        "expected": "Accept zero defaults without changing original backup; reject nonzero or explicit conflicting values."
+      },
+      "compatibilityImpact": "Only two optional double-omitted zero fields in verified V1 return backups; no financial values, currency rules or current V2 format changed.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-v1-return-defaults"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/store/money-migration.js": "8bcb9cd92dfa89d8cb56fdfe9f2c91dbbb85286fe82026fd38c068badebd543f"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    },
+    {
+      "id": "AUD-X09",
+      "related": "AUD-23",
+      "title": "历史余额确认说明与前后对照误用最小单位或当前公司币种",
+      "rootCause": "Explanation concatenated stored minor units; renderer formatted proposal amounts using the current company currency.",
+      "scope": [
+        "src/store/return-accounts.js",
+        "src/renderer/app.js"
+      ],
+      "regressions": [
+        "scripts/audit26-history-preview-display-test.js",
+        "scripts/audit26-installed-upgrade-test.js"
+      ],
+      "beforeEvidence": [
+        "primary-history-proof.json",
+        "history-display-before.log",
+        "history-display-xof-before-valid.log"
+      ],
+      "afterEvidence": [
+        "history-display-and-currency-guard-after.log"
+      ],
+      "compatibilityImpact": "Display follows trusted ledger format and proposal currency; amounts and historical entries are unchanged.",
+      "status": "closed",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-history-preview-display"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/store/return-accounts.js": "b2ef7f4575ba42eb9684f43813e897b8d0d247e1d3a6f0730de103c595fc573c",
+        "src/renderer/app.js": "8f299e24a59e1aaebbca2ca9577ccd9e111797000f19dda919656b21d7c7040d"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    },
+    {
+      "id": "AUD-X10",
+      "related": "AUD-23",
+      "title": "V2历史期初确认允许改标币种，零位币种产生百倍余额",
+      "rootCause": "The history confirmation action ignored the currency already used by migration to encode the stored opening integer.",
+      "scope": [
+        "src/store/return-accounts.js"
+      ],
+      "regressions": [
+        "scripts/audit26-history-preview-display-test.js",
+        "scripts/audit26-installed-upgrade-test.js"
+      ],
+      "beforeEvidence": [
+        "independent-opening-currency-sqljs.json",
+        "independent-opening-currency-native.json"
+      ],
+      "compatibilityImpact": "V2 opening confirmation rejects currency or format conflicts; V1 explicit assignment and valid same-currency V2 confirmation are preserved. Existing history is not automatically rewritten.",
+      "status": "closed",
+      "regressionTests": [
+        "scripts/audit26-history-opening-currency-test.cjs",
+        "scripts/audit26-installed-upgrade-test.js"
+      ],
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-history-preview-display",
+            "audit26-history-opening-currency",
+            "audit26-history-opening-currency--native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/store/return-accounts.js": "b2ef7f4575ba42eb9684f43813e897b8d0d247e1d3a6f0730de103c595fc573c"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    },
+    {
+      "id": "AUD-X11",
+      "related": "AUD-22 / AUD-23",
+      "title": "未分账户的混合旧退货余额在V2推算期初时混加不同最小单位",
+      "status": "closed",
+      "rootCause": "An unsegregated V1 mirror was scaled as NGN, then foreign minor-unit credits were subtracted from it to invent the remaining opening.",
+      "scope": [
+        "src/store/money-migration.js",
+        "src/store/return-accounts.js"
+      ],
+      "regressions": [
+        "scripts/audit26-mixed-opening-migration-test.js"
+      ],
+      "beforeEvidence": [
+        "independent-mixed-opening-migrate-first.json",
+        "independent-mixed-opening-resolve-first.json"
+      ],
+      "afterEvidence": [
+        "mixed-opening-repo-sqljs.log",
+        "mixed-opening-repo-native.log"
+      ],
+      "compatibilityImpact": "Require V1 history resolution before migrating unresolved foreign net balances; ready accounts migrate independently, zero-net foreign references remain valid, unresolved V2 copies stay in review.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-mixed-opening-migration",
+            "audit26-mixed-opening-migration--native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/store/money-migration.js": "8bcb9cd92dfa89d8cb56fdfe9f2c91dbbb85286fe82026fd38c068badebd543f",
+        "src/store/return-accounts.js": "b2ef7f4575ba42eb9684f43813e897b8d0d247e1d3a6f0730de103c595fc573c"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    },
+    {
+      "id": "AUD-X12",
+      "related": "AUD-22 / AUD-24",
+      "title": "佣金退货事件及按期间累计目标JSON遗漏金额转换",
+      "status": "closed",
+      "rootCause": "The money field registry omitted posted adjustment/delta fields and the migration did not transform period_targets_json; runtime consumes these as current money.",
+      "scope": [
+        "src/shared/money-fields.json",
+        "src/store/money-migration.js",
+        "src/store/money-v2-integrity.js"
+      ],
+      "beforeEvidence": [
+        "independent-adjustment-scale.json",
+        "commission-field-review-probe.cjs"
+      ],
+      "originalReproduction": {
+        "trigger": "Legal V1 NGN monthly-tier order: 3 x 1000, payment 3000, first return quantity 1; convert a full physical candidate and return the remaining 2.",
+        "actual": "Candidate accepted but the second return fails; period JSON keeps major units while SQL uses minor units. Returning only one more can produce 99 instead of 100 commission.",
+        "expected": "Original period, posted commission, remaining principal and cumulative targets retain the same business meaning before/after migration."
+      },
+      "compatibilityImpact": "Pending reviewed conversion and integrity checks; immutable historical evidence must retain its original representation and hash.",
+      "regressionTests": [
+        "scripts/audit26-commission-json-migration-test.js",
+        "scripts/audit26-history-money-read-test.cjs",
+        "scripts/audit26-history-integration-test.cjs"
+      ],
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-commission-json-monthly",
+            "audit26-commission-json-monthly--native",
+            "audit26-commission-json-wallet",
+            "audit26-commission-json-wallet--native",
+            "audit26-commission-json-instant",
+            "audit26-commission-json-instant--native",
+            "audit26-commission-json-reconciliation",
+            "audit26-commission-json-reconciliation--native",
+            "audit26-commission-json-history",
+            "audit26-commission-json-history--native",
+            "audit26-commission-json-partial",
+            "audit26-commission-json-partial--native",
+            "audit26-commission-json-switched",
+            "audit26-commission-json-switched--native",
+            "audit26-history-money-read",
+            "audit26-history-money-read--native",
+            "audit26-history-integration"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/shared/money-fields.json": "b2a3031bfd6e7d9349b0f7e1e5f85366e30a909640627648341f15c4fb6769dd",
+        "src/store/money-migration.js": "8bcb9cd92dfa89d8cb56fdfe9f2c91dbbb85286fe82026fd38c068badebd543f",
+        "src/store/money-v2-integrity.js": "0a27a59e563af5122c6cda57537a0e4374916ca8443ec1d1084b9f439697039a"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    },
+    {
+      "id": "AUD-X13",
+      "related": "AUD-X12",
+      "title": "期间目标数量可省略却被新校验误拒",
+      "status": "closed",
+      "rootCause": "Product-rate paid-source period targets store monetary allocation, while SQL owns the cumulative quantity; validator incorrectly required a duplicate JSON quantity.",
+      "scope": [
+        "src/store/money-v2-integrity.js"
+      ],
+      "regressions": [
+        "scripts/money-v2-return-commission-test.js"
+      ],
+      "beforeEvidence": "../audit26-20261008-f8/optional-period-quantity-result.json",
+      "compatibilityImpact": "Missing duplicate quantity is allowed; explicit wrong quantity and every monetary/period consistency check remain rejected.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "money-v2-return-commission",
+            "money-v2-return-commission--native",
+            "money-v2-return-commission--monthly",
+            "money-v2-return-commission--monthly--native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/store/money-v2-integrity.js": "0a27a59e563af5122c6cda57537a0e4374916ca8443ec1d1084b9f439697039a"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    },
+    {
+      "id": "AUD-X14",
+      "related": "AUD-01 / AUD-03",
+      "title": "启动器目录切换失败仍返回成功并启动候选",
+      "status": "closed",
+      "rootCause": "NSIS ignored both Rename errors and mistook the existing old launcher executable for a successful replacement.",
+      "scope": [
+        "build/installer.nsh"
+      ],
+      "beforeEvidence": "../audit26-20261008-f9/independent-launcher-file-lock-results.json",
+      "compatibilityImpact": "Exit23 aborts before bootstrap on copy or rename failure; original launcher/database stay intact; silent failure has a default response and unlocked retry uses the normal installation path.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": []
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "build/installer.nsh": "5096bec932e1aa517ccecd0ec94e11ae29eba239af34b0b9d10e68cbf23a94ec"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    },
+    {
+      "id": "AUD-X15",
+      "related": "AUD-01 / AUD-02",
+      "title": "Windows瞬时共享冲突使原子状态文件替换失败",
+      "status": "closed",
+      "rootCause": "A real pending-update.json rename returned transient EPERM; the previous launcher had no bounded retry and swallowed metadata fsync failures.",
+      "scope": [
+        "src/shared/maintenance-journal.js",
+        "launcher-src/launcher.js",
+        "src/update-compatibility.js"
+      ],
+      "regressions": [
+        "scripts/audit26-atomic-metadata-test.js",
+        "scripts/audit26-upgrade-runtime-test.cjs"
+      ],
+      "compatibilityImpact": "Same durable temporary file is retried up to8 times/700ms for Windows EPERM/EACCES/EBUSY; destination is never unlinked first; permanent failures/fsync errors are propagated. Production15s health observation remains unchanged.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-atomic-metadata",
+            "audit26-atomic-metadata-electron",
+            "audit26-upgrade-runtime",
+            "audit26-upgrade-orphan-sqljs",
+            "audit26-upgrade-legacy-sqljs"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "src/shared/maintenance-journal.js": "8cd95593e562f9e22b1a662f8adf6d21264dcc4d5478c0f4d6f020891360e9ab",
+        "launcher-src/launcher.js": "8603f5ca907cf521290c0e28c482779cecd4763e0d379a63212c4d6891f3512d",
+        "src/update-compatibility.js": "a21067c64c14c61ff4c5ce98815e4945ee663e7d8a4832a3190ab8cc2f2e497f"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    },
+    {
+      "id": "AUD-X16",
+      "related": "AUD-X14 / AUD-01 / AUD-03",
+      "title": "中断后仅剩启动器恢复副本，重试受阻时提前删除该副本",
+      "status": "closed",
+      "rootCause": "Launcher staging deleted launcher.previous before recovering it when the active launcher was absent. A nonempty destination then blocked the next rename and left the dedicated recovery copy deleted.",
+      "modifiedScope": [
+        "build/installer.nsh"
+      ],
+      "originalReproduction": {
+        "status": "reproduced-real-isolated-installer",
+        "expected": "Exit 23 without starting the candidate, keep every previous-launcher file and the blocking file, preserve the database, and allow retry after removing the obstruction.",
+        "actual": "F10 exited 23 but deleted all 77 files in launcher.previous. The database, old application slot and its nested launcher stayed intact.",
+        "evidence": [
+          "../audit26-20261009-f10/independent-launcher-previous-only-results.json",
+          "../audit26-20261009-f10/installer-previous-only-test.cjs",
+          "../audit26-20261009-f10/INDEPENDENT_INSTALL_GATES.md"
+        ]
+      },
+      "compatibilityImpact": "Recover a valid previous launcher before staging cleanup; remove only an empty destination. Invalid recovery folders and reparse points stop installation. No business data format or calculation changes.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": []
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "build/installer.nsh": "5096bec932e1aa517ccecd0ec94e11ae29eba239af34b0b9d10e68cbf23a94ec"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    },
+    {
+      "id": "AUD-X17",
+      "related": "AUD-03 / AUD-X16",
+      "title": "NSIS 递归清理沿嵌套目录联接删除外部文件",
+      "status": "closed",
+      "rootCause": "Checking only the launcher directory itself did not detect nested reparse points; NSIS RMDir /r followed launcher.previous/resources and removed the external target files.",
+      "modifiedScope": [
+        "build/installer.nsh",
+        "launcher-src/installer-helper.ps1"
+      ],
+      "regressionTests": [
+        "scripts/update-installer-helper-test.js"
+      ],
+      "originalReproduction": {
+        "status": "reproduced-real-isolated-installer",
+        "trigger": "A fresh genuine 0.1.22 installation has a dedicated previous launcher whose resources directory is a junction to a self-owned external fixture directory.",
+        "expected": "Reject before any deletion or candidate start; preserve every external file and the source ledger.",
+        "actual": "F11 0.1.47 exited 0 after deleting app/launcher.js, app/package.json and the external sentinel. The source schema changed 16 to 17, but business rows and old executable remained unchanged; pointer was .22 with pending booting.",
+        "evidence": [
+          "../audit26-20261009-f11/independent-nested-junction-results.json",
+          "../audit26-20261009-f11/independent-nested-junction-forensics.json",
+          "../audit26-20261009-f11/installer-nested-junction-test.cjs",
+          "../audit26-20261009-f11/build-artifacts.json"
+        ]
+      },
+      "compatibilityImpact": "All custom NSIS recursive removal is replaced by bounded helper actions: validate entire trees, then remove individual files and empty directories without recursion. Launcher preflight precedes source discovery; stage/probe paths are derived from dedicated workspaces and checked against the installer path. Incomplete active launchers cannot discard the recovery copy. Business schema and money encoding remain unchanged.",
+      "checks": [
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "update-installer-helper"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "finalSourceHashes": {
+        "build/installer.nsh": "5096bec932e1aa517ccecd0ec94e11ae29eba239af34b0b9d10e68cbf23a94ec",
+        "launcher-src/installer-helper.ps1": "201e33063b6f7433657cab17065c0e62507abf1f808ab6d52d348a9b7d29d0fc"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    },
+    {
+      "id": "AUD-X18",
+      "related": "AUD-22 / AUD-X12 / AUD-X13",
+      "title": "合法已付商品佣金的退货追偿被期间备份校验误拒",
+      "status": "closed",
+      "rootCause": "Non-monthly original-payment period targets legitimately omit deferredRecovery; the validator treated the omission as zero. Cumulative deferred recovery is retained on SQL and the original return ledger even after recovery is settled.",
+      "modifiedScope": [
+        "src/store/money-v2-integrity.js"
+      ],
+      "regressionTests": [
+        "scripts/customer-funds-recovery-offset-test.js",
+        "scripts/money-v2-return-commission-test.js",
+        "scripts/audit26-commission-json-migration-test.js",
+        "scripts/money-v2-recovery-period-contract-test.js"
+      ],
+      "originalReproduction": {
+        "status": "reproduced-on-unchanged-original-failure-database",
+        "trigger": "Receive 10000 NGN in June, pay the 1000 NGN commission, close June, return all goods in July, reserve a 9000 refund with 1000 recovery offset, then validate the complete backup.",
+        "expected": "Preserve the original 1000 NGN cumulative recovery and accept the otherwise valid complete backup.",
+        "actual": "F12 test:all failed before merge or refund payment with BACKUP_INTEGRITY_INVALID: deferredRecovery period sum differs from SQL.",
+        "evidence": [
+          "deferred-recovery-original-proof.json",
+          "f12-regression-failure.json"
+        ]
+      },
+      "adversarialVariant": {
+        "trigger": "In an in-memory backup clone, set cumulative recovery to zero and remove the entire period object.",
+        "before": "accepted by the first patch",
+        "after": "rejected using original ledger evidence, regardless of period object length",
+        "evidence": [
+          "missing-period-before.json",
+          "missing-period-fixed.json"
+        ]
+      },
+      "checks": [
+        {
+          "layer": "targeted-regression",
+          "status": "passed",
+          "evidence": "recovery-validation-r2/summary.json",
+          "cases": 20,
+          "engines": [
+            "native",
+            "sqljs"
+          ],
+          "evidenceRoot": "../audit26-20261009-f13"
+        },
+        {
+          "layer": "primary-independent-SQL",
+          "status": "passed",
+          "evidence": "final-recovery-proof.json",
+          "evidenceRoot": "../audit26-20261009-f13"
+        },
+        {
+          "layer": "primary-independent-financial-conservation",
+          "status": "passed",
+          "evidence": "primary-recovery-accounting.json",
+          "evidenceRoot": "../audit26-20261009-f13",
+          "cases": 4
+        },
+        {
+          "layer": "complete-frozen-source-regression",
+          "run": "F14-from-start",
+          "status": "passed",
+          "evidence": "regression/summary.json",
+          "evidenceRoot": ".",
+          "steps": 322,
+          "matchedSteps": [
+            "audit26-commission-json-monthly",
+            "audit26-commission-json-monthly--native",
+            "audit26-commission-json-wallet",
+            "audit26-commission-json-wallet--native",
+            "audit26-commission-json-instant",
+            "audit26-commission-json-instant--native",
+            "audit26-commission-json-reconciliation",
+            "audit26-commission-json-reconciliation--native",
+            "audit26-commission-json-history",
+            "audit26-commission-json-history--native",
+            "audit26-commission-json-partial",
+            "audit26-commission-json-partial--native",
+            "audit26-commission-json-switched",
+            "audit26-commission-json-switched--native",
+            "money-v2-return-commission",
+            "money-v2-return-commission--native",
+            "money-v2-return-commission--monthly",
+            "money-v2-return-commission--monthly--native",
+            "customer-funds-merge-recovery",
+            "customer-funds-merge-recovery-native",
+            "customer-funds-tier-recovery",
+            "customer-funds-tier-recovery-native",
+            "money-v2-recovery-period-contract",
+            "money-v2-recovery-period-contract-native",
+            "customer-funds-correction-recovery",
+            "customer-funds-correction-recovery-native",
+            "customer-funds-recovery-offset",
+            "customer-funds-recovery-offset-native",
+            "customer-funds-recovery-partial",
+            "customer-funds-recovery-partial-native",
+            "customer-funds-recovery-monthly",
+            "customer-funds-recovery-monthly-native",
+            "customer-funds-recovery-mixed",
+            "customer-funds-recovery-mixed-native"
+          ]
+        },
+        {
+          "layer": "primary-final-review",
+          "status": "passed",
+          "evidence": "primary-final-review.json",
+          "evidenceRoot": "."
+        }
+      ],
+      "compatibilityImpact": "No transaction, amount, rule or version is rewritten. Original-rule and currency evidence reconcile cumulative recovery; explicit or monthly period amounts remain strict. Legitimate legacy zero values without line targets remain accepted. Missing nonzero evidence and contradictory snapshots are rejected.",
+      "legitimateToggleVariant": {
+        "trigger": "Return paid goods, disable finance linking, then return the original zero-price line without changing money or commission.",
+        "evidence": [
+          "period-switch-before-r2.log",
+          "period-switch-after-sqljs.log",
+          "period-switch-after-native.log"
+        ],
+        "result": "Non-monthly empty period representation is accepted; cumulative recovery still reconciles to the original ledger.",
+        "fixtureFailure": "period-switch-before.log used duplicate SKU dimensions and is classified as a fixture error, not the reproduction."
+      },
+      "evidenceRoot": "../audit26-20261009-f13",
+      "finalSourceHashes": {
+        "src/store/money-v2-integrity.js": "0a27a59e563af5122c6cda57537a0e4374916ca8443ec1d1084b9f439697039a"
+      },
+      "closedAt": "2026-10-09T04:08:37.371Z",
+      "finalResult": "Original reproduction retained; final frozen-source regression, applicable installed acceptance and primary independent review passed. No production deployment or real-ledger mutation."
+    }
+  ],
+  "remainingExternalValidation": [
+    "Production cloud/public provider integration",
+    "Physical power loss",
+    "Physical printers and mobile hardware",
+    "Windows versions and historical releases outside the tested scope"
+  ],
+  "originalLedger": {
+    "sha256": "f0c6139757d94453798d8388045c405348f86a63e46bdb9402c9c9ce88fc6f0a",
+    "orders": 17,
+    "payments": 1,
+    "pendingOrders": 16,
+    "ruleVersions": 3,
+    "unresolvedCurrencyRecords": 5,
+    "activated": false,
+    "note": "Expected administrator review gate; no real ledger migration performed."
+  },
+  "environmentObservation": {
+    "classification": "environment-confirmed",
+    "cause": "external cleanup task confirmed by the user",
+    "description": "The user confirmed another cleanup task removed temporary acceptance directories and isolated installers, and has paused it. F4 exported evidence and real release archives remain. Deleted intermediate executables cannot be delivered or claimed as retained.",
+    "confirmedAt": "2026-10-08T08:58:27.137Z",
+    "finalTemporaryRoot": "C:\\Users\\yh\\Documents\\MPcopy\\dist\\audit26-temp"
+  },
+  "previousFinalAcceptance": {
+    "status": "complete-for-authorized-stage",
+    "regression": {
+      "passed": true,
+      "steps": 292,
+      "evidence": "test-all.log"
+    },
+    "runtimeSyntaxFiles": 147,
+    "stress": {
+      "v1Orders": 100000,
+      "v2Orders": 100000,
+      "v2Engine": "native",
+      "sourceRowsPerEngine": 10000,
+      "sourceEngines": [
+        "native",
+        "sqljs"
+      ]
+    },
+    "installation": {
+      "bridgeVersion": "0.1.33",
+      "targetVersion": "0.1.34",
+      "oldVersions": [
+        "0.1.19",
+        "0.1.20",
+        "0.1.21",
+        "0.1.22",
+        "0.1.23",
+        "0.1.24"
+      ],
+      "passed": true,
+      "fixtureBypass": false,
+      "moneyBypass": false
+    },
+    "artifactDirectory": "dist/validation/audit26-20261008-f4",
+    "productionPublished": false,
+    "officialLedgerModified": false
+  },
+  "originalReproductionArchive": {
+    "file": "../audit26-20261008-f4/audit-findings.json",
+    "note": "Retained original observations contain inputs, steps, expected and actual results. Raw paths under the original temporary audit root were removed by the external cleanup confirmed by the user; they are not claimed as retained artifacts."
+  },
+  "previousFrozenAcceptance": {
+    "directory": "../audit26-20261009-f13",
+    "passed": false,
+    "reason": "The complete run reached update-launcher and exceeded its aggregate 60 second budget. The unchanged full test passed in a measured diagnostic run at 60.9 seconds; independent groups are now separately bounded."
+  },
+  "validationCorrections": [
+    {
+      "id": "AUD-T01",
+      "classification": "test-orchestration",
+      "trigger": "The pre-existing 60 second update-launcher stage also ran the new independent PowerShell cleanup suite.",
+      "evidenceRoot": "../audit26-20261009-f13",
+      "evidence": [
+        "regression/summary.json",
+        "regression/test-all.log",
+        "launcher-timing.jsonl",
+        "launcher-timing-run.log"
+      ],
+      "measuredMs": {
+        "launcherBehavior": 30259,
+        "installerHelper": 29020,
+        "prepareLauncher": 745,
+        "total": 60902
+      },
+      "resolution": "Run update-installer-helper and update-launcher as separate sequential 60 second steps. Direct launcher-test invocation retains the complete suite. No assertion, product deadline or runtime source changes."
+    }
+  ]
+}

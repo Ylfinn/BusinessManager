@@ -1,0 +1,52 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto');
+const {contractForMode,normalizeDataContract,assertUpgradeCapability}=require('../src/shared/update-data-contract');
+const {installedLauncherProtocol,installedLauncherSchemaVersion}=require('../src/shared/installed-launcher');
+const {releaseSignaturePayload,verifyReleaseSignature}=require('../src/update-service');
+const bridge=contractForMode('bridge'),v2=contractForMode();
+assert.equal(bridge.amountFormatVersion,1);assert.equal(v2.amountFormatVersion,2);
+assert.throws(()=>normalizeDataContract({...v2,schemaVersion:17}),{code:'UPDATE_DATA_CONTRACT_INVALID'});
+assert.throws(()=>assertUpgradeCapability(v2,0),{code:'UPDATE_BRIDGE_REQUIRED'});
+assert.deepEqual(assertUpgradeCapability(bridge,0),bridge);
+assert.throws(()=>assertUpgradeCapability(v2,2),{code:'UPDATE_BRIDGE_REQUIRED'});
+assert.throws(()=>assertUpgradeCapability(v2,3),{code:'UPDATE_PRICING_TRANSITION_REQUIRED'});
+assert.deepEqual(assertUpgradeCapability(v2,3,{dataSchemaCapability:19}),v2);
+assert.deepEqual(assertUpgradeCapability(contractForMode('v2-compat'),3),contractForMode('v2-compat'));
+assert.deepEqual(assertUpgradeCapability(v2,0,{hasExistingInstallation:false}),v2);
+const {privateKey,publicKey}=crypto.generateKeyPairSync('ed25519'),publicJwk=publicKey.export({format:'jwk'});
+for(const contract of [undefined,bridge,v2]){
+  const release={version:'0.1.26',...(contract?{dataContract:contract}:{})};
+  release.signature=crypto.sign(null,Buffer.from(releaseSignaturePayload(release)),privateKey).toString('base64url');
+  assert.equal(verifyReleaseSignature(release,publicJwk),true);
+  assert.equal(verifyReleaseSignature({...release,dataContract:contract?.mode==='v2'?bridge:v2},publicJwk),false,'the signed contract cannot be removed or changed');
+}
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'business-manager-upgrade-contract-'));
+const launcher=path.join(root,'launcher'),script=path.join(launcher,'resources','app','launcher.js');
+fs.mkdirSync(path.dirname(script),{recursive:true});fs.writeFileSync(script,'verified bridge source');fs.writeFileSync(path.join(launcher,'BusinessManagerLauncher.exe'),'test executable');
+const manifest={product:'BusinessManager',formatVersion:1,moneyMigrationProtocol:2,launcherSha256:crypto.createHash('sha256').update(fs.readFileSync(script)).digest('hex')};
+fs.writeFileSync(path.join(launcher,'launcher-manifest.json'),JSON.stringify(manifest));
+assert.equal(installedLauncherProtocol(root),2);
+fs.appendFileSync(script,'corruption');assert.equal(installedLauncherProtocol(root),0);
+assert.throws(()=>assertUpgradeCapability(v2,installedLauncherProtocol(root)),{code:'UPDATE_BRIDGE_REQUIRED'});
+fs.copyFileSync(path.join(__dirname,'../launcher-src/launcher.js'),script);
+for(const name of ['maintenance-journal.js','update-data-contract.js','installed-launcher.js'])fs.copyFileSync(path.join(__dirname,'../src/shared',name),path.join(path.dirname(script),name));
+const protocolResources=Object.fromEntries(['launcher.js','maintenance-journal.js','update-data-contract.js','installed-launcher.js'].map(name=>[name,crypto.createHash('sha256').update(fs.readFileSync(path.join(path.dirname(script),name))).digest('hex')]));
+fs.writeFileSync(path.join(launcher,'launcher-manifest.json'),JSON.stringify({...manifest,moneyMigrationProtocol:3,launcherSha256:protocolResources['launcher.js'],protocolResources}));
+assert.equal(installedLauncherProtocol(root),3);
+assert.equal(installedLauncherSchemaVersion(root),18,'protocol 3 alone does not prove new schema parsing');
+fs.writeFileSync(path.join(launcher,'launcher-manifest.json'),JSON.stringify({...manifest,moneyMigrationProtocol:3,maxDataSchemaVersion:19,launcherSha256:protocolResources['launcher.js'],protocolResources}));
+assert.equal(installedLauncherSchemaVersion(root),19);
+fs.appendFileSync(path.join(path.dirname(script),'maintenance-journal.js'),'\n// altered');
+assert.equal(installedLauncherProtocol(root),0,'capability requires the complete verified implementation, not only a version number');
+const resourcePath=path.join(root,'resources');fs.mkdirSync(resourcePath);
+const oldResources=process.resourcesPath;process.resourcesPath=resourcePath;
+try{
+  const load=()=>require('../src/release-config').loadReleaseConfig({isPackaged:true});
+  fs.writeFileSync(path.join(resourcePath,'update-data-contract.json'),JSON.stringify(bridge));
+  fs.writeFileSync(path.join(resourcePath,'business-manager-release.json'),JSON.stringify({cloud:{required:false}}));
+  assert.throws(load,{code:'UPDATE_DATA_CONTRACT_INVALID'},'missing bridge configuration must never default to V2');
+  fs.writeFileSync(path.join(resourcePath,'business-manager-release.json'),JSON.stringify({dataContract:v2}));
+  assert.throws(load,{code:'UPDATE_DATA_CONTRACT_INVALID'},'conflicting package contracts must stop');
+  fs.writeFileSync(path.join(resourcePath,'business-manager-release.json'),JSON.stringify({dataContract:bridge}));
+  assert.equal(load().dataContract.amountFormatVersion,1);
+}finally{if(oldResources===undefined)delete process.resourcesPath;else process.resourcesPath=oldResources;}
+console.log('UPDATE_DATA_CONTRACT_PASS',root);

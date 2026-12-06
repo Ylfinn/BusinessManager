@@ -1,0 +1,4363 @@
+{
+  "createdAt": "2026-10-03T19:35:30.420Z",
+  "status": "historical-baseline-inventory",
+  "note": "Helper references are an inspection inventory, not proven defects or completed V2 coverage.",
+  "moneyFields": [
+    {
+      "table": "sales_representative",
+      "field": "base_salary",
+      "currencyOwner": "salary-version",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_salary_history",
+      "field": "base_salary",
+      "currencyOwner": "salary-version",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer",
+      "field": "return_balance",
+      "currencyOwner": "compatibility-account",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer",
+      "field": "commission_balance",
+      "currencyOwner": "compatibility-account",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_return_account",
+      "field": "available_balance",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_settlement",
+      "field": "amount",
+      "currencyOwner": "settlement",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_rule_tier",
+      "field": "min_amount",
+      "currencyOwner": "rule-version",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_rule_tier",
+      "field": "max_amount",
+      "currencyOwner": "rule-version",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_rule_tier",
+      "field": "bonus_amount",
+      "currencyOwner": "rule-version",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_rule_version",
+      "field": "money_step",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_rule_component",
+      "field": "amount",
+      "currencyOwner": "rule-version",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_rule_component",
+      "field": "threshold_amount",
+      "currencyOwner": "rule-version",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "field": "base_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "field": "earned_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "field": "deduction_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "field": "wallet_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "field": "offline_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "field": "deferred_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "field": "recovery_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "field": "balance_delta",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_ledger",
+      "field": "recovery_delta",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_account",
+      "field": "available_balance",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_account",
+      "field": "recovery_balance",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_payable",
+      "field": "base_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_payable",
+      "field": "gross_earned",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_payable",
+      "field": "instant_deduction",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_payable",
+      "field": "wallet_credited",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_payable",
+      "field": "offline_paid",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_payable",
+      "field": "recovery_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_payable",
+      "field": "adjustment_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_payable",
+      "field": "net_payable",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_payable_item",
+      "field": "amount",
+      "currencyOwner": "payable",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_commission_adjustment",
+      "field": "amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "goods",
+      "field": "price",
+      "currencyOwner": "price-version",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_order",
+      "field": "order_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_order",
+      "field": "payable_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_order",
+      "field": "paid_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_order",
+      "field": "arrears_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_order_item",
+      "field": "unit_price",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_order_item",
+      "field": "amount",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "amount",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "cash_amount",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "return_deduction",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "commission_deduction",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "commission_balance_deduction",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "commission_auto_deduction",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "remaining",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "commission_earned",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "commission_wallet_credit",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "commission_deferred",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment",
+      "field": "commission_recovery_applied",
+      "currencyOwner": "order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "field": "payment_amount",
+      "currencyOwner": "payment",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "field": "commission_base",
+      "currencyOwner": "payment",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "field": "commission_amount",
+      "currencyOwner": "payment",
+      "representation": "exact-ratio",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "field": "commission_earned",
+      "currencyOwner": "payment",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "field": "commission_deduction",
+      "currencyOwner": "payment",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "field": "commission_wallet_credit",
+      "currencyOwner": "payment",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "field": "commission_deferred",
+      "currencyOwner": "payment",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment_item_allocation",
+      "field": "commission_recovery_applied",
+      "currencyOwner": "payment",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "order_payment_tender",
+      "field": "amount",
+      "currencyOwner": "payment",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "return_order",
+      "field": "deduction_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "return_order",
+      "field": "commission_reversal",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "return_order",
+      "field": "commission_recovery",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "return_order_item",
+      "field": "unit_price",
+      "currencyOwner": "return",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "return_order_item",
+      "field": "amount",
+      "currencyOwner": "return",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "return_order_item",
+      "field": "original_commission_earned",
+      "currencyOwner": "return",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "return_order_item",
+      "field": "commission_reversal",
+      "currencyOwner": "return",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "financial_adjustment",
+      "field": "order_amount",
+      "currencyOwner": "source-document",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "financial_adjustment",
+      "field": "payable_amount",
+      "currencyOwner": "source-document",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "financial_adjustment",
+      "field": "cash_amount",
+      "currencyOwner": "source-document",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "financial_adjustment",
+      "field": "return_deduction",
+      "currencyOwner": "source-document",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "financial_adjustment",
+      "field": "commission_deduction",
+      "currencyOwner": "source-document",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "financial_adjustment",
+      "field": "customer_commission",
+      "currencyOwner": "source-document",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "financial_adjustment",
+      "field": "sales_commission",
+      "currencyOwner": "source-document",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "daily_financial_summary",
+      "field": "order_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "daily_financial_summary",
+      "field": "payable_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "daily_financial_summary",
+      "field": "arrears_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "daily_financial_summary",
+      "field": "cash_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "daily_financial_summary",
+      "field": "paid_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "daily_financial_summary",
+      "field": "past_payment",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "daily_financial_summary",
+      "field": "return_deduction",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "daily_financial_summary",
+      "field": "commission_deduction",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "daily_financial_summary",
+      "field": "returns_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_period_summary",
+      "field": "order_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_period_summary",
+      "field": "payable_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_period_summary",
+      "field": "arrears",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_period_summary",
+      "field": "returns_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_period_summary",
+      "field": "paid_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_period_summary",
+      "field": "commission_deduction",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_period_summary",
+      "field": "return_deduction",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_period_summary",
+      "field": "past_payment",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_period_summary",
+      "field": "payment_commission",
+      "currencyOwner": "self",
+      "representation": "exact-ratio",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_period_summary",
+      "field": "return_commission",
+      "currencyOwner": "self",
+      "representation": "exact-ratio",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "order_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "payable_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "arrears",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "returns_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "paid_amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "commission_deduction",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "return_deduction",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "past_payment",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "payment_commission",
+      "currencyOwner": "self",
+      "representation": "exact-ratio",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "return_commission",
+      "currencyOwner": "self",
+      "representation": "exact-ratio",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sales_rep_period_summary",
+      "field": "return_commission_base",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "goods_period_summary",
+      "field": "amount",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "customer_arrears_summary",
+      "field": "arrears",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sample_record_item",
+      "field": "unit_price",
+      "currencyOwner": "sample",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "sample_record_item",
+      "field": "amount",
+      "currencyOwner": "sample",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "inventory_move_item",
+      "field": "unit_price",
+      "currencyOwner": "inventory-document",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "inventory_move_item",
+      "field": "amount",
+      "currencyOwner": "inventory-document",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "goods_price_history",
+      "field": "before_price",
+      "currencyOwner": "price-version",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "goods_price_history",
+      "field": "after_price",
+      "currencyOwner": "price-version",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_account",
+      "field": "opening_balance",
+      "currencyOwner": "self",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_transaction",
+      "field": "amount",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_transaction_allocation",
+      "field": "amount",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_reconciliation",
+      "field": "system_balance",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_reconciliation",
+      "field": "actual_balance",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_reconciliation",
+      "field": "difference",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "carried_opening_balance",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "opening_adjustment",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "adjusted_opening_balance",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "income_amount",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "expense_amount",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "transfer_in_amount",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "transfer_out_amount",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "reconciliation_adjustment",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "reversal_adjustment",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "closing_balance",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "finance_period_account_snapshot",
+      "field": "actual_balance",
+      "currencyOwner": "finance-account",
+      "representation": "minor-integer",
+      "inputPurpose": "cash",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_return_state",
+      "field": "earned_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_return_state",
+      "field": "instant_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_return_state",
+      "field": "wallet_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_return_state",
+      "field": "deferred_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_return_state",
+      "field": "deferred_recovery_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_return_state",
+      "field": "component_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_return_state",
+      "field": "recovery_applied",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_return_state",
+      "field": "base_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_allocation_correction",
+      "field": "earned_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_allocation_correction",
+      "field": "instant_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_allocation_correction",
+      "field": "wallet_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_allocation_correction",
+      "field": "deferred_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    },
+    {
+      "table": "commission_allocation_correction",
+      "field": "recovery_amount",
+      "currencyOwner": "source-order",
+      "representation": "minor-integer",
+      "inputPurpose": "business",
+      "migrationPurpose": "storage"
+    }
+  ],
+  "mutations": {
+    "desktop-history-repair-preview": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "history-repair",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-history-repair-confirm": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "history-repair",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "mobile-order": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "mobile",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "mobile-order-delete": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "mobile",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "order-payment": {
+      "permission": "orderMoney",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-order-create": {
+      "permission": "createOrder",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-order-save": {
+      "permission": "orderMoney",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-order-delete": {
+      "permission": "orderMoney",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-order-restore": {
+      "permission": null,
+      "permissionsAll": [
+        "orderManage",
+        "orderMoney"
+      ],
+      "execution": "special",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-order-void": {
+      "permission": "orderManage",
+      "permissionsAll": null,
+      "execution": "deprecated",
+      "response": "delta",
+      "deltaFamily": "order",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-save": {
+      "permission": "customerManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-customer-delete": {
+      "permission": "customerManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-sales-rep-save": {
+      "permission": "salesRepManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "sales-rep",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-sales-rep-delete": {
+      "permission": "salesRepManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-save": {
+      "permission": [
+        "goodsManage",
+        "goodsMaintain"
+      ],
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-delete": {
+      "permission": [
+        "goodsManage",
+        "goodsMaintain"
+      ],
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-category-save": {
+      "permission": "goodsType",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-category-delete": {
+      "permission": "goodsType",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-category-move": {
+      "permission": "goodsType",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-batch-update": {
+      "permission": "goodsMaintain",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-batch-add": {
+      "permission": "goodsManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-import": {
+      "permission": "goodsManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-category-apply": {
+      "permission": [
+        "goodsType",
+        "goodsMaintain"
+      ],
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-goods-order-sync": {
+      "permission": [
+        "goodsManage",
+        "goodsMaintain",
+        "goodsType"
+      ],
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "goods",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-save": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-draft-delete": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-activate": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-publish": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-retire": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-archive": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-rule-restore": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-group-save": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-group-member-save": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-group-members-schedule": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-assignment-save": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-assignment-end": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-period-generate": {
+      "permission": "commissionPeriodReview",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-period-review": {
+      "permission": "commissionPeriodReview",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-payable-settle": {
+      "permission": "commissionPayableSettle",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-payment-reverse": {
+      "permission": null,
+      "permissionsAll": [
+        "commissionPayableSettle",
+        "financeEntry"
+      ],
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-adjustment-save": {
+      "permission": "commissionAdjustmentManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-customer-merge": {
+      "permission": null,
+      "permissionsAll": [
+        "customerManage",
+        "commissionAdjustmentManage"
+      ],
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-period-close": {
+      "permission": "commissionPeriodReview",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-preset-apply": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "desktop-commission-setup-confirm": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "desktop-commission-setup-revise": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "commission",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-rate-setting": {
+      "permission": "financialRules",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-ai-reminder-settings": {
+      "permission": "aiConfig",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-config-cache-sync": {
+      "permission": "configManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-column-visibility": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": "column-visibility"
+    },
+    "desktop-user-save": {
+      "permission": "userManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-user-reset-password": {
+      "permission": "userManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-user-change-password": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": "password-change"
+    },
+    "desktop-user-delete": {
+      "permission": "userManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-role-save": {
+      "permission": "roleManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-role-delete": {
+      "permission": "roleManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-system-record-save": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": "system-record"
+    },
+    "desktop-system-record-delete": {
+      "permission": null,
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": "system-record"
+    },
+    "desktop-dictionary-item-save": {
+      "permission": "dictManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-dictionary-item-delete": {
+      "permission": "dictManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-dictionary-item-move": {
+      "permission": "dictManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-dictionary-color-supplement": {
+      "permission": "dictManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-account-save": {
+      "permission": "financeAccountManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-account-archive": {
+      "permission": "financeAccountManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-account-restore": {
+      "permission": "financeAccountManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-category-save": {
+      "permission": "financeCategoryManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-category-delete": {
+      "permission": "financeCategoryManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-category-set-status": {
+      "permission": "financeCategoryManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-category-remove": {
+      "permission": "financeCategoryManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-transaction-post": {
+      "permission": "financeEntry",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-transaction-reverse": {
+      "permission": [
+        "financeEntry",
+        "financeReconcile",
+        "financePeriodClose"
+      ],
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-transfer-post": {
+      "permission": "financeEntry",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-reconcile": {
+      "permission": "financeReconcile",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-link-toggle": {
+      "permission": "financeAccountManage",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-opening-adjustment-post": {
+      "permission": "financePeriodClose",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-period-close-month": {
+      "permission": "financePeriodClose",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-period-reopen-month": {
+      "permission": "financePeriodClose",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-period-close-year": {
+      "permission": "financePeriodClose",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-finance-period-reopen-year": {
+      "permission": "financePeriodClose",
+      "permissionsAll": null,
+      "execution": "finance",
+      "response": "delta",
+      "deltaFamily": "finance",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-return-save": {
+      "permission": "returnService",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "return",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-return-association-confirm": {
+      "permission": "returnService",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "return",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-commission-migration-identity-confirm": {
+      "permission": "commissionRuleManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "commission",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-return-delete": {
+      "permission": "returnService",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "return",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-sample-save": {
+      "permission": "sampleRegister",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "sample",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-sample-delete": {
+      "permission": "sampleRegister",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "sample",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-inventory-save": {
+      "permission": "inventoryMaintain",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "inventory",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-inventory-submit": {
+      "permission": "inventoryMaintain",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "inventory",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-inventory-delete": {
+      "permission": "inventoryMaintain",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "delta",
+      "deltaFamily": "inventory",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "desktop-onboarding-start": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": true,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "desktop-onboarding-progress": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": true,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "desktop-onboarding-complete": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": true,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "desktop-onboarding-reset-tutorial": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "sql",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": true,
+      "onboardingSetupAllowed": true,
+      "permissionResolver": ""
+    },
+    "refresh-relational-cache": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "rebuild-period-summaries": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    },
+    "check-period-summaries": {
+      "permission": "dataManage",
+      "permissionsAll": null,
+      "execution": "special",
+      "response": "bootstrap",
+      "deltaFamily": "",
+      "onboardingAction": false,
+      "onboardingSetupAllowed": false,
+      "permissionResolver": ""
+    }
+  },
+  "listModules": [
+    "historicalRepairIssues",
+    "historicalRepairHistory",
+    "orderManage",
+    "arrearsOrder",
+    "orderMoney",
+    "orderTrash",
+    "mobileOrders",
+    "mobileCustomers",
+    "mobileCommission",
+    "mobileReturns",
+    "mobileCatalogGoods",
+    "orderItemDetails",
+    "paymentFlowDetails",
+    "commissionCollectionPreview",
+    "commissionReturnPreview",
+    "returnAccountLedger",
+    "customerManage",
+    "accountDetails",
+    "returnService",
+    "returnAssociations",
+    "sampleRegister",
+    "sampleItemDetails",
+    "financialAdjustments",
+    "inventoryMaintain",
+    "inventoryMoveDetails",
+    "stockHistory",
+    "goodsPriceHistory",
+    "auditLog",
+    "salesRepManage",
+    "goodsManage",
+    "goodsMaintain",
+    "goods",
+    "goodsType",
+    "userManage",
+    "roleManage",
+    "configManage",
+    "deviceManage",
+    "dictManage",
+    "financeAccounts",
+    "financeBalances",
+    "financeLedger",
+    "financeReconciliations",
+    "financeCategories",
+    "financeReconcile",
+    "financePaymentAccounts",
+    "financePeriods",
+    "financePeriodDetail",
+    "financeAnnualSummary",
+    "financeCounterparties",
+    "commissionRules",
+    "commissionRuleVersions",
+    "commissionGroups",
+    "commissionCustomers",
+    "commissionGroupMembers",
+    "commissionAssignments",
+    "commissionAccounts",
+    "commissionCustomerSummary",
+    "commissionLedger",
+    "commissionPeriods",
+    "commissionPayables",
+    "commissionPayableItems",
+    "commissionAdjustments",
+    "commissionRuleSimulation"
+  ],
+  "helperReferences": [
+    {
+      "file": "src\\store.js",
+      "line": 886,
+      "helpers": [
+        "normalizeMoneyState"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 889,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 3202,
+      "helpers": [
+        "roundMoney",
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 3203,
+      "helpers": [
+        "roundMoney",
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 3204,
+      "helpers": [
+        "roundMoney",
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 3205,
+      "helpers": [
+        "roundMoney",
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 3362,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 3447,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 3448,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 3754,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 3804,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 3805,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 4297,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 4298,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 6977,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 9361,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 9728,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 9938,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 11520,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 12122,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 12357,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 14097,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 14102,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 14747,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 15148,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 15418,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 15424,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 15460,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 15545,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 15622,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 15674,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 16646,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 18374,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 18375,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 18774,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 18858,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 18896,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 18902,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 19688,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 19689,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20652,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20666,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20682,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20694,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20804,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20805,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20884,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20885,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20887,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20889,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20890,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20891,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20892,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20894,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20897,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20938,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20941,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 20995,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21011,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21012,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21017,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21070,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21298,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21314,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21315,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21338,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21339,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21340,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21342,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21572,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21577,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21581,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21586,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\store.js",
+      "line": 21596,
+      "helpers": [
+        "strictFinanceAmount"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 743,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 1972,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 1999,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 2007,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 2744,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 2907,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 2955,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 2957,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 2960,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3008,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3057,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3136,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3137,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3138,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3139,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3255,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3270,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3271,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3272,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3425,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3497,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3518,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3519,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3520,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3521,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3762,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3763,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3764,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3776,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3777,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3945,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3963,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 3967,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 4373,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\mobile\\mobile.js",
+      "line": 4378,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\main.js",
+      "line": 2316,
+      "helpers": [
+        "normalizeMoneyState"
+      ]
+    },
+    {
+      "file": "src\\store\\customer-commission.js",
+      "line": 1500,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\store\\customer-commission.js",
+      "line": 2796,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\customer-commission.js",
+      "line": 126,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\customer-commission.js",
+      "line": 149,
+      "helpers": [
+        "moneyStepFor",
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\customer-commission.js",
+      "line": 186,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\customer-commission.js",
+      "line": 192,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\commission-allocation.js",
+      "line": 42,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\commission-allocation.js",
+      "line": 43,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\commission-allocation.js",
+      "line": 51,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\commission-allocation.js",
+      "line": 132,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\commission-allocation.js",
+      "line": 133,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 207,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 210,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 262,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 269,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 273,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 282,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 305,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 308,
+      "helpers": [
+        "sumMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 311,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 315,
+      "helpers": [
+        "normalizeMoneyState"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 324,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 361,
+      "helpers": [
+        "sumMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 367,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\money.js",
+      "line": 380,
+      "helpers": [
+        "sumMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 137,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 513,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1257,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1283,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1319,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1336,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1356,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1503,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1506,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1507,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1508,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1514,
+      "helpers": [
+        "sumMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1533,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1560,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1573,
+      "helpers": [
+        "sumMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1595,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 1876,
+      "helpers": [
+        "sumMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 2223,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 2239,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 2269,
+      "helpers": [
+        "roundMoney",
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 2409,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 2476,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 2480,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 2496,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 2538,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 2539,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3664,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3665,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3666,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3667,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3681,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3689,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3690,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3691,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3694,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3695,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3696,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3707,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3719,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3721,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3722,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3725,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3735,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3736,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 3737,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 4723,
+      "helpers": [
+        "moneyStepFor"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 4725,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 4733,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 4796,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 5210,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 5668,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 5706,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 6062,
+      "helpers": [
+        "roundMoney"
+      ]
+    },
+    {
+      "file": "src\\shared\\mobile-order.js",
+      "line": 6071,
+      "helpers": [
+        "sumMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 284,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 1374,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 2531,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 2581,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 2663,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 8075,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 8125,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 8132,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 8249,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 8287,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 8463,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 8533,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 8787,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 8879,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 9196,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 9197,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 9198,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 9679,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 9680,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 10847,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 10874,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 10875,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 10881,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 10882,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 10887,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 10900,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 10901,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 10993,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11411,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11481,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11483,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11484,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11485,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11553,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11554,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11735,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11736,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11737,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11738,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11799,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11800,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11801,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11802,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11803,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11863,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11987,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11989,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11990,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 11991,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 12075,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 12077,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 12078,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 12079,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 12912,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 13341,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 13364,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 15217,
+      "helpers": [
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 22575,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 22618,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 24666,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 24686,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 24699,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 25609,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 25690,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 26066,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 26083,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 26144,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 26876,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 29768,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 29825,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 29826,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 30016,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 30018,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 30019,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 30509,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 30531,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney",
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 30990,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 30991,
+      "helpers": [
+        "currencyMoney",
+        "paymentRecordCashAmount"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 30992,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 30993,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 30996,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31139,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31140,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31146,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31147,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31174,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31189,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31190,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31321,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31672,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31676,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31677,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31678,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31696,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31701,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31702,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31703,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31714,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31716,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 31718,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 32136,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 32151,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 32152,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 32338,
+      "helpers": [
+        "currencyMoney",
+        "currencyMoney",
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 32589,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 32889,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 32890,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 33609,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 33613,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 33630,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 33634,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 33641,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 33645,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 33676,
+      "helpers": [
+        "currencyMoney"
+      ]
+    },
+    {
+      "file": "src\\renderer\\app.js",
+      "line": 33680,
+      "helpers": [
+        "currencyMoney"
+      ]
+    }
+  ],
+  "statsModules": [
+    "dailySales",
+    "dailySalesItemSummary",
+    "returnSourceQuantitySummary",
+    "customerArrears",
+    "customerAccounts",
+    "yearPurchaseRanking",
+    "commissionStats",
+    "salesRepStats",
+    "merchandisingStats",
+    "salesRanking",
+    "inventoryWarn",
+    "inventorySituation"
+  ],
+  "currentInventory": "MONEY_V2_CURRENT_SURFACES.json"
+}

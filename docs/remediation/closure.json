@@ -1,0 +1,719 @@
+{
+  "recordScope": "historical-audit-checkpoints",
+  "currentMoneyV2Delivery": "MONEY_V2_DELIVERY_20261007.json",
+  "sourceAudit": "C:\\Users\\yh\\AppData\\Local\\Temp\\business-manager-readonly-audit-7818ecb56a424b92b74e1860dbd80cf4",
+  "productionChanges": false,
+  "items": [
+    {
+      "id": "CLOUD-01",
+      "title": "非UTC时区可能提前判断授权过期",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-lifecycle-test.js",
+        "scripts/cloud-client-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "使用合法签名授权、无时区到期字符串，在中国/尼日利亚时区验证。",
+        "observed": "中国提前8小时、尼日利亚提前1小时；签名exp仍有效但客户端报告过期。",
+        "evidence": [
+          "cloud-lifecycle/timezone.cjs",
+          "cloud-lifecycle/timezone-results.json"
+        ],
+        "file": "src/cloud-service.js",
+        "line": 826
+      }
+    },
+    {
+      "id": "CLOUD-03",
+      "title": "恢复备份后云端拒绝恢复数据而显示恢复前镜像",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-db-test.js",
+        "scripts/remediation-cloud-test.js",
+        "scripts/cloud-dashboard-sync-test.js"
+      ],
+      "notes": "恢复代次已接通SQLite、云端注册与缓存/上传失效；双引擎旧outbox拒绝与本地D1签名同步已测。仍需交错时序复审。",
+      "original": {
+        "trigger": "本地revision100备份→推进到200并同步→恢复100。",
+        "observed": "同步409 STALE；即使有实时100数据也返回镜像200，直到版本追平或同步状态修复。",
+        "evidence": [
+          "cloud-lifecycle/restore-revision-results.json",
+          "cloud-lifecycle/restore-sync-results.json"
+        ],
+        "file": "src/store.js",
+        "line": 19920
+      }
+    },
+    {
+      "id": "FIN-01",
+      "title": "非奈拉公司的新订单没有采用已确认佣金规则",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-commission-test.js",
+        "scripts/remediation-commission-test.js --native"
+      ],
+      "notes": "USD10%规则匹配/100佣金，以及联动撤销/范围拒绝原子回滚/重复提交/重算复核后再支付，双引擎专项通过。仍需回收偏移、关闭账期和UI专项、完整回归。",
+      "original": {
+        "trigger": "全新USD账本，确认10%月累计规则，创建并收款1000。",
+        "observed": "订单规则匹配回退NGN，未生成应有的USD100佣金；两引擎实测。",
+        "evidence": [
+          "commission-currency.js",
+          "commission-currency-native.json",
+          "commission-currency-sqljs.json"
+        ],
+        "file": "src/store.js",
+        "line": 17151
+      }
+    },
+    {
+      "id": "FIN-02",
+      "title": "切换币种后旧订单金额重新取整、超收且关系表与快照分离",
+      "status": "in-progress",
+      "tests": [
+        "scripts/remediation-db-test.js",
+        "scripts/historical-money-lifecycle-test.js",
+        "scripts/historical-money-lifecycle-test.js --native",
+        "scripts/remediation-ui-test.js",
+        "scripts/return-currency-isolation-test.js",
+        "scripts/return-currency-isolation-test.js --native",
+        "scripts/remediation-backup-compatibility-test.js --backup=<read-only-backup>",
+        "scripts/return-account-review-test.js",
+        "scripts/return-account-edge-test.js"
+      ],
+      "notes": "分币种退货账户已接入SQLite、收款/退货/生命周期、历史补正、备份及流水；同名客户按ID隔离，原失败专项两引擎通过。新增佣金币种切换复制余额及无规则旧单余额台账已修复。仍需全量MoneyV2持久化、金额/币种统计与全端协议闭环，故整项未关闭。",
+      "original": {
+        "trigger": "USD51订单→公司改NGN→尝试收51和100。",
+        "observed": "收51被拒，收100成功；SQL本金100而JSON快照本金51、已付100。两引擎实测。",
+        "evidence": [
+          "finance-probes.js",
+          "finance-probes-native.json",
+          "finance-probes-sqljs.json"
+        ],
+        "file": "src/shared/mobile-order.js",
+        "line": 1462
+      }
+    },
+    {
+      "id": "SURFACE-01",
+      "title": "AI清单核对前删除商品会静默丢行",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-db-test.js",
+        "scripts/remediation-db-test.js --native"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "两商品成功匹配(3+7)→删除尚无业务引用的第二商品→确认清单",
+        "observed": "原任务仍认定两行matched，确认成功生成只有第一商品3件的库存草稿，第二商品7件无错误提示。",
+        "evidence": [
+          "surfaces/desktop-sweep-i8h4qO/results.json",
+          "surfaces/desktop-sweep-Yp72mc/results.json"
+        ],
+        "file": "src/main.js",
+        "line": 3935
+      }
+    },
+    {
+      "id": "CI-01",
+      "title": "Windows CI末条成功可掩盖前面的回归失败",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-core-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "同一cmd步骤先失败再成功。",
+        "observed": "等价命令实测退出码0；真实远程CI未执行。",
+        "evidence": [
+          "cloud-lifecycle/ci-swallowed.cmd"
+        ],
+        "file": ".github/workflows/ci.yml",
+        "line": 127
+      }
+    },
+    {
+      "id": "CI-02",
+      "title": "干净CI缺少Dashboard依赖安装",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-core-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "按CI/发布脚本的安装目录准备干净环境，再执行Dashboard构建。",
+        "observed": "未安装cloud/dashboard依赖，vite不可用；本地已有node_modules掩盖。",
+        "evidence": [
+          "cloud-lifecycle/REPORT.md"
+        ],
+        "file": ".github/workflows/ci.yml",
+        "line": 112
+      }
+    },
+    {
+      "id": "CLOUD-02",
+      "title": "到期当天续费丢失剩余小时",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-cloud-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "当前08:00Z，原授权当日20:00Z到期，续费一天。",
+        "observed": "新到期日为次日08:00Z，少了12小时。真实隔离D1/Worker。",
+        "evidence": [
+          "cloud-lifecycle/probes.cjs",
+          "cloud-lifecycle/probe-results.json"
+        ],
+        "file": "cloud/worker/src/licenses.js",
+        "line": 348
+      }
+    },
+    {
+      "id": "CLOUD-04",
+      "title": "并发更新备份密钥令D1/R2清单不一致",
+      "status": "in-progress",
+      "tests": [
+        "scripts/remediation-cloud-test.js"
+      ],
+      "notes": "并发读回及条件审计已测；新增租约清理仍需验证故障/重试/清理的完整路径。",
+      "original": {
+        "trigger": "两次并发密钥重包装，交错R2写入和D1提交。",
+        "observed": "两个请求都200，但恢复包409 BACKUP_MANIFEST_MISSING；重试不修复。未证明备份密文不可恢复。",
+        "evidence": [
+          "cloud-lifecycle/rewrap.cjs",
+          "cloud-lifecycle/rewrap-results.json"
+        ],
+        "file": "cloud/worker/src/backups.js",
+        "line": 795
+      }
+    },
+    {
+      "id": "CLOUD-05",
+      "title": "合法换电脑后经营后台仍绑定旧电脑",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-cloud-test.js"
+      ],
+      "notes": "受控主机转移、版本/停用检查、Tunnel绑定及旧Tunnel退役队列已实现；D1和签名真实验证，外部Cloudflare API模拟。失败新Tunnel清理待复审。",
+      "original": {
+        "trigger": "停用旧主机，新主机成功授权后开通后台/发送心跳。",
+        "observed": "后台仍用旧设备公钥，分别409/403拒绝新主机。",
+        "evidence": [
+          "cloud-lifecycle/probe-results.json"
+        ],
+        "file": "cloud/worker/src/dashboard.js",
+        "line": 341
+      }
+    },
+    {
+      "id": "CLOUD-06",
+      "title": "更新响应正文挂起后检查永久占忙",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-lifecycle-test.js",
+        "scripts/update-service-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "本地HTTP先返回响应头和部分JSON，正文不结束。",
+        "observed": "15秒超时仅覆盖响应头；16.5秒后仍checking且不可取消，新检查报忙。故障注入已复现。",
+        "evidence": [
+          "cloud-lifecycle/lifecycle.cjs",
+          "cloud-lifecycle/lifecycle-results.json"
+        ],
+        "file": "src/update-service.js",
+        "line": 580
+      }
+    },
+    {
+      "id": "CLOUD-07",
+      "title": "同日换云账号会跳过新账号自动备份",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-lifecycle-test.js",
+        "scripts/remediation-cloud-test.js",
+        "scripts/backup-generation-migration-test.js"
+      ],
+      "notes": "每日备份按账号/设备/账本代次区分，取消旧任务；服务端去重和非空迁移/失败回滚已验证。",
+      "original": {
+        "trigger": "账号A完成当日备份后，切换B并触发每日备份。",
+        "observed": "B得到already-uploaded-today，向B零次上传；手动强制可绕过。",
+        "evidence": [
+          "cloud-lifecycle/lifecycle-results.json"
+        ],
+        "file": "src/cloud-backup.js",
+        "line": 146
+      }
+    },
+    {
+      "id": "CLOUD-08",
+      "title": "并发修改授权的失败请求也留下成功审计",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-cloud-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "两个expectedVersion1请求并发把设备数改4/5。",
+        "observed": "一个409冲突，但数据库仍有两条成功audit，含未生效值。真实D1并发。",
+        "evidence": [
+          "cloud-lifecycle/audit-conflict.cjs",
+          "cloud-lifecycle/audit-conflict-results.json"
+        ],
+        "file": "cloud/worker/src/seller-console.js",
+        "line": 547
+      }
+    },
+    {
+      "id": "FIN-03",
+      "title": "佣金付款只冲销现金，佣金应付仍为已付",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-commission-test.js",
+        "scripts/remediation-commission-test.js --native",
+        "scripts/remediation-commission-test.js --recovery --closed-period",
+        "scripts/remediation-commission-test.js --native --recovery --closed-period"
+      ],
+      "notes": "联动撤销、回收偏移、资金账期、账户范围、重复撤销和重算复核后再支付双引擎专项通过；等待最终完整回归和复审。",
+      "original": {
+        "trigger": "月佣金300从资金账户支付后，在资金流水点冲销。",
+        "observed": "现金恢复300，但佣金应付和结算账本仍已付300；正常UI可达，健康检查仍通过。",
+        "evidence": [
+          "finance-payout-reverse.js",
+          "finance-payout-reverse-native.json",
+          "finance-payout-reverse-sqljs.json"
+        ],
+        "file": "src/store.js",
+        "line": 15482
+      }
+    },
+    {
+      "id": "FIN-04",
+      "title": "佣金比例不同输入形式绕过0–100%范围",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-core-test.js",
+        "scripts/customer-commission-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "接口保存并发布ratePercent200，或rateScale200000000/-100000000。",
+        "observed": "200%被变为0.02%；200%和负比例刻度也可发布。接口层已复现，未证明普通表单能直接输入。",
+        "evidence": [
+          "commission-currency-native.json",
+          "commission-currency-sqljs.json"
+        ],
+        "file": "src/shared/customer-commission.js",
+        "line": 89
+      }
+    },
+    {
+      "id": "FIN-05",
+      "title": "管理员重命名销售代表后关联角色丢失数据可见范围",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-db-test.js",
+        "scripts/remediation-db-test.js --native"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "角色限定旧销售代表名称，管理员对该销售代表改名。",
+        "observed": "订单与客户改为新名称，但role.dataScopeSalesReps仍为旧名称；原角色订单查询从1变0。两引擎实测；不是管理员登录用户名改名。",
+        "evidence": [
+          "sales-rep-scope.js",
+          "sales-rep-scope-native.json",
+          "sales-rep-scope-sqljs.json"
+        ],
+        "file": "src/shared/mobile-order.js",
+        "line": 2663
+      }
+    },
+    {
+      "id": "IPC-01",
+      "title": "今日及资金报表等待保存期间退出登录后仍继续导出",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-ui-test.js",
+        "scripts/fix23-ipc-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "发起导出，暂停保存对话框，退出登录，再完成路径选择。",
+        "observed": "两个导出仍成功写文件，今日报表包含原权限客户；数据库报表对照正确拒绝AUTH_REQUIRED且不写文件。",
+        "evidence": [
+          "main-export-comparison.cjs",
+          "main-ipc-TdN96p/results.json"
+        ],
+        "file": "src/main.js",
+        "line": 6408
+      }
+    },
+    {
+      "id": "IPC-02",
+      "title": "新增佣金分组覆盖同ID客户的渲染器缓存",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-core-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "客户id1为Grace Beauty，创建id1佣金分组。",
+        "observed": "响应把分组当客户upsert，渲染器客户变成分组名；SQLite客户仍正确。真实Electron复现，影响缓存而非数据库客户重命名。",
+        "evidence": [
+          "main-group-delta.cjs",
+          "main-ipc-CQI76N/results.json"
+        ],
+        "file": "src/mutation-delta.js",
+        "line": 171
+      }
+    },
+    {
+      "id": "SURFACE-02",
+      "title": "AI清单达到行数/工作表上限时静默截断仍可生成草稿",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-core-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "2001行CSV/XLSX，或21张均含商品行的工作表",
+        "observed": "只返回2000行或20表且requiresConfirmation:false，无截断标记；真实IPC显示ready并生成2000件草稿。",
+        "evidence": [
+          "surfaces/ai-boundaries.json",
+          "surfaces/ai-spreadsheet-limits.json",
+          "surfaces/desktop-sweep-Yp72mc/results.json"
+        ],
+        "file": "src/ai-business.js",
+        "line": 374
+      }
+    },
+    {
+      "id": "SURFACE-03",
+      "title": "AI清单非标准逗号数量被改变数值后接受",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-core-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "CSV已正确加引号的数量1,5",
+        "observed": "无条件去逗号把含糊/小数输入变15，行matched无validationError，真实IPC创建15件草稿。标准1,000对照正常。",
+        "evidence": [
+          "surfaces/ai-boundaries.json",
+          "surfaces/desktop-sweep-i8h4qO/results.json",
+          "surfaces/desktop-sweep-Yp72mc/results.json"
+        ],
+        "file": "src/ai-business.js",
+        "line": 286
+      }
+    },
+    {
+      "id": "SURFACE-04",
+      "title": "无表头清单的非法数量行被静默删除",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-core-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "同格式4行数量分别2,-1,abc,0",
+        "observed": "只显示1行2件并requiresConfirmation:false；非法行未进入人工核对。",
+        "evidence": [
+          "surfaces/ai-boundaries.json"
+        ],
+        "file": "src/ai-business.js",
+        "line": 346
+      }
+    },
+    {
+      "id": "SURFACE-05",
+      "title": "AI自然语言期间解析扩大/缩短实际查询范围",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-core-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "去年第一季度/今年第二季度/近一百天",
+        "observed": "依次解析为去年全年、今年迄今、仅今天；显式2026年第二季度和近100天对照正常。buildAiBusinessBundle直接把这些过滤传数据库及可信事实。",
+        "evidence": [
+          "surfaces/ai-date-results.json"
+        ],
+        "file": "src/ai-context.js",
+        "line": 116
+      }
+    },
+    {
+      "id": "SURFACE-06",
+      "title": "AI流式正文后的显式服务端错误被当成功",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-core-test.js",
+        "scripts/ai-workspace-core-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "SSE先返回partial text再返回Anthropic error、Responses response.failed或兼容error并关闭",
+        "observed": "全部返回未完成正文并emit done，无错误状态/失败记账。",
+        "evidence": [
+          "surfaces/ai-stream-errors.json"
+        ],
+        "file": "src/ai-service.js",
+        "line": 637
+      }
+    },
+    {
+      "id": "SURFACE-07",
+      "title": "旧打印预览失败覆盖较新的正常PDF预览",
+      "status": "pending",
+      "tests": [],
+      "notes": "",
+      "original": {
+        "trigger": "初次预览延迟→切方向触发第二次并完成PDF→首次请求失败",
+        "observed": "正常canvas被错误提示覆盖，打印按钮仍可用。catch/finally缺generation校验。",
+        "evidence": [
+          "surfaces/desktop-sweep-njrPeL/results.json",
+          "surfaces/desktop-sweep-njrPeL/new-print-success.png",
+          "surfaces/desktop-sweep-njrPeL/old-print-error.png"
+        ],
+        "file": "src/renderer/app.js",
+        "line": 31735
+      }
+    },
+    {
+      "id": "SURFACE-08",
+      "title": "移动端旧搜索失败残留在新的成功结果上",
+      "status": "pending",
+      "tests": [],
+      "notes": "",
+      "original": {
+        "trigger": "旧OLD请求延迟→新AUDIT/Beta成功→旧503",
+        "observed": "订单及客户页新数据保持正确，但显示旧失败提示；只给成功响应做requestId校验，拒绝响应未标记stale。",
+        "evidence": [
+          "surfaces/mobile-races-9stqx3/results.json",
+          "surfaces/mobile-races-9stqx3/stale-order-error.png",
+          "surfaces/mobile-races-9stqx3/stale-customer-error.png"
+        ],
+        "file": "src/mobile/mobile.js",
+        "line": 3190
+      }
+    },
+    {
+      "id": "SURFACE-10",
+      "title": "多个维护页删除末页最后一条后停在空白越界页",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-db-test.js",
+        "scripts/remediation-db-test.js --native"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "31条记录→每页30进入第2页→实际点击删除并确认",
+        "observed": "剩余30条但仍page2/pageCount1，表格暂无数据，刷新不恢复；两SQLite引擎一致。订单页修复未覆盖共享payload表分页。",
+        "evidence": [
+          "surfaces/desktop-sweep-01SOcT/results.json",
+          "surfaces/desktop-sweep-erLtcG/results.json"
+        ],
+        "file": "src/store.js",
+        "line": 8011
+      }
+    },
+    {
+      "id": "SURFACE-11",
+      "title": "统计页面旧查询失败仍可覆盖新成功数据",
+      "status": "pending",
+      "tests": [],
+      "notes": "",
+      "original": {
+        "trigger": "61个库存预警规格→点击第2页(响应延迟)→点击第3页正常返回1条→第2页失败",
+        "observed": "显示正常结果后变为统计查询失败并清空表格；queryDbStatsRows只校验成功requestId，没有catch过期失败校验。两引擎实测，其他统计页共享路径静态确认。",
+        "evidence": [
+          "surfaces/desktop-sweep-01SOcT/results.json",
+          "surfaces/desktop-sweep-erLtcG/results.json"
+        ],
+        "file": "src/renderer/app.js",
+        "line": 27078
+      }
+    },
+    {
+      "id": "SURFACE-12",
+      "title": "管理页面筛选字段映射错误或相互覆盖",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-db-test.js",
+        "scripts/remediation-db-test.js --native",
+        "scripts/remediation-ui-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "销售管理输入Rep001点击查询；或用户/角色/配置管理输入不存在关键词并再选状态/范围/类型",
+        "observed": "销售名称发成salesRep但SQL只消费search/name等，返回全部32代表(对照search返回1)；组合条件都映射search导致后一个覆盖关键词，输入不存在关键词仍返回状态/类型符合的数据。均经真实UI操作。",
+        "evidence": [
+          "surfaces/desktop-sweep-VOVzng/results.json",
+          "surfaces/desktop-sweep-lIcD8R/results.json",
+          "surfaces/desktop-sweep-ewJMlj/results.json",
+          "surfaces/desktop-sweep-qV9YZT/results.json"
+        ],
+        "file": "src/renderer/app.js",
+        "line": 26905
+      }
+    },
+    {
+      "id": "SURFACE-09",
+      "title": "AI欠款提醒币种符号固定为奈拉",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/remediation-core-test.js"
+      ],
+      "notes": "专项已有通过结果；仍须完整回归与最终独立复审，不代表整项关闭。",
+      "original": {
+        "trigger": "非NGN币种账本生成逾期提醒",
+        "observed": "CNY欠款123显示₦123。",
+        "evidence": [
+          "surfaces/ai-boundaries.json"
+        ],
+        "file": "src/ai-business.js",
+        "line": 146
+      }
+    },
+    {
+      "id": "MONEY-V2",
+      "title": "最小货币单位与兼容迁移",
+      "status": "in-progress",
+      "tests": [
+        "scripts/money-v2-codec-test.js",
+        "scripts/money-v2-commission-test.js",
+        "scripts/money-migration-preview-test.js",
+        "scripts/money-reader-guard-test.js"
+      ],
+      "notes": "schema17与备份8/snapshot2已为分币种账户接通，当前实际金额格式仍为1，容器明确标注；不是最小单位V2激活。V2编解码、佣金引擎和预检已有基础，所有业务持久化/API/汇总/导出与完整迁移仍待完成。"
+    },
+    {
+      "id": "AI-GRANT",
+      "title": "AI本次明细授权",
+      "status": "in-progress",
+      "tests": [
+        "scripts/remediation-ui-test.js",
+        "scripts/remediation-lifecycle-test.js"
+      ],
+      "notes": "真实IPC及真实界面均验证：明细排名、选路变化再次确认、取消不调用供应商、重新发送获得选定供应商明细；永久配置保持不变。普通角色组合及剩余生命周期继续核对。"
+    },
+    {
+      "id": "UI-SELECT",
+      "title": "公共下拉框定位",
+      "status": "in-progress",
+      "tests": [
+        "scripts/remediation-ui-test.js"
+      ],
+      "notes": "短长菜单和实际AI权限/思考控件已做缩放、输入增高、窗口变化、切页销毁测试。DPI专项改用Electron窗口尺寸并断言实际devicePixelRatio，避免CDP覆盖DPI。最终矩阵结果见PROGRESS。"
+    },
+    {
+      "id": "DEPENDENCIES",
+      "title": "依赖修复与运行时兼容",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/packaging-preflight-test.js",
+        "scripts/miniflare-test-runtime.js"
+      ],
+      "notes": "Electron43.7.7/SQLite12.11.1已重建；13个vendor/cloud目录的npm audit全部0漏洞，证据business-manager-remediation-dependency-audit-vTKvu4。一次完整TEST_ALL_PASS已取得，独立复审修复后再回归中。"
+    },
+    {
+      "id": "REG-TIMEZONE-01",
+      "title": "跨时区月界时佣金页面默认期间与佣金记账期间不一致",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "npm.cmd run test:smoke"
+      ],
+      "notes": "页面默认期间改用已记录的佣金业务月份，空账本按公司佣金时区；规则即时匹配也按公司业务日期。原冒烟断言不变，SMOKE_TEST_PASS。"
+    },
+    {
+      "id": "REG-WALLET-CYCLE-01",
+      "title": "重复删除恢复订单累计增加佣金钱包余额",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/historical-money-lifecycle-test.js",
+        "scripts/historical-money-lifecycle-test.js --native"
+      ],
+      "notes": "保留负向冲销的余额抵扣符号。失败EQ5oQ9；通过Xk39Pu/cZbZfS；独立原始钱包入账->抵扣->三轮往返及追加抵扣通过。未自动纠正历史异常余额。"
+    },
+    {
+      "id": "MONEY-PRORATION-01",
+      "title": "V2已入账分摊的部分退货超冲销及安全整数越界",
+      "status": "implemented-awaiting-full-regression",
+      "tests": [
+        "scripts/money-v2-commission-test.js"
+      ],
+      "notes": "新V2按最小单位分配已入账总额；历史规则保留量级并限制累计冲销不超过原额，BigInt检查后转换。仅基础引擎，V2运行时未启用。"
+    },
+    {
+      "id": "MONEY-SNAPSHOT-01",
+      "title": "迁移预检漏查展示快照和关系子表不一致",
+      "status": "in-progress",
+      "tests": [
+        "scripts/money-migration-preview-test.js"
+      ],
+      "notes": "已补标量/嵌套金额、币种、商品引用、缺失集合及订单/退货/样品/库存子表比较。剩余所有JSON容器和付款/结算关联完整核对尚未完成；预检产物禁止激活。"
+    }
+  ],
+  "lastUpdated": "2026-10-02",
+  "fullRegressionComplete": false,
+  "regressionEvidence": {
+    "regularSuite": {
+      "result": "TEST_ALL_PASS",
+      "stages": 138,
+      "log": "C:/Users/yh/AppData/Local/Temp/business-manager-remediation-final-pass-8a9378654f2a49d8b80596aab23a4600.log"
+    },
+    "stress": {
+      "result": "STRESS_TEST_PASS",
+      "orders": 100000,
+      "log": "C:/Users/yh/AppData/Local/Temp/business-manager-remediation-100k-6019d306b53b459580534f366abbd4fb.log"
+    },
+    "dependencyAudit": {
+      "directories": 13,
+      "vulnerabilities": 0,
+      "evidence": "C:/Users/yh/AppData/Local/Temp/business-manager-remediation-dependency-audit-vTKvu4/results.json"
+    },
+    "unresolvedRegressions": [],
+    "latestAccountStage": {
+      "schema": 17,
+      "backupContainer": 8,
+      "amountFormatVersion": 1,
+      "focused": "return-currency-isolation / return-account-review / return-account-edge pass on both engines",
+      "uiEvidence": "C:/Users/yh/AppData/Local/Temp/business-manager-remediation-ui-JH1PQ6",
+      "smoke": "SMOKE_TEST_PASS after synthetic fixture currency provenance and reset adaptation",
+      "latestBusinessSuites": {
+        "smoke": "SMOKE_TEST_PASS after runtime format and update-probe exit fixes",
+        "full": "FULL_TEST_PASS after runtime format and update-probe exit fixes",
+        "mobile": "MOBILE_REGRESSION_PASS after runtime format and update-probe exit fixes",
+        "schema": "SCHEMA_CONSISTENCY_TEST_PASS 82 tables"
+      },
+      "stress": {
+        "result": "STRESS_TEST_PASS",
+        "orders": 100000,
+        "log": "C:/Users/yh/AppData/Local/Temp/business-manager-return-accounts-100k-recheck-ef3fbe5b5ecf4b95ba485111b9b6bae8.log"
+      },
+      "fullSuite": {
+        "result": "failed-update-history-native-exit",
+        "lastLog": "C:/Users/yh/AppData/Local/Temp/business-manager-return-runtime-all-defb7740aea24c3db7fead160ce139db.log",
+        "lastFailure": "update history empty-source probe reported correctly but process exited with 0xC0000005 instead of 3; isolated repeats reproduced 2/12, not a test-data failure"
+      }
+    },
+    "runtimeMoneyBoundary": {
+      "implemented": "format1 only; reject unsupported or unreadable format before opening/restoring/resetting; disallow JSON fallback and backup metadata injection",
+      "tests": ["scripts/money-runtime-boundary-test.js", "scripts/money-runtime-boundary-test.js --native", "scripts/audit-ipc-regression-test.js"],
+      "evidence": ["business-manager-money-runtime-1HbqWY", "business-manager-money-runtime-Hb5x2m"],
+      "independentReview": "passed with original malformed database counterexamples; no remaining validated finding within this refusal boundary",
+      "v2ActivationReady": false
+    },
+    "updateProbeExit": {
+      "status": "implemented-awaiting-clean-full-regression",
+      "original": "unknown input generated the expected report then intermittently exited with 0xC0000005; 2 failures in 12 isolated repeats",
+      "oldEvidence": "business-manager-probe-repeat-A7gA29",
+      "change": "defer app.exit until the app-ready callback has unwound",
+      "tests": ["scripts/update-history-matrix-test.js"],
+      "result": "24 repeated empty-source exits plus the complete historical migration matrix passed; expected exit codes unchanged",
+      "afterEvidence": "business-manager-probe-repeat-VMBKsN"
+    }
+  }
+}

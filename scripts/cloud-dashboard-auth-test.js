@@ -1,0 +1,37 @@
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+
+const dashboard = fs.readFileSync(path.join(__dirname, "..", "cloud", "worker", "src", "dashboard.js"), "utf8");
+const auth = fs.readFileSync(path.join(__dirname, "..", "cloud", "worker", "src", "auth.js"), "utf8");
+const migration = fs.readFileSync(path.join(__dirname, "..", "cloud", "worker", "migrations", "0010_dashboard.sql"), "utf8");
+const passwordSessionMigration = fs.readFileSync(path.join(__dirname, "..", "cloud", "worker", "migrations", "0011_dashboard_password_session.sql"), "utf8");
+const syncCursorMigration = fs.readFileSync(path.join(__dirname, "..", "cloud", "worker", "migrations", "0012_dashboard_sync_cursor.sql"), "utf8");
+const frontend = fs.readFileSync(path.join(__dirname, "..", "cloud", "dashboard", "src", "main.ts"), "utf8");
+const serviceWorker = fs.readFileSync(path.join(__dirname, "..", "cloud", "dashboard", "public", "sw.js"), "utf8");
+const desktopFrontend = fs.readFileSync(path.join(__dirname, "..", "src", "renderer", "app.js"), "utf8");
+const desktopPreload = fs.readFileSync(path.join(__dirname, "..", "src", "preload.js"), "utf8");
+
+assert(dashboard.includes("verifyTotp") && dashboard.includes("DASHBOARD_MFA_REQUIRED"), "Dashboard Worker must enforce TOTP MFA.");
+assert(dashboard.includes("assertDashboardLicense") && dashboard.includes("remoteDashboard"), "Dashboard access must be license-gated.");
+assert(dashboard.includes("account_id = ?") && dashboard.includes("dashboard_snapshot WHERE account_id = ?"), "Mirror reads must be tenant scoped.");
+assert(dashboard.includes("tryLive") && dashboard.includes("AbortSignal.timeout(3000)"), "Live reads must use a bounded timeout before mirror fallback.");
+assert(migration.includes("dashboard_mfa_factor") && migration.includes("dashboard_mfa_session"), "MFA schema is missing.");
+assert(frontend.includes("deriveVerifier") && frontend.includes("scrypt") && frontend.includes("renderMfa"), "Web login and MFA flow are incomplete.");
+assert(frontend.includes('state.mfa?.enabled && !state.mfa?.verified') && !frontend.includes('id="mfa-setup"'), "MFA must be optional and the login challenge must not generate a setup secret.");
+assert(frontend.includes("normalizeEnvelope") && frontend.includes("unavailableEnvelope") && frontend.includes("/v1/dashboard/query-batch"), "Batch queries must isolate malformed or unavailable Dashboard modules.");
+assert(!frontend.includes("state.loading = false;\n    render();\n  }"), "The load finally block must not overwrite the MFA screen with an empty dashboard.");
+assert(dashboard.includes("requireRecentPassword") && dashboard.includes("DASHBOARD_PASSWORD_REAUTH_REQUIRED") && dashboard.includes("verified: Boolean(verifiedAt)"), "Ordinary dashboard reads and recent password step-up must remain distinct.");
+assert(auth.includes("INSERT INTO dashboard_mfa_session") && auth.includes("session.id, existing.id, existing.account_id"), "Session refresh must carry forward the completed dashboard MFA verification.");
+assert(dashboard.includes("if (state.enabled && !state.verified)") && dashboard.includes("mfa/disable") && dashboard.includes("security/activity") && dashboard.includes("dashboard/logout"), "Dashboard must support optional MFA, disable, activity and server-side logout routes.");
+assert(auth.includes("dashboard_password_session") && auth.includes("dashboardReauth"), "Password reauthentication must be persisted per dashboard session.");
+assert(passwordSessionMigration.includes("dashboard_password_session") && passwordSessionMigration.includes("pending_expires_at") && passwordSessionMigration.includes("setup_id") && passwordSessionMigration.includes("session_id"), "Dashboard password/MFA session migration is missing.");
+assert(syncCursorMigration.includes("synced_revision") && syncCursorMigration.includes("dashboard_sync_event") && syncCursorMigration.includes("sync_lock"), "Dashboard mirror cursor/idempotency migration is missing.");
+assert(frontend.includes("dashboard-password-toggle") && frontend.includes("passwordVisibilityIconHtml"), "Dashboard login must include a password visibility toggle.");
+assert(frontend.includes("data-more") && frontend.includes("more-sheet"), "Mobile navigation must collapse secondary modules into a More sheet.");
+assert(/business-manager-dashboard-shell-v[1-9]\d*/.test(serviceWorker) && serviceWorker.includes("discoverShellPaths") && serviceWorker.includes("putWithoutBreaking") && serviceWorker.includes('pathname.startsWith("/v1/")'), "Dashboard service worker must atomically cache only the versioned static shell without caching business APIs.");
+assert(!frontend.includes("localStorage.setItem(\"business-data\"") && !frontend.includes("localStorage.setItem('business-data'"), "Business payloads must not be cached in localStorage.");
+assert(frontend.includes("sessionStorage.setItem(tokenKey") && !frontend.includes("localStorage.getItem(tokenKey)"), "Dashboard tokens should be scoped to the browser session.");
+assert(desktopFrontend.includes("云端只读后台") && desktopFrontend.includes("data-cloud-dashboard-open") && desktopFrontend.includes("data-cloud-dashboard-provision"), "Desktop cloud account page must expose the Dashboard address and retry action.");
+assert(desktopPreload.includes("provisionCloudDashboard"), "Desktop preload must expose the Dashboard provisioning action.");
+console.log("CLOUD_DASHBOARD_AUTH_TEST_PASS");

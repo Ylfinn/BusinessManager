@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>BusinessManager 卖方控制台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="brand">
+        <span class="brand-mark" data-icon="shield-check"></span>
+        <span><strong>BusinessManager</strong><small>卖方控制台</small></span>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard"><span data-icon="layout-dashboard"></span><span>运营概览</span></button>
+        <button class="nav-item" data-view="licenses"><span data-icon="key-round"></span><span>卡密管理</span></button>
+        <button class="nav-item" data-view="accounts"><span data-icon="users"></span><span>客户账号</span></button>
+        <button class="nav-item" data-view="devices"><span data-icon="monitor-smartphone"></span><span>设备管理</span></button>
+        <button class="nav-item" data-view="backups"><span data-icon="database-backup"></span><span>云备份</span></button>
+        <button class="nav-item" data-view="releases"><span data-icon="package-check"></span><span>版本与客户端</span></button>
+        <button class="nav-item" data-view="audit"><span data-icon="scroll-text"></span><span>操作日志</span></button>
+        <button class="nav-item" data-view="system"><span data-icon="activity"></span><span>系统状态</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="environment-dot" id="environmentDot"></span>
+        <span><small>当前环境</small><strong id="environmentLabel">正在连接</strong></span>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="打开导航" title="打开导航"><span data-icon="menu"></span></button>
+        <div class="page-identity"><h1 id="pageTitle">运营概览</h1><p id="pageSubtitle">授权、设备和云备份的实时运营状态</p></div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="refreshButton" aria-label="刷新当前页面" title="刷新当前页面"><span data-icon="refresh-cw"></span></button>
+          <div class="service-state"><span id="serviceDot"></span><span><small>云服务</small><strong id="serviceStatus">正在连接</strong></span></div>
+          <div class="seller-chip"><span class="seller-avatar" data-icon="user-round"></span><span><small>操作人员</small><strong id="sellerEmail">Cloudflare Access</strong></span></div>
+        </div>
+      </header>
+      <main id="content" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+  <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+  <div id="toastRegion" class="toast-region" aria-live="assertive"></div>
+  <div id="layerRoot"></div>
+  <script src="./config.js"></script>
+  <script src="./icons.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

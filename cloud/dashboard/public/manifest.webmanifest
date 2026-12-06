@@ -1,0 +1,9 @@
+{
+  "name": "云端经营后台",
+  "short_name": "经营后台",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2f6fed",
+  "icons": []
+}

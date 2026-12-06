@@ -1,0 +1,12 @@
+PASSWORD_PEPPER=replace-with-random-secret
+RECOVERY_PEPPER=replace-with-random-secret
+AUTH_TOKEN_PEPPER=replace-with-random-secret
+LICENSE_KEY_PEPPER=replace-with-random-secret
+RESTORE_TOKEN_PEPPER=replace-with-random-secret
+LICENSE_SIGNING_PRIVATE_JWK_B64=replace-with-base64url-jwk
+LICENSE_SIGNING_PUBLIC_JWK_B64=replace-with-base64url-jwk
+BACKUP_PRIVATE_JWK_B64=replace-with-base64url-jwk
+BACKUP_PRIVATE_JWKS_B64=replace-with-base64url-keyring-json
+BACKUP_PUBLIC_JWK_B64=replace-with-base64url-jwk
+RELEASE_PUBLISH_TOKEN=replace-with-random-secret
+SELLER_TEST_TOKEN=development-only
